@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --shd-orange: #ff6b00;
+    --shd-orange-bright: #ff8c2a;
+    --shd-bg: #090b0f;
+    --shd-panel: #11151d;
+    --shd-panel-hover: #171d28;
+    --shd-border: #232b3a;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    background-color: var(--shd-bg);
+    color: #e6edf7;
+    font-family: "Noto Sans JP", "Yu Gothic UI", "Hiragino Kaku Gothic ProN", "Meiryo", system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+  }
+}
+
+/* Subtle Division 2 SHD tactical background grid */
+.shd-grid-bg {
+  background-color: #090b0f;
+  background-image:
+    radial-gradient(circle at 18% 0%, rgba(255, 107, 0, 0.09), transparent 42%),
+    radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.05), transparent 36%),
+    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+.shd-panel {
+  background: linear-gradient(180deg, rgba(19, 24, 34, 0.94) 0%, rgba(13, 17, 24, 0.96) 100%);
+  border: 1px solid rgba(52, 65, 88, 0.55);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.38);
+}
+
+.shd-panel-interactive {
+  background: linear-gradient(180deg, rgba(19, 24, 34, 0.92) 0%, rgba(13, 17, 24, 0.96) 100%);
+  border: 1px solid rgba(52, 65, 88, 0.55);
+  transition: border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+
+.shd-panel-interactive:hover {
+  border-color: rgba(255, 107, 0, 0.65);
+  box-shadow: 0 0 0 1px rgba(255, 107, 0, 0.18), 0 10px 26px rgba(0, 0, 0, 0.5);
+  transform: translateY(-1px);
+}
+
+.font-tactical {
+  font-family: "Bahnschrift", "DIN Condensed", "Segoe UI", "Yu Gothic UI", sans-serif;
+}
+
+.font-mono-num {
+  font-family: "Cascadia Mono", "JetBrains Mono", "Consolas", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom slim scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d1016;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b3547;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff6b00;
+}
+
+/* Orange tactical range slider */
+input[type='range'].shd-slider {
+  accent-color: #ff6b00;
+}
