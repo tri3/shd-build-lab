@@ -15,6 +15,7 @@ import {
   LayoutGrid,
   Link2,
   Monitor,
+  RotateCcw,
   Save,
   Shield,
   Sparkles,
@@ -25,7 +26,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { BRANDS, EXOTIC_GEARS, GEAR_SETS, GEAR_TALENTS, NAMED_GEARS } from '@/data/gear';
-import { PRESET_BUILDS, PRESET_CATEGORY_META, PRESET_CATEGORY_ORDER } from '@/data/presets';
+import { MAX_SHD_WATCH, PRESET_BUILDS, PRESET_CATEGORY_META, PRESET_CATEGORY_ORDER } from '@/data/presets';
 import {
   createDefaultPrototype,
   getAugmentValue,
@@ -330,6 +331,67 @@ export default function BuildEditor({ initialBuild }: Props) {
     });
     return `/api/og?${params.toString()}`;
   }, [isEn, build.name, build.nameEn, build.weapons.primary.weaponId, build.weapons.primary.customNameJa, spec.nameJa, spec.nameEn, calc]);
+
+  const handleNewEmptyBuild = () => {
+    const emptyWeapon = (slot: WeaponSlot): EquippedWeapon => ({
+      slot,
+      weaponId: '',
+      core1Value: 0,
+      core2Value: 0,
+      attribute3: { stat: 'dtooc', value: 0 },
+      talentId: null,
+      mods: { optics: null, underbarrel: null, magazine: null, muzzle: null },
+      expertise: 0,
+    });
+    const emptyGear = (slot: GearSlot): EquippedGear => ({
+      slot,
+      rarity: 'brand',
+      itemId: '',
+      core: { type: 'weapon_damage', value: 0 },
+      attributes: [],
+      mods: [],
+      talentId: null,
+      expertise: 0,
+    });
+    const blankBuild: DivisionBuild = {
+      id: `custom-${Date.now()}`,
+      name: '新規ビルド',
+      nameEn: 'New Build',
+      description: '',
+      descriptionEn: '',
+      playstyle: '',
+      playstyleEn: '',
+      author: build.author || 'Agent',
+      updatedAt: new Date().toISOString().slice(0, 10),
+      specializationId: 'gunner',
+      grenadeId: 'concussion',
+      weapons: {
+        primary: emptyWeapon('primary'),
+        secondary: emptyWeapon('secondary'),
+        sidearm: emptyWeapon('sidearm'),
+      },
+      gear: {
+        mask: emptyGear('mask'),
+        backpack: emptyGear('backpack'),
+        chest: emptyGear('chest'),
+        gloves: emptyGear('gloves'),
+        holster: emptyGear('holster'),
+        kneepads: emptyGear('kneepads'),
+      },
+      skills: ['', ''],
+      shdWatch: { ...MAX_SHD_WATCH },
+    };
+    setBuild(blankBuild);
+    setImportSlotMeta({});
+    setYoutubeTrayResult(null);
+    setTrayAppliedKeys(new Set());
+    showToast(
+      t(
+        '新規ビルド（全枠クリア）を作成しました',
+        'Created a blank build (all slots cleared)'
+      )
+    );
+  };
 
   const handleSave = () => {
     const idToUse = build.id.startsWith('preset-') ? `custom-${Date.now()}` : build.id;
@@ -886,44 +948,59 @@ export default function BuildEditor({ initialBuild }: Props) {
             )}
           </div>
 
-          <div className="relative w-full shrink-0 lg:w-[340px]">
-            <select
-              ref={presetSelectRef}
-              value={PRESET_BUILDS.some((p) => p.id === build.id) ? build.id : ''}
-              onChange={(e) => {
-                if (e.target.value) handleLoadPreset(e.target.value);
-              }}
+          <div className="flex w-full shrink-0 flex-wrap items-center gap-2 lg:w-auto">
+            <button
+              type="button"
+              onClick={handleNewEmptyBuild}
               title={t(
-                'マウスホイールでプリセットを順番に切り替えできます',
-                'Scroll mouse wheel to cycle through presets'
+                '武器・防具・スキル・メモをすべてクリアしてゼロからビルドを作成',
+                'Clear all weapons, gear, skills, and notes to start from scratch'
               )}
-              aria-label={t('プリセットビルドを選択', 'Select Meta Preset')}
-              className="w-full appearance-none truncate rounded-lg border border-slate-700 bg-slate-900/90 py-1.5 pr-8 pl-3 text-xs font-bold text-slate-200 hover:border-[#ff6b00] focus:border-[#ff6b00] focus:outline-none"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-700 bg-slate-900/90 px-2.5 py-1.5 text-xs font-bold text-slate-300 transition hover:border-rose-400/70 hover:bg-rose-500/10 hover:text-rose-200"
             >
-              <option value="">
-                {t(`プリセット切替 (全${PRESET_BUILDS.length}件)...`, `Switch Template (${PRESET_BUILDS.length})...`)}
-              </option>
-              {PRESET_CATEGORY_ORDER.map((cat) => {
-                const meta = PRESET_CATEGORY_META[cat];
-                const items = PRESET_BUILDS.filter((p) => (p.presetCategory ?? 'red') === cat);
-                return (
-                  <optgroup key={cat} label={pick(meta.name, meta.nameEn)}>
-                    {items.map((p) => {
-                      const protoCount =
-                        Object.values(p.gear).filter((g) => g.rarity !== 'exotic' && g.prototype?.enabled).length +
-                        Object.values(p.weapons).filter((w) => w.prototype?.enabled).length;
-                      const label = pick(p.name, p.nameEn);
-                      return (
-                        <option key={p.id} value={p.id}>
-                          {protoCount > 0 ? `[PROTO ×${protoCount}] ${label}` : label}
-                        </option>
-                      );
-                    })}
-                  </optgroup>
-                );
-              })}
-            </select>
-            <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+              <RotateCcw className="h-3.5 w-3.5 shrink-0" />
+              <span>{t('新規（全クリア）', 'New (Clear All)')}</span>
+            </button>
+
+            <div className="relative min-w-0 flex-1 lg:w-[320px] lg:flex-initial">
+              <select
+                ref={presetSelectRef}
+                value={PRESET_BUILDS.some((p) => p.id === build.id) ? build.id : ''}
+                onChange={(e) => {
+                  if (e.target.value) handleLoadPreset(e.target.value);
+                }}
+                title={t(
+                  'マウスホイールでプリセットを順番に切り替えできます',
+                  'Scroll mouse wheel to cycle through presets'
+                )}
+                aria-label={t('プリセットビルドを選択', 'Select Meta Preset')}
+                className="w-full appearance-none truncate rounded-lg border border-slate-700 bg-slate-900/90 py-1.5 pr-8 pl-3 text-xs font-bold text-slate-200 hover:border-[#ff6b00] focus:border-[#ff6b00] focus:outline-none"
+              >
+                <option value="">
+                  {t(`プリセット切替 (全${PRESET_BUILDS.length}件)...`, `Switch Template (${PRESET_BUILDS.length})...`)}
+                </option>
+                {PRESET_CATEGORY_ORDER.map((cat) => {
+                  const meta = PRESET_CATEGORY_META[cat];
+                  const items = PRESET_BUILDS.filter((p) => (p.presetCategory ?? 'red') === cat);
+                  return (
+                    <optgroup key={cat} label={pick(meta.name, meta.nameEn)}>
+                      {items.map((p) => {
+                        const protoCount =
+                          Object.values(p.gear).filter((g) => g.rarity !== 'exotic' && g.prototype?.enabled).length +
+                          Object.values(p.weapons).filter((w) => w.prototype?.enabled).length;
+                        const label = pick(p.name, p.nameEn);
+                        return (
+                          <option key={p.id} value={p.id}>
+                            {protoCount > 0 ? `[PROTO ×${protoCount}] ${label}` : label}
+                          </option>
+                        );
+                      })}
+                    </optgroup>
+                  );
+                })}
+              </select>
+              <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+            </div>
           </div>
         </section>
 

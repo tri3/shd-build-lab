@@ -33,3 +33,6 @@ next-env.d.ts
 
 # local game-derived icon assets (excluded for public repositories / Web Public Mode)
 /public/icons/
+
+# local project MCP config (keep tokens/auth private)
+/.agents/mcp_config.json
