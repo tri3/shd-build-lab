@@ -9,8 +9,10 @@
 export const APP_VERSION = 'v1.0.0';
 export const GITHUB_REPO_URL = 'https://github.com/tri3/shd-build-lab';
 export const GITHUB_ISSUES_URL = `${GITHUB_REPO_URL}/issues`;
+export const DEFAULT_GOOGLE_FEEDBACK_FORM_URL =
+  'https://docs.google.com/forms/d/e/1FAIpQLSc6pOroTZV2WSWuGDMaj-icQ58iM2t1tZdZGiWY6r4gRE1fIg/viewform';
 export const GOOGLE_FEEDBACK_FORM_URL = (
-  process.env.NEXT_PUBLIC_FEEDBACK_FORM_URL || ''
+  process.env.NEXT_PUBLIC_FEEDBACK_FORM_URL || DEFAULT_GOOGLE_FEEDBACK_FORM_URL
 ).trim();
 
 export function buildGithubBugReportUrl(params: {
