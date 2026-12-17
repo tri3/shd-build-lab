@@ -17,7 +17,6 @@ import {
   Monitor,
   Save,
   Shield,
-  Smartphone,
   Sparkles,
   Swords,
   Wrench,
@@ -76,7 +75,6 @@ import {
   GearSlot,
   WeaponSlot,
 } from '@/types/build';
-import DevicePreviewOverlay from './DevicePreviewOverlay';
 import GearEditorModal from './GearEditorModal';
 import {
   GearItemEmblem,
@@ -125,8 +123,6 @@ export default function BuildEditor({ initialBuild }: Props) {
   const [showYoutubeModal, setShowYoutubeModal] = useState(false);
   const [showImportHelp, setShowImportHelp] = useState(false);
   const [showUserGuideModal, setShowUserGuideModal] = useState(false);
-  const [showMobilePreview, setShowMobilePreview] = useState(false);
-  const [isInDevPreviewFrame, setIsInDevPreviewFrame] = useState(false);
   const presetSelectRef = useRef<HTMLSelectElement | null>(null);
   const lastPresetWheelRef = useRef<number>(0);
   const activeBuildIdRef = useRef<string>(build.id);
@@ -143,14 +139,6 @@ export default function BuildEditor({ initialBuild }: Props) {
 
   useEffect(() => {
     setSavedBuilds(loadSavedBuilds());
-    try {
-      const params = new URLSearchParams(window.location.search);
-      if (window.self !== window.top || params.get('devPreview') === '1') {
-        setIsInDevPreviewFrame(true);
-      }
-    } catch {
-      setIsInDevPreviewFrame(true);
-    }
   }, []);
 
   useEffect(() => {
@@ -598,239 +586,51 @@ export default function BuildEditor({ initialBuild }: Props) {
         </div>
       )}
 
-      {/* Top Tactical Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-800/90 bg-[#0a0d13]/92 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-2.5 px-3 py-2.5 sm:px-4 xl:flex-row xl:items-center xl:justify-between xl:gap-4">
-          {/* Left Edge: Developer PC / Mobile Real-Viewport Switcher + Brand + Editable Build Title */}
-          <div className="flex w-full min-w-0 items-center gap-2.5 sm:gap-3 xl:flex-1">
-            {!isForcedOriginal && !isInDevPreviewFrame && (
-              <div
-                className="inline-flex shrink-0 flex-nowrap items-center whitespace-nowrap rounded-md border border-slate-700/90 bg-slate-900/95 p-0.5 text-[11px] font-bold"
-                role="group"
-                aria-label={t('開発者PC/モバイル表示切替', 'Dev PC / Mobile Viewport Switcher')}
-                title={t(
-                  '開発者用：PC表示と実ビューポートのモバイル端末プレビューを切替',
-                  'Developer tool: toggle between PC and true-viewport Mobile device preview'
-                )}
-              >
-                <button
-                  type="button"
-                  onClick={() => setShowMobilePreview(false)}
-                  className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded px-2 py-1 transition ${
-                    !showMobilePreview
-                      ? 'bg-cyan-600 text-white shadow'
-                      : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  <Monitor className="h-3 w-3 shrink-0" />
-                  <span>PC</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setShowMobilePreview(true)}
-                  className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded px-2 py-1 transition ${
-                    showMobilePreview
-                      ? 'bg-cyan-600 text-white shadow'
-                      : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  <Smartphone className="h-3 w-3 shrink-0" />
-                  <span>{t('モバイル', 'Mobile')}</span>
-                </button>
-              </div>
-            )}
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#ff6b00]/70 bg-[#ff6b00]/15 shadow-[0_0_16px_rgba(255,107,0,0.28)]">
-              <ShdPhoenixLogo className="h-6 w-6 text-[#ff8c2a]" />
+      {/* Top Tactical Header (Layout A: Slim 1-Row Sticky Navbar) */}
+      <header className="sticky top-0 z-30 border-b border-slate-800/90 bg-[#0a0d13]/94 backdrop-blur-md">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-4">
+          {/* Left: Compact Brand Logo & Title */}
+          <div className="flex shrink-0 items-center gap-2.5">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#ff6b00]/70 bg-[#ff6b00]/15 shadow-[0_0_14px_rgba(255,107,0,0.28)]">
+              <ShdPhoenixLogo className="h-5 w-5 text-[#ff8c2a]" />
             </div>
-            <div className="min-w-0 flex-1">
-              <div className="font-tactical flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-bold tracking-[0.14em] text-[#ff6b00] uppercase sm:tracking-[0.18em]">
-                <span className="whitespace-nowrap">SHD BUILD LAB</span>
-                <span className="hidden text-slate-600 sm:inline">//</span>
-                <span className="hidden whitespace-nowrap text-slate-400 sm:inline">
-                  THE DIVISION 2 BUILD EDITOR
-                </span>
-                {calc.prototypeCount > 0 && (
-                  <span
-                    title={t(
-                      `このビルドはプロトタイプ装備を${calc.prototypeCount}箇所採用しています`,
-                      `This build uses ${calc.prototypeCount} Prototype item(s)`
-                    )}
-                    className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-fuchsia-400/70 bg-fuchsia-500/20 px-2 py-0.5 text-[10px] font-bold tracking-normal text-fuchsia-200 shadow-[0_0_10px_rgba(217,70,239,0.3)]"
-                  >
-                    <PrototypeEmblem className="h-3 w-3 shrink-0 text-fuchsia-300" />
-                    <span>{t(`プロト採用 ×${calc.prototypeCount}`, `PROTO ×${calc.prototypeCount}`)}</span>
-                  </span>
-                )}
-              </div>
-              <input
-                type="text"
-                value={isEn && build.nameEn ? build.nameEn : build.name}
-                onChange={(e) =>
-                  setBuild((prev) =>
-                    isEn ? { ...prev, nameEn: e.target.value, name: e.target.value } : { ...prev, name: e.target.value }
-                  )
-                }
-                aria-label={t('ビルド名', 'Build Name')}
-                className="w-full max-w-xl truncate bg-transparent text-sm font-bold text-white focus:border-b focus:border-[#ff6b00] focus:outline-none sm:text-base lg:text-lg"
-              />
+            <div className="flex items-baseline gap-2">
+              <span className="font-tactical whitespace-nowrap text-sm font-black tracking-[0.16em] text-white uppercase">
+                SHD BUILD LAB
+              </span>
+              <span className="font-tactical hidden whitespace-nowrap text-[10px] font-bold tracking-[0.14em] text-slate-400 uppercase 2xl:inline">
+                THE DIVISION 2
+              </span>
             </div>
           </div>
 
-          {/* Right-side Controls: 3-Row Tactical Layout
-              Row 1: Display Mode & Language Switcher
-              Row 2: Unified Import & YouTube Tray
-              Row 3: Preset, Saved, Save, Share URL */}
-          <div className="flex w-full flex-col items-start gap-1.5 xl:w-auto xl:shrink-0 xl:items-end">
-            {/* Row 1: Preview Mode & Language */}
-            <div className="flex w-full flex-wrap items-center justify-start gap-1.5 sm:gap-2 xl:w-auto xl:justify-end">
-              {!isForcedOriginal && (
-                <>
-                  {iconMode === 'original' && (
-                    <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded border border-sky-500/40 bg-sky-500/15 px-2 py-0.5 text-[10px] font-bold text-sky-200">
-                      <Eye className="h-3 w-3 shrink-0 text-sky-400" />
-                      <span>{t('Web公開プレビュー中 (オリジナルSVG)', 'Web Preview (Original SVG)')}</span>
-                    </span>
-                  )}
-                  <div
-                    className="inline-flex shrink-0 flex-nowrap items-center whitespace-nowrap rounded-md border border-slate-700/90 bg-slate-900/95 p-0.5 text-[11px] font-bold"
-                    role="group"
-                    aria-label={t('表示モード切替', 'Edition Preview Switcher')}
-                    title={t(
-                      'ローカル用（ゲーム内アイコン）とWeb公開用（オリジナルSVGアイコン）をプレビュー切替',
-                      'Switch between Local (in-game icons) and Web Public Preview (original SVG icons)'
-                    )}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIconMode('local');
-                        showToast(
-                          t(
-                            'ローカル用表示（ゲーム内アイコン）に切り替えました',
-                            'Switched to Local Mode (In-Game Icons)'
-                          )
-                        );
-                      }}
-                      className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded px-2.5 py-0.5 transition ${
-                        iconMode === 'local'
-                          ? 'bg-emerald-600 text-white shadow'
-                          : 'text-slate-400 hover:text-white'
-                      }`}
-                    >
-                      <Monitor className="h-3 w-3 shrink-0" />
-                      <span>{t('ローカル用', 'Local')}</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIconMode('original');
-                        showToast(
-                          t(
-                            'Web公開用プレビュー（100%オリジナルSVG）に切り替えました',
-                            'Switched to Web Public Preview (100% Original SVGs)'
-                          )
-                        );
-                      }}
-                      className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded px-2.5 py-0.5 transition ${
-                        iconMode === 'original'
-                          ? 'bg-sky-600 text-white shadow'
-                          : 'text-slate-400 hover:text-white'
-                      }`}
-                    >
-                      <Eye className="h-3 w-3 shrink-0" />
-                      <span>{t('Web公開用', 'Web Public')}</span>
-                    </button>
-                  </div>
-                </>
-              )}
+          {/* Right: Single-Row Action Bar */}
+          <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onClick={() => setShowPresetBrowser(true)}
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-purple-500/50 bg-purple-500/15 px-2.5 py-1.5 text-xs font-bold text-purple-200 transition hover:border-purple-400 hover:bg-purple-500/25 hover:text-white"
+            >
+              <LayoutGrid className="h-3.5 w-3.5 shrink-0 text-purple-300" />
+              <span>{t(`テンプレ集 (${PRESET_BUILDS.length})`, `Templates (${PRESET_BUILDS.length})`)}</span>
+            </button>
 
-              {/* Language Switcher (JA / EN) */}
-              <div
-                className="inline-flex shrink-0 flex-nowrap items-center whitespace-nowrap rounded-md border border-slate-700 bg-slate-900/90 p-0.5 text-[11px] font-bold"
-                role="group"
-                aria-label="Language Switcher"
-              >
-                <Globe className="mx-1.5 h-3 w-3 shrink-0 text-slate-400" />
-                <button
-                  type="button"
-                  onClick={() => setLang('ja')}
-                  className={`shrink-0 whitespace-nowrap rounded px-2 py-0.5 transition ${
-                    lang === 'ja'
-                      ? 'bg-[#ff6b00] text-white'
-                      : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  日本語
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setLang('en')}
-                  className={`shrink-0 whitespace-nowrap rounded px-2 py-0.5 transition ${
-                    lang === 'en'
-                      ? 'bg-[#ff6b00] text-white'
-                      : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  EN
-                </button>
-              </div>
-
-              {/* Comprehensive User Guide Button */}
-              <button
-                type="button"
-                onClick={() => setShowUserGuideModal(true)}
-                className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-cyan-500/45 bg-cyan-500/12 px-2.5 py-1 text-[11px] font-bold text-cyan-200 transition hover:border-cyan-400 hover:bg-cyan-500/20 hover:text-white"
-              >
-                <BookOpen className="h-3.5 w-3.5 shrink-0 text-cyan-300" />
-                <span>{t('総合使い方ガイド', 'User Guide')}</span>
-              </button>
-            </div>
-
-            {/* Row 2: Unified Import & YouTube Tray */}
-            <div className="relative flex w-full flex-wrap items-center justify-start gap-1.5 sm:gap-2 xl:w-auto xl:justify-end">
-              <button
-                onClick={() => setShowUnifiedModal(true)}
-                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#ff6b00]/60 bg-[#ff6b00]/15 px-2.5 py-1.5 text-xs font-bold text-orange-200 transition hover:border-[#ff6b00] hover:bg-[#ff6b00]/25 hover:text-white sm:px-3"
-              >
-                <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#ff6b00]" />
-                <span className="sm:hidden">{t('総合取り込み', 'Unified Import')}</span>
-                <span className="hidden sm:inline">
-                  {t('総合取り込み (テキスト/音声/スクショ/動画)', 'Unified Import')}
-                </span>
-              </button>
-
-              <button
-                onClick={() => setShowYoutubeModal(true)}
-                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-red-500/50 bg-red-500/15 px-2.5 py-1.5 text-xs font-bold text-red-200 transition hover:border-red-400 hover:bg-red-500/25 hover:text-white sm:px-3"
-              >
-                <Youtube className="h-3.5 w-3.5 shrink-0 text-red-400" />
-                <span>{t('YouTubeトレイ', 'YouTube Tray')}</span>
-              </button>
-
+            {/* Import Dropdown Menu */}
+            <div className="relative">
               <button
                 type="button"
                 onClick={() => setShowImportHelp((v) => !v)}
                 aria-expanded={showImportHelp}
-                aria-label={t('総合取り込みとYouTubeトレイの違いを表示', 'Compare Unified Import vs YouTube Tray')}
-                title={t('総合取り込みとYouTubeトレイの違い', 'Unified Import vs YouTube Tray')}
-                className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border text-xs font-bold transition ${
-                  showImportHelp
-                    ? 'border-cyan-400 bg-cyan-500/20 text-cyan-200'
-                    : 'border-slate-700 bg-slate-900/90 text-slate-400 hover:border-cyan-400/70 hover:text-cyan-200'
-                }`}
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#ff6b00]/60 bg-[#ff6b00]/15 px-2.5 py-1.5 text-xs font-bold text-orange-200 transition hover:border-[#ff6b00] hover:bg-[#ff6b00]/25 hover:text-white"
               >
-                <HelpCircle className="h-3.5 w-3.5" />
+                <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#ff6b00]" />
+                <span>{t('取り込み', 'Import')}</span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 shrink-0 transition-transform ${
+                    showImportHelp ? 'rotate-180' : ''
+                  }`}
+                />
               </button>
-
-              {iconMode === 'local' && (
-                <button
-                  onClick={() => setShowTalentBuilderModal(true)}
-                  className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-amber-500/50 bg-amber-500/15 px-2.5 py-1.5 text-xs font-bold text-amber-200 transition hover:border-amber-400 hover:bg-amber-500/25 hover:text-white sm:px-3"
-                >
-                  <Wrench className="h-3.5 w-3.5 shrink-0 text-amber-300" />
-                  <span>{t('タレントPNG作成', 'Talent PNG')}</span>
-                </button>
-              )}
 
               {showImportHelp && (
                 <>
@@ -839,191 +639,294 @@ export default function BuildEditor({ initialBuild }: Props) {
                     onClick={() => setShowImportHelp(false)}
                     aria-hidden="true"
                   />
-                  <div className="absolute top-full right-0 z-50 mt-2 w-[360px] max-w-[92vw] rounded-xl border border-slate-700/90 bg-slate-950/98 p-4 text-left shadow-2xl ring-1 ring-cyan-500/25 backdrop-blur-md">
-                    <div className="mb-2.5 flex items-center justify-between gap-2 border-b border-slate-800 pb-2">
-                      <div className="flex items-center gap-1.5 text-xs font-bold text-white">
-                        <HelpCircle className="h-4 w-4 text-cyan-400" />
-                        {t('取り込み機能の使い分けガイド', 'Import Tools Guide')}
-                      </div>
+                  <div className="absolute top-full right-0 z-50 mt-2 w-[310px] max-w-[92vw] rounded-xl border border-slate-700/90 bg-slate-950/98 p-2 text-left shadow-2xl ring-1 ring-[#ff6b00]/25 backdrop-blur-md">
+                    <div className="space-y-1.5">
                       <button
                         type="button"
-                        onClick={() => setShowImportHelp(false)}
-                        aria-label={t('閉じる', 'Close')}
-                        className="rounded p-0.5 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+                        onClick={() => {
+                          setShowImportHelp(false);
+                          setShowUnifiedModal(true);
+                        }}
+                        className="flex w-full items-start gap-2.5 rounded-lg border border-[#ff6b00]/30 bg-[#ff6b00]/10 p-2.5 text-left transition hover:border-[#ff6b00] hover:bg-[#ff6b00]/20"
                       >
-                        <X className="h-3.5 w-3.5" />
+                        <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#ff6b00]" />
+                        <div className="min-w-0">
+                          <div className="text-xs font-bold text-orange-200">
+                            {t('総合取り込み（一括反映・推奨）', 'Unified Import (Full Build)')}
+                          </div>
+                          <div className="mt-0.5 text-[10.5px] leading-snug text-slate-400">
+                            {t(
+                              'スクショ・YouTube・テキスト・音声から一括解析',
+                              'Parse screenshots, YouTube, text, or voice'
+                            )}
+                          </div>
+                        </div>
                       </button>
-                    </div>
-
-                    <div className="space-y-2.5 text-[11px] leading-relaxed">
-                      <div className="rounded-lg border border-[#ff6b00]/35 bg-[#ff6b00]/8 p-2.5">
-                        <div className="flex items-center gap-1.5 font-bold text-orange-200">
-                          <Sparkles className="h-3.5 w-3.5 text-[#ff6b00]" />
-                          {t('総合取り込み（一括反映・推奨）', 'Unified Import (Full Build Apply)')}
-                        </div>
-                        <ul className="mt-1.5 space-y-1 text-slate-300">
-                          <li>
-                            •{' '}
-                            {t(
-                              'YouTube動画・一覧／詳細スクショ・テキスト・音声をまとめて解析し、エディタへ一括反映。',
-                              'Parses YouTube URL, overview/detail screenshots, text, or voice and applies the full build at once.'
-                            )}
-                          </li>
-                          <li>
-                            •{' '}
-                            {t(
-                              'BYOK（自身のGemini APIキー）・日英辞書・スクショ×口頭マージ・未確定枠に対応。',
-                              'Supports BYOK Gemini API key, JA/EN dictionary normalization, visual+verbal merge, and unconfirmed slots.'
-                            )}
-                          </li>
-                          <li className="font-semibold text-orange-300">
-                            →{' '}
-                            {t(
-                              '動画やスクショからビルドを丸ごと素早く読み込みたいとき向け。',
-                              'Best when importing an entire build from a video or screenshot.'
-                            )}
-                          </li>
-                        </ul>
-                      </div>
-
-                      <div className="rounded-lg border border-red-500/35 bg-red-500/8 p-2.5">
-                        <div className="flex items-center gap-1.5 font-bold text-red-200">
-                          <Youtube className="h-3.5 w-3.5 text-red-400" />
-                          {t('YouTubeトレイ（パーツ個別D&D）', 'YouTube Tray (Pick Parts via D&D)')}
-                        </div>
-                        <ul className="mt-1.5 space-y-1 text-slate-300">
-                          <li>
-                            •{' '}
-                            {t(
-                              '動画から抽出した装備・武器・スキルを画面上部のパーツトレイに一覧表示。',
-                              'Extracts gear, weapons, and skills from a video into a draggable parts tray.'
-                            )}
-                          </li>
-                          <li>
-                            •{' '}
-                            {t(
-                              '今のビルドを崩さず、欲しい部位だけドラッグ＆ドロップで組み込み可能。',
-                              'Drag & drop only the specific pieces you want without overwriting your current build.'
-                            )}
-                          </li>
-                          <li className="font-semibold text-red-300">
-                            →{' '}
-                            {t(
-                              '現在のビルドの1〜2部位だけ動画の装備に差し替えたいとき向け。',
-                              'Best for cherry-picking 1–2 pieces into an existing build.'
-                            )}
-                          </li>
-                        </ul>
-                      </div>
-
-                      {iconMode === 'local' && (
-                        <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 px-2.5 py-2 text-[10.5px] text-slate-300">
-                          <span className="font-bold text-amber-200">
-                            {t('タレントPNG作成：', 'Talent PNG: ')}
-                          </span>
-                          {t(
-                            '防具・武器タレントの透過PNG確認、スクショからの切り抜き登録＆即時学習ツール。',
-                            'Inspect pre-loaded talent PNGs or crop & train new transparent icons directly from screenshots.'
-                          )}
-                        </div>
-                      )}
 
                       <button
                         type="button"
                         onClick={() => {
                           setShowImportHelp(false);
-                          setShowUserGuideModal(true);
+                          setShowYoutubeModal(true);
                         }}
-                        className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-cyan-500/45 bg-cyan-500/15 py-1.5 text-[11px] font-bold text-cyan-200 transition hover:bg-cyan-500/25 hover:text-white"
+                        className="flex w-full items-start gap-2.5 rounded-lg border border-red-500/30 bg-red-500/10 p-2.5 text-left transition hover:border-red-400 hover:bg-red-500/20"
                       >
-                        <BookOpen className="h-3.5 w-3.5" />
-                        {t('総合使い方ガイドを開く', 'Open Comprehensive User Guide')}
+                        <Youtube className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
+                        <div className="min-w-0">
+                          <div className="text-xs font-bold text-red-200">
+                            {t('YouTubeトレイ（個別D&D）', 'YouTube Tray (Pick Parts)')}
+                          </div>
+                          <div className="mt-0.5 text-[10.5px] leading-snug text-slate-400">
+                            {t(
+                              '欲しい武器・防具だけドラッグ＆ドロップで追加',
+                              'Drag & drop only selected gear/weapons'
+                            )}
+                          </div>
+                        </div>
                       </button>
+
+                      {iconMode === 'local' && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setShowImportHelp(false);
+                            setShowTalentBuilderModal(true);
+                          }}
+                          className="flex w-full items-start gap-2.5 rounded-lg border border-amber-500/30 bg-amber-500/10 p-2.5 text-left transition hover:border-amber-400 hover:bg-amber-500/20"
+                        >
+                          <Wrench className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+                          <div className="min-w-0">
+                            <div className="text-xs font-bold text-amber-200">
+                              {t('タレントPNG作成（ローカル用）', 'Talent PNG Builder (Local)')}
+                            </div>
+                            <div className="mt-0.5 text-[10.5px] leading-snug text-slate-400">
+                              {t(
+                                'スクショから透過PNG切り抜き＆即時学習',
+                                'Crop & train transparent talent icons'
+                              )}
+                            </div>
+                          </div>
+                        </button>
+                      )}
+
+                      <div className="border-t border-slate-800 pt-1.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setShowImportHelp(false);
+                            setShowUserGuideModal(true);
+                          }}
+                          className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 py-1.5 text-[11px] font-bold text-cyan-200 transition hover:bg-cyan-500/20 hover:text-white"
+                        >
+                          <HelpCircle className="h-3.5 w-3.5 shrink-0" />
+                          <span>{t('Q&A・使い分けガイドを開く', 'Open Q&A & Guide')}</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </>
               )}
             </div>
 
-            {/* Row 3: Preset, Saved, Save, Share URL */}
-            <div className="flex w-full flex-wrap items-center justify-start gap-1.5 sm:gap-2 xl:w-auto xl:justify-end">
+            <button
+              onClick={() => setShowSavedModal(true)}
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-700 bg-slate-900/90 px-2.5 py-1.5 text-xs font-bold text-slate-200 transition hover:border-slate-500 hover:text-white"
+            >
+              <FolderOpen className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+              <span>{t(`保存一覧 (${savedBuilds.length})`, `Saved (${savedBuilds.length})`)}</span>
+            </button>
+
+            <button
+              onClick={handleSave}
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-700 bg-slate-900/90 px-2.5 py-1.5 text-xs font-bold text-slate-200 transition hover:border-[#ff6b00] hover:text-white"
+            >
+              <Save className="h-3.5 w-3.5 shrink-0 text-[#ff6b00]" />
+              <span>{t('保存', 'Save')}</span>
+            </button>
+
+            <button
+              onClick={handleCopyShareUrl}
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#ff6b00] px-3 py-1.5 text-xs font-bold text-white shadow-[0_0_16px_rgba(255,107,0,0.28)] transition hover:bg-[#ff8528]"
+            >
+              <Link2 className="h-3.5 w-3.5 shrink-0" />
+              <span>{t('URL共有', 'Share URL')}</span>
+            </button>
+
+            <span className="hidden h-4 w-px bg-slate-800 sm:inline-block" aria-hidden="true" />
+
+            {!isForcedOriginal && (
+              <div
+                className="inline-flex shrink-0 flex-nowrap items-center whitespace-nowrap rounded-md border border-slate-700/90 bg-slate-900/95 p-0.5 text-[11px] font-bold"
+                role="group"
+                aria-label={t('表示モード切替', 'Edition Preview Switcher')}
+                title={t(
+                  'ローカル用（ゲーム内アイコン）とWeb公開用（オリジナルSVGアイコン）をプレビュー切替',
+                  'Switch between Local (in-game icons) and Web Public Preview (original SVG icons)'
+                )}
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIconMode('local');
+                    showToast(
+                      t(
+                        'ローカル用表示（ゲーム内アイコン）に切り替えました',
+                        'Switched to Local Mode (In-Game Icons)'
+                      )
+                    );
+                  }}
+                  className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded px-2 py-0.5 transition ${
+                    iconMode === 'local'
+                      ? 'bg-emerald-600 text-white shadow'
+                      : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  <Monitor className="h-3 w-3 shrink-0" />
+                  <span>{t('ローカル', 'Local')}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIconMode('original');
+                    showToast(
+                      t(
+                        'Web公開用プレビュー（100%オリジナルSVG）に切り替えました',
+                        'Switched to Web Public Preview (100% Original SVGs)'
+                      )
+                    );
+                  }}
+                  className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded px-2 py-0.5 transition ${
+                    iconMode === 'original'
+                      ? 'bg-sky-600 text-white shadow'
+                      : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  <Eye className="h-3 w-3 shrink-0" />
+                  <span>{t('Web公開', 'Web')}</span>
+                </button>
+              </div>
+            )}
+
+            {/* Language Switcher (JA / EN) */}
+            <div
+              className="inline-flex shrink-0 flex-nowrap items-center whitespace-nowrap rounded-md border border-slate-700 bg-slate-900/90 p-0.5 text-[11px] font-bold"
+              role="group"
+              aria-label="Language Switcher"
+            >
+              <Globe className="mx-1 h-3 w-3 shrink-0 text-slate-400" />
               <button
                 type="button"
-                onClick={() => setShowPresetBrowser(true)}
-                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-purple-500/50 bg-purple-500/15 px-2.5 py-1.5 text-xs font-bold text-purple-200 transition hover:border-purple-400 hover:bg-purple-500/25 hover:text-white sm:px-3"
+                onClick={() => setLang('ja')}
+                className={`shrink-0 whitespace-nowrap rounded px-1.5 py-0.5 transition ${
+                  lang === 'ja' ? 'bg-[#ff6b00] text-white' : 'text-slate-400 hover:text-white'
+                }`}
               >
-                <LayoutGrid className="h-3.5 w-3.5 shrink-0 text-purple-300" />
-                <span>{t(`テンプレ集 (${PRESET_BUILDS.length})`, `Templates (${PRESET_BUILDS.length})`)}</span>
+                日本語
               </button>
-
-              <div className="relative min-w-0 flex-1 sm:flex-initial">
-                <select
-                  ref={presetSelectRef}
-                  value={PRESET_BUILDS.some((p) => p.id === build.id) ? build.id : ''}
-                  onChange={(e) => {
-                    if (e.target.value) handleLoadPreset(e.target.value);
-                  }}
-                  title={t(
-                    'マウスホイールでプリセットを順番に切り替えできます',
-                    'Scroll mouse wheel to cycle through presets'
-                  )}
-                  aria-label={t('プリセットビルドを選択', 'Select Meta Preset')}
-                  className="w-full appearance-none truncate rounded-lg border border-slate-700 bg-slate-900/90 py-1.5 pr-8 pl-3 text-xs font-bold text-slate-200 hover:border-[#ff6b00] focus:border-[#ff6b00] focus:outline-none sm:w-[290px] xl:w-[330px]"
-                >
-                  <option value="">{t(`テンプレート読込 (全${PRESET_BUILDS.length}件)...`, `Load Template (${PRESET_BUILDS.length})...`)}</option>
-                  {PRESET_CATEGORY_ORDER.map((cat) => {
-                    const meta = PRESET_CATEGORY_META[cat];
-                    const items = PRESET_BUILDS.filter((p) => (p.presetCategory ?? 'red') === cat);
-                    return (
-                      <optgroup key={cat} label={pick(meta.name, meta.nameEn)}>
-                        {items.map((p) => {
-                          const protoCount =
-                            Object.values(p.gear).filter((g) => g.rarity !== 'exotic' && g.prototype?.enabled).length +
-                            Object.values(p.weapons).filter((w) => w.prototype?.enabled).length;
-                          const label = pick(p.name, p.nameEn);
-                          return (
-                            <option key={p.id} value={p.id}>
-                              {protoCount > 0 ? `[PROTO ×${protoCount}] ${label}` : label}
-                            </option>
-                          );
-                        })}
-                      </optgroup>
-                    );
-                  })}
-                </select>
-                <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
-              </div>
-
               <button
-                onClick={() => setShowSavedModal(true)}
-                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-700 bg-slate-900/90 px-2.5 py-1.5 text-xs font-bold text-slate-200 transition hover:border-slate-500 hover:text-white sm:px-3"
+                type="button"
+                onClick={() => setLang('en')}
+                className={`shrink-0 whitespace-nowrap rounded px-1.5 py-0.5 transition ${
+                  lang === 'en' ? 'bg-[#ff6b00] text-white' : 'text-slate-400 hover:text-white'
+                }`}
               >
-                <FolderOpen className="h-3.5 w-3.5 shrink-0 text-slate-400" />
-                <span>{t(`保存一覧 (${savedBuilds.length})`, `Saved (${savedBuilds.length})`)}</span>
-              </button>
-
-              <button
-                onClick={handleSave}
-                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-700 bg-slate-900/90 px-2.5 py-1.5 text-xs font-bold text-slate-200 transition hover:border-[#ff6b00] hover:text-white sm:px-3"
-              >
-                <Save className="h-3.5 w-3.5 shrink-0 text-[#ff6b00]" />
-                <span>{t('保存', 'Save')}</span>
-              </button>
-
-              <button
-                onClick={handleCopyShareUrl}
-                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#ff6b00] px-3 py-1.5 text-xs font-bold text-white shadow-[0_0_16px_rgba(255,107,0,0.28)] transition hover:bg-[#ff8528] sm:px-3.5"
-              >
-                <Link2 className="h-3.5 w-3.5 shrink-0" />
-                <span>{t('URL共有', 'Share URL')}</span>
+                EN
               </button>
             </div>
+
+            {/* Q&A Help & Guide Button */}
+            <button
+              type="button"
+              onClick={() => setShowUserGuideModal(true)}
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-cyan-500/45 bg-cyan-500/12 px-2.5 py-1.5 text-[11px] font-bold text-cyan-200 transition hover:border-cyan-400 hover:bg-cyan-500/20 hover:text-white"
+            >
+              <BookOpen className="h-3.5 w-3.5 shrink-0 text-cyan-300" />
+              <span>{t('Q&A ヘルプ', 'Q&A Help')}</span>
+            </button>
           </div>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto max-w-[1440px] space-y-5 px-4 pt-5">
+      <main className="mx-auto max-w-[1440px] space-y-4 px-4 pt-4">
+        {/* Dedicated Full-Width Build Title & Quick Preset Bar */}
+        <section className="shd-panel flex flex-col gap-2.5 rounded-xl px-4 py-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+            <input
+              type="text"
+              value={isEn && build.nameEn ? build.nameEn : build.name}
+              onChange={(e) =>
+                setBuild((prev) =>
+                  isEn
+                    ? { ...prev, nameEn: e.target.value, name: e.target.value }
+                    : { ...prev, name: e.target.value }
+                )
+              }
+              aria-label={t('ビルド名', 'Build Name')}
+              placeholder={t('ビルド名を入力...', 'Enter build name...')}
+              className="min-w-[200px] flex-1 bg-transparent text-base font-black tracking-tight text-white placeholder-slate-500 focus:border-b focus:border-[#ff6b00] focus:outline-none sm:text-lg"
+            />
+            {calc.prototypeCount > 0 && (
+              <span
+                title={t(
+                  `このビルドはプロトタイプ装備を${calc.prototypeCount}箇所採用しています`,
+                  `This build uses ${calc.prototypeCount} Prototype item(s)`
+                )}
+                className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-fuchsia-400/70 bg-fuchsia-500/20 px-2.5 py-0.5 text-[10.5px] font-bold text-fuchsia-200 shadow-[0_0_10px_rgba(217,70,239,0.28)]"
+              >
+                <PrototypeEmblem className="h-3 w-3 shrink-0 text-fuchsia-300" />
+                <span>{t(`プロト採用 ×${calc.prototypeCount}`, `PROTO ×${calc.prototypeCount}`)}</span>
+              </span>
+            )}
+            {!isForcedOriginal && iconMode === 'original' && (
+              <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-sky-500/40 bg-sky-500/15 px-2.5 py-0.5 text-[10px] font-bold text-sky-200">
+                <Eye className="h-3 w-3 shrink-0 text-sky-400" />
+                <span>{t('Web公開プレビュー中', 'Web Preview')}</span>
+              </span>
+            )}
+          </div>
+
+          <div className="relative w-full shrink-0 lg:w-[340px]">
+            <select
+              ref={presetSelectRef}
+              value={PRESET_BUILDS.some((p) => p.id === build.id) ? build.id : ''}
+              onChange={(e) => {
+                if (e.target.value) handleLoadPreset(e.target.value);
+              }}
+              title={t(
+                'マウスホイールでプリセットを順番に切り替えできます',
+                'Scroll mouse wheel to cycle through presets'
+              )}
+              aria-label={t('プリセットビルドを選択', 'Select Meta Preset')}
+              className="w-full appearance-none truncate rounded-lg border border-slate-700 bg-slate-900/90 py-1.5 pr-8 pl-3 text-xs font-bold text-slate-200 hover:border-[#ff6b00] focus:border-[#ff6b00] focus:outline-none"
+            >
+              <option value="">
+                {t(`プリセット切替 (全${PRESET_BUILDS.length}件)...`, `Switch Template (${PRESET_BUILDS.length})...`)}
+              </option>
+              {PRESET_CATEGORY_ORDER.map((cat) => {
+                const meta = PRESET_CATEGORY_META[cat];
+                const items = PRESET_BUILDS.filter((p) => (p.presetCategory ?? 'red') === cat);
+                return (
+                  <optgroup key={cat} label={pick(meta.name, meta.nameEn)}>
+                    {items.map((p) => {
+                      const protoCount =
+                        Object.values(p.gear).filter((g) => g.rarity !== 'exotic' && g.prototype?.enabled).length +
+                        Object.values(p.weapons).filter((w) => w.prototype?.enabled).length;
+                      const label = pick(p.name, p.nameEn);
+                      return (
+                        <option key={p.id} value={p.id}>
+                          {protoCount > 0 ? `[PROTO ×${protoCount}] ${label}` : label}
+                        </option>
+                      );
+                    })}
+                  </optgroup>
+                );
+              })}
+            </select>
+            <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+          </div>
+        </section>
+
         {/* Core Telemetry Summary Bar */}
         <section className="shd-panel grid grid-cols-2 gap-3 rounded-xl p-3.5 sm:grid-cols-3 lg:grid-cols-6">
           {/* Core Distribution */}
@@ -2559,13 +2462,6 @@ export default function BuildEditor({ initialBuild }: Props) {
           onOpenTalentBuilder={
             iconMode === 'local' ? () => setShowTalentBuilderModal(true) : undefined
           }
-        />
-      )}
-
-      {showMobilePreview && !isForcedOriginal && !isInDevPreviewFrame && (
-        <DevicePreviewOverlay
-          build={build}
-          onClose={() => setShowMobilePreview(false)}
         />
       )}
     </div>

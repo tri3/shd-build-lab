@@ -1,11 +1,14 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   BookOpen,
+  ChevronDown,
   FileText,
+  HelpCircle,
   Image as ImageIcon,
   KeyRound,
+  Search,
   ShieldCheck,
   Sliders,
   Sparkles,
@@ -13,9 +16,10 @@ import {
   X,
   Youtube,
 } from 'lucide-react';
+import { FAQ_CATEGORIES, FAQ_ITEMS, FaqCategory } from '@/data/faqHelp';
 import { useLanguage } from '@/lib/i18n';
 
-type GuideSection = 'quickstart' | 'text' | 'screenshot' | 'youtube' | 'editor' | 'settings';
+type GuideSection = 'qa' | 'quickstart' | 'text' | 'screenshot' | 'youtube' | 'editor' | 'settings';
 
 interface Props {
   onClose: () => void;
@@ -30,10 +34,35 @@ export default function UserGuideModal({
   onOpenYoutubeTray,
   onOpenTalentBuilder,
 }: Props) {
-  const { t } = useLanguage();
-  const [section, setSection] = useState<GuideSection>('quickstart');
+  const { isEn, t, pick } = useLanguage();
+  const [section, setSection] = useState<GuideSection>('qa');
+  const [faqCategory, setFaqCategory] = useState<'all' | FaqCategory>('all');
+  const [faqQuery, setFaqQuery] = useState('');
+  const [openFaqIds, setOpenFaqIds] = useState<Set<string>>(
+    () => new Set(['faq-author-safety', 'faq-templates', 'faq-colorblind'])
+  );
+
+  const filteredFaqs = useMemo(() => {
+    const q = faqQuery.trim().toLowerCase();
+    return FAQ_ITEMS.filter((item) => {
+      if (faqCategory !== 'all' && item.category !== faqCategory) return false;
+      if (!q) return true;
+      const hay = `${item.qJa} ${item.qEn} ${item.aJa} ${item.aEn} ${item.tags.join(' ')}`.toLowerCase();
+      return hay.includes(q);
+    });
+  }, [faqCategory, faqQuery]);
+
+  const toggleFaq = (id: string) => {
+    setOpenFaqIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
 
   const tabs: { id: GuideSection; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+    { id: 'qa', label: t(`Q&A ヘルプ (${FAQ_ITEMS.length})`, `Q&A Help (${FAQ_ITEMS.length})`), icon: HelpCircle },
     { id: 'quickstart', label: t('はじめに・全体像', 'Quick Start'), icon: BookOpen },
     { id: 'text', label: t('テキスト・音声', 'Text & Voice'), icon: FileText },
     { id: 'screenshot', label: t('スクショ解析', 'Screenshots'), icon: ImageIcon },
@@ -89,14 +118,14 @@ export default function UserGuideModal({
                 key={tab.id}
                 type="button"
                 onClick={() => setSection(tab.id)}
-                className={`flex items-center gap-1.5 rounded-t-lg border-b-2 px-3 py-2 text-xs font-bold transition ${
+                className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-t-lg border-b-2 px-3 py-2 text-xs font-bold transition ${
                   active
                     ? 'border-[#ff6b00] bg-slate-900/90 text-white'
                     : 'border-transparent text-slate-400 hover:bg-slate-900/40 hover:text-slate-200'
                 }`}
               >
-                <Icon className="h-3.5 w-3.5" />
-                {tab.label}
+                <Icon className="h-3.5 w-3.5 shrink-0" />
+                <span>{tab.label}</span>
               </button>
             );
           })}
@@ -104,9 +133,181 @@ export default function UserGuideModal({
 
         {/* Content Body */}
         <div className="flex-1 space-y-4 overflow-y-auto p-5 text-xs leading-relaxed text-slate-300">
+          {/* 0. Q&A Help */}
+          {section === 'qa' && (
+            <div className="space-y-4">
+              {/* Author's Note */}
+              <div className="rounded-xl border border-emerald-500/35 bg-emerald-500/8 p-3.5">
+                <div className="mb-1 flex items-center gap-1.5 text-xs font-bold text-emerald-300">
+                  <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-400" />
+                  <span>{t('作者より', 'From the Author')}</span>
+                </div>
+                <p className="text-xs leading-relaxed text-slate-200">
+                  {t(
+                    'このビルドエディタはよくYouTubeでユーザーのビルドを参考にしている作者が「英語だといまいち説明が分かりにくいなあ。いっそのこと字幕テキストや装備画面から内容を参照してAI処理で反映させれば楽なのでは？」という思い付きから作成しました。ゲームの中身を解析するのではなく、動画やスクショ、テキストでビルドを取り込み構築するので安心してお使いいただけます。',
+                    'Created by an agent who often watches YouTube build guides and thought: "English explanations can be hard to follow—wouldn\'t it be much easier to pull the build straight from captions, screenshots, and video with AI?" This tool never inspects or touches game files or memory; it only reads videos, screenshots, and text, so you can use it with complete peace of mind.'
+                  )}
+                </p>
+              </div>
+
+              {/* Search & Category Filter */}
+              <div className="flex flex-col gap-2.5 rounded-xl border border-slate-800 bg-slate-950/75 p-3.5">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="relative flex-1">
+                    <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
+                    <input
+                      type="text"
+                      value={faqQuery}
+                      onChange={(e) => setFaqQuery(e.target.value)}
+                      placeholder={t(
+                        '質問を検索（例：色覚 / 電波妨害 / プロトタイプ / APIキー / テンプレ...）',
+                        'Search Q&A (e.g. colorblind, disrupt, prototype, API key, template...)'
+                      )}
+                      className="w-full rounded-lg border border-slate-700 bg-slate-900/90 py-1.5 pr-8 pl-8 text-xs text-white placeholder-slate-500 focus:border-[#ff6b00] focus:outline-none"
+                    />
+                    {faqQuery && (
+                      <button
+                        type="button"
+                        onClick={() => setFaqQuery('')}
+                        className="absolute top-1/2 right-2 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:text-white"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    )}
+                  </div>
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaqIds(new Set(filteredFaqs.map((f) => f.id)))}
+                      className="shrink-0 whitespace-nowrap rounded-md border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] font-bold text-slate-300 hover:border-slate-500 hover:text-white"
+                    >
+                      {t('すべて開く', 'Expand All')}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaqIds(new Set())}
+                      className="shrink-0 whitespace-nowrap rounded-md border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] font-bold text-slate-300 hover:border-slate-500 hover:text-white"
+                    >
+                      {t('すべて閉じる', 'Collapse All')}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setFaqCategory('all')}
+                    className={`shrink-0 whitespace-nowrap rounded-md border px-2.5 py-1 text-[11px] font-bold transition ${
+                      faqCategory === 'all'
+                        ? 'border-[#ff6b00] bg-[#ff6b00] text-white'
+                        : 'border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500 hover:text-white'
+                    }`}
+                  >
+                    {t(`すべて (${FAQ_ITEMS.length})`, `All (${FAQ_ITEMS.length})`)}
+                  </button>
+                  {FAQ_CATEGORIES.map((cat) => {
+                    const count = FAQ_ITEMS.filter((i) => i.category === cat.id).length;
+                    const active = faqCategory === cat.id;
+                    return (
+                      <button
+                        key={cat.id}
+                        type="button"
+                        onClick={() => setFaqCategory(cat.id)}
+                        className={`shrink-0 whitespace-nowrap rounded-md border px-2.5 py-1 text-[11px] font-bold transition ${
+                          active
+                            ? 'border-cyan-400 bg-cyan-600 text-white'
+                            : 'border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500 hover:text-white'
+                        }`}
+                      >
+                        {pick(cat.labelJa, cat.labelEn)} ({count})
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Q&A Accordion List */}
+              {filteredFaqs.length === 0 ? (
+                <div className="rounded-xl border border-dashed border-slate-800 py-10 text-center text-slate-400">
+                  {t('一致するQ&Aが見つかりませんでした。別のキーワードをお試しください。', 'No matching Q&A found.')}
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  {filteredFaqs.map((item) => {
+                    const isOpen = openFaqIds.has(item.id);
+                    const catMeta = FAQ_CATEGORIES.find((c) => c.id === item.category);
+                    return (
+                      <div
+                        key={item.id}
+                        className={`overflow-hidden rounded-xl border transition ${
+                          isOpen
+                            ? 'border-cyan-500/45 bg-slate-900/90'
+                            : 'border-slate-800 bg-slate-950/70 hover:border-slate-700'
+                        }`}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => toggleFaq(item.id)}
+                          aria-expanded={isOpen}
+                          className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left"
+                        >
+                          <div className="flex min-w-0 items-start gap-2.5">
+                            <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#ff6b00]/20 font-mono text-[11px] font-black text-[#ff8c2a]">
+                              Q
+                            </span>
+                            <div className="min-w-0">
+                              <div className="text-[12.5px] font-bold text-white">
+                                {isEn ? item.qEn : item.qJa}
+                              </div>
+                              {catMeta && (
+                                <span className="mt-1 inline-block rounded border border-slate-700/80 bg-slate-900 px-1.5 py-0.2 text-[9.5px] font-semibold text-slate-400">
+                                  {pick(catMeta.labelJa, catMeta.labelEn)}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                          <ChevronDown
+                            className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${
+                              isOpen ? 'rotate-180 text-cyan-300' : ''
+                            }`}
+                          />
+                        </button>
+                        {isOpen && (
+                          <div className="border-t border-slate-800/80 bg-slate-950/60 px-4 py-3">
+                            <div className="flex items-start gap-2.5">
+                              <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-cyan-500/20 font-mono text-[11px] font-black text-cyan-300">
+                                A
+                              </span>
+                              <p className="whitespace-pre-line text-xs leading-relaxed text-slate-200">
+                                {isEn ? item.aEn : item.aJa}
+                              </p>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
+
           {/* 1. Quick Start */}
           {section === 'quickstart' && (
             <div className="space-y-4">
+              <div className="rounded-xl border border-emerald-500/35 bg-emerald-500/8 p-4">
+                <div className="mb-1.5 flex items-center gap-1.5 text-sm font-bold text-emerald-300">
+                  <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-400" />
+                  <span>{t('作者より', 'From the Author')}</span>
+                </div>
+                <p className="text-xs leading-relaxed text-slate-200">
+                  {t(
+                    'このビルドエディタはよくYouTubeでユーザーのビルドを参考にしている作者が「英語だといまいち説明が分かりにくいなあ。いっそのこと字幕テキストや装備画面から内容を参照してAI処理で反映させれば楽なのでは？」という思い付きから作成しました。ゲームの中身を解析するのではなく、動画やスクショ、テキストでビルドを取り込み構築するので安心してお使いいただけます。',
+                    'Created by an agent who often watches YouTube build guides and thought: "English explanations can be hard to follow—wouldn\'t it be much easier to pull the build straight from captions, screenshots, and video with AI?" This tool never inspects or touches game files or memory; it only reads videos, screenshots, and text, so you can use it with complete peace of mind.'
+                  )}
+                </p>
+              </div>
+
               <div className="rounded-xl border border-[#ff6b00]/35 bg-[#ff6b00]/8 p-4">
                 <h3 className="mb-2 text-sm font-bold text-orange-200">
                   {t('3ステップでビルドを作成・解析', 'Build & Analyze in 3 Steps')}
@@ -115,8 +316,8 @@ export default function UserGuideModal({
                   <li>
                     <span className="font-bold text-[#ff8c2a]">STEP 1：</span>
                     {t(
-                      'ヘッダー2段目の「総合取り込み」を開き、テキスト略称・マイク音声・ゲーム画面スクショ・YouTube URL のいずれか（または組み合わせ）で取り込みます。',
-                      'Open "Unified Import" in Row 2 and load from shorthand text, voice, screenshots, or a YouTube URL (or combine them).'
+                      'ヘッダー上部の「取り込み ▾」→「総合取り込み」を開き、テキスト略称・マイク音声・ゲーム画面スクショ・YouTube URL のいずれか（または組み合わせ）で取り込みます。',
+                      'Open "Import ▾" -> "Unified Import" in the top bar and load from shorthand text, voice, screenshots, or a YouTube URL (or combine them).'
                     )}
                   </li>
                   <li>
