@@ -349,13 +349,6 @@ export default function WeaponEditorModal({
             </div>
           ) : (
           <>
-          {/* Flavor Text (Lore) */}
-          {currentDef.flavorTextJa && !weapon.customNameJa && (
-            <div className="rounded-lg border-l-2 border-[#ff6b00]/70 bg-slate-950/75 px-3.5 py-2.5 text-xs leading-relaxed italic text-slate-300">
-              {pick(currentDef.flavorTextJa, currentDef.flavorTextEn)}
-            </div>
-          )}
-
           {/* Core 1, Core 2, Attribute 3 */}
           <div className="rounded-lg border border-slate-800 bg-slate-950/60 p-4 space-y-3">
             <div className="flex items-center justify-between">

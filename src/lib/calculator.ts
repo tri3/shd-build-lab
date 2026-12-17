@@ -65,6 +65,29 @@ export interface ActiveGearSetSummary {
   hasBackpackTalent: boolean;
 }
 
+export interface HazardBreakdownItem {
+  sourceJa: string;
+  sourceEn: string;
+  value: number;
+}
+
+export interface StatusResistancesSummary {
+  hazardProt: number;
+  hazardBreakdown: HazardBreakdownItem[];
+  disruptRes: number;
+  disruptResRaw: number;
+  disruptModBonus: number;
+  bleedRes: number;
+  bleedResRaw: number;
+  bleedModBonus: number;
+  burnRes: number;
+  shockRes: number;
+  disorientRes: number;
+  blindDeafRes: number;
+  ensnareRes: number;
+  pulseRes: number;
+}
+
 export interface BuildCalculationResult {
   cores: {
     red: number;
@@ -91,6 +114,7 @@ export interface BuildCalculationResult {
   totalHealth: number;
   armorRegenPerSec: number;
   armorOnKillAmount: number;
+  statusResistances: StatusResistancesSummary;
   dps: {
     weaponNameJa: string;
     weaponNameEn: string;
@@ -154,10 +178,19 @@ function createEmptyStats(): Record<StatKey, number> {
     armor_regen_flat: 0,
     armor_regen_pct: 0,
     armor_on_kill_pct: 0,
+    armor_on_kill_flat: 0,
     health_flat: 0,
     health_pct: 0,
     explosive_res: 0,
     hazard_prot: 0,
+    bleed_res: 0,
+    blind_deaf_res: 0,
+    burn_res: 0,
+    disorient_res: 0,
+    disrupt_res: 0,
+    ensnare_res: 0,
+    pulse_res: 0,
+    shock_res: 0,
     pfe: 0,
     incoming_repairs: 0,
     skill_tier: 0,
@@ -204,6 +237,15 @@ export function calculateBuild(
 
   const addStat = (stat: StatKey, value: number) => {
     stats[stat] = (stats[stat] || 0) + value;
+  };
+  const hazardBreakdown: HazardBreakdownItem[] = [];
+  const addHazardSource = (sourceJa: string, sourceEn: string, value: number) => {
+    if (value <= 0) return;
+    hazardBreakdown.push({
+      sourceJa,
+      sourceEn,
+      value: Number(value.toFixed(1)),
+    });
   };
 
   let redCores = 0;
@@ -253,6 +295,9 @@ export function calculateBuild(
       if (sch.addedBonuses) {
         for (const b of sch.addedBonuses) {
           addStat(b.stat, b.value);
+          if (b.stat === 'hazard_prot') {
+            addHazardSource(`スケマティック (${sch.nameJa})`, `Schematic (${sch.nameEn})`, b.value);
+          }
         }
       }
       if (sch.augmentEfficiencyPct) {
@@ -290,7 +335,7 @@ export function calculateBuild(
       addStat('weapon_damage', 15);
       addStat('armor_flat', 170000);
       addStat('skill_tier', 1);
-    } else {
+    } else if (g.core.value > 0) {
       if (g.core.type === 'weapon_damage') {
         redCores += 1;
         addStat('weapon_damage', g.core.value);
@@ -304,9 +349,26 @@ export function calculateBuild(
       }
     }
 
+    // Exotic passive bonuses (e.g. Nurse's Kneepads +40% Hazard Protection)
+    if (exoticDef?.passiveBonuses) {
+      for (const pb of exoticDef.passiveBonuses) {
+        addStat(pb.stat, pb.value);
+        if (pb.stat === 'hazard_prot') {
+          addHazardSource(exoticDef.nameJa, exoticDef.nameEn, pb.value);
+        }
+      }
+    }
+
     // Minor attributes
     for (const attr of g.attributes) {
       addStat(attr.stat, attr.value);
+      if (attr.stat === 'hazard_prot' && attr.value > 0) {
+        addHazardSource(
+          `${slotMeta.nameJa}（特性）`,
+          `${slotMeta.nameEn} (Attr)`,
+          attr.value
+        );
+      }
     }
 
     // Gear mods
@@ -317,11 +379,13 @@ export function calculateBuild(
     // Gear Prototype (non-exotic only)
     registerPrototype(g.prototype, g.rarity === 'exotic', slotMeta.nameJa, slotMeta.nameEn);
 
-    // Count sets
-    if (g.rarity === 'brand' || g.rarity === 'named') {
-      brandCounts[g.itemId] = (brandCounts[g.itemId] || 0) + 1;
-    } else if (g.rarity === 'gearset') {
-      gearSetCounts[g.itemId] = (gearSetCounts[g.itemId] || 0) + 1;
+    // Count sets (ignore empty unconfirmed slots)
+    if (g.itemId) {
+      if (g.rarity === 'brand' || g.rarity === 'named') {
+        brandCounts[g.itemId] = (brandCounts[g.itemId] || 0) + 1;
+      } else if (g.rarity === 'gearset') {
+        gearSetCounts[g.itemId] = (gearSetCounts[g.itemId] || 0) + 1;
+      }
     }
   }
 
@@ -338,6 +402,13 @@ export function calculateBuild(
         activeBonuses.push(b);
         addStat(b.stat, b.value);
         if (b.stat === 'skill_tier') yellowCores += b.value;
+        if (b.stat === 'hazard_prot') {
+          addHazardSource(
+            `${def.nameJa} (${i + 1}部位)`,
+            `${def.nameEn} (${i + 1}pc)`,
+            b.value
+          );
+        }
       }
     }
     activeBrands.push({
@@ -361,8 +432,18 @@ export function calculateBuild(
     const has2pc = effectiveCount >= 2;
     const has3pc = effectiveCount >= 3;
     const has4pc = effectiveCount >= 4;
-    if (has2pc) addStat(def.bonus2pc.stat, def.bonus2pc.value);
-    if (has3pc) addStat(def.bonus3pc.stat, def.bonus3pc.value);
+    if (has2pc) {
+      addStat(def.bonus2pc.stat, def.bonus2pc.value);
+      if (def.bonus2pc.stat === 'hazard_prot') {
+        addHazardSource(`${def.nameJa} (2部位)`, `${def.nameEn} (2pc)`, def.bonus2pc.value);
+      }
+    }
+    if (has3pc) {
+      addStat(def.bonus3pc.stat, def.bonus3pc.value);
+      if (def.bonus3pc.stat === 'hazard_prot') {
+        addHazardSource(`${def.nameJa} (3部位)`, `${def.nameEn} (3pc)`, def.bonus3pc.value);
+      }
+    }
     if (setId === 'hunters_fury' && has2pc) {
       // Hunter's Fury 2pc gives both +15% Shotgun AND +15% SMG damage
       addStat('smg_damage', 15);
@@ -383,6 +464,7 @@ export function calculateBuild(
     if (setId === 'apex_protocol' && has3pc) {
       // Apex Protocol 3pc gives +15% Weapon Handling AND +15% Hazard Protection
       addStat('hazard_prot', 15);
+      addHazardSource(`${def.nameJa} (3部位)`, `${def.nameEn} (3pc)`, 15);
     }
     activeGearSets.push({
       setId,
@@ -422,6 +504,9 @@ export function calculateBuild(
   addStat('health_pct', w.health * 0.2);
   addStat('explosive_res', w.explosiveRes * 0.2);
   addStat('hazard_prot', w.hazardProt * 0.2);
+  if (w.hazardProt > 0) {
+    addHazardSource('SHDウォッチ', 'SHD Watch', w.hazardProt * 0.2);
+  }
   addStat('skill_damage', w.skillDamage * 0.2);
   addStat('skill_haste', w.skillHaste * 0.2);
   addStat('skill_repair', w.skillRepair * 0.2);
@@ -562,7 +647,31 @@ export function calculateBuild(
   const armorRegenPerSec = Math.round(
     stats.armor_regen_flat + totalArmor * (stats.armor_regen_pct / 100)
   );
-  const armorOnKillAmount = Math.round(totalArmor * (stats.armor_on_kill_pct / 100));
+  const armorOnKillAmount = Math.round(
+    totalArmor * (stats.armor_on_kill_pct / 100) + stats.armor_on_kill_flat
+  );
+
+  const hazardProt = Number(stats.hazard_prot.toFixed(1));
+  const disruptModBonus = Number(stats.disrupt_res.toFixed(1));
+  const bleedModBonus = Number(stats.bleed_res.toFixed(1));
+  const disruptResRaw = Number((hazardProt + disruptModBonus).toFixed(1));
+  const bleedResRaw = Number((hazardProt + bleedModBonus).toFixed(1));
+  const statusResistances: StatusResistancesSummary = {
+    hazardProt,
+    hazardBreakdown,
+    disruptRes: Math.min(100, disruptResRaw),
+    disruptResRaw,
+    disruptModBonus,
+    bleedRes: Math.min(100, bleedResRaw),
+    bleedResRaw,
+    bleedModBonus,
+    burnRes: Math.min(100, Number((hazardProt + stats.burn_res).toFixed(1))),
+    shockRes: Math.min(100, Number((hazardProt + stats.shock_res).toFixed(1))),
+    disorientRes: Math.min(100, Number((hazardProt + stats.disorient_res).toFixed(1))),
+    blindDeafRes: Math.min(100, Number((hazardProt + stats.blind_deaf_res).toFixed(1))),
+    ensnareRes: Math.min(100, Number((hazardProt + stats.ensnare_res).toFixed(1))),
+    pulseRes: Math.min(100, Number((hazardProt + stats.pulse_res).toFixed(1))),
+  };
 
   const rawChc = Number(stats.chc.toFixed(1));
   const effectiveChc = Math.min(60, rawChc);
@@ -811,6 +920,7 @@ export function calculateBuild(
     totalHealth,
     armorRegenPerSec,
     armorOnKillAmount,
+    statusResistances,
     dps: {
       weaponNameJa: activeEquippedWeapon.customNameJa || weaponDef?.nameJa || '未選択',
       weaponNameEn: activeEquippedWeapon.customNameEn || weaponDef?.nameEn || 'Unselected',

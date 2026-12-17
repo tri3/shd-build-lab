@@ -1,4 +1,71 @@
-import { DivisionBuild, ShdWatchState } from '@/types/build';
+import { DivisionBuild, PresetCategory, ShdWatchState } from '@/types/build';
+import { EXPANDED_PRESET_BUILDS } from './presetsExpanded';
+
+export interface PresetCategoryMeta {
+  id: PresetCategory;
+  name: string;
+  nameEn: string;
+  shortName: string;
+  shortNameEn: string;
+  description: string;
+  descriptionEn: string;
+  accentHex: string;
+  badgeClass: string;
+  activeTabClass: string;
+}
+
+export const PRESET_CATEGORY_ORDER: PresetCategory[] = ['red', 'blue', 'yellow', 'fun'];
+
+export const PRESET_CATEGORY_META: Record<PresetCategory, PresetCategoryMeta> = {
+  red: {
+    id: 'red',
+    name: '赤ビルド（攻撃・DPS）',
+    nameEn: 'Red Builds (Offense / DPS)',
+    shortName: '赤（火力）',
+    shortNameEn: 'Red (DPS)',
+    description: '高クリダメ・高クリ率・高HSスナイパー・CQB・LMG殲滅など純火力特化テンプレート',
+    descriptionEn: 'High CHD, High CHC, One-Shot Sniper, CQB SMG, LMG, and AoE crit DPS templates.',
+    accentHex: '#ef4444',
+    badgeClass: 'border-red-500/45 bg-red-500/15 text-red-300',
+    activeTabClass: 'border-red-500 bg-red-600 text-white shadow',
+  },
+  blue: {
+    id: 'blue',
+    name: '青ビルド（防御・タンク・耐性）',
+    nameEn: 'Blue Builds (Tank / Hazard / PFE)',
+    shortName: '青（防御）',
+    shortNameEn: 'Blue (Tank)',
+    description: '状態異常耐性100%・対ハンター＆ガーディアン・妨害/出血無効火力・デバフ拡散・不沈艦盾',
+    descriptionEn: '100% Hazard Protection, Anti-Hunter/Guardian PFE, Disrupt/Bleed-proof DPS, Debuff & Regen Tanks.',
+    accentHex: '#3b82f6',
+    badgeClass: 'border-blue-500/45 bg-blue-500/15 text-blue-300',
+    activeTabClass: 'border-blue-500 bg-blue-600 text-white shadow',
+  },
+  yellow: {
+    id: 'yellow',
+    name: '黄ビルド（スキル・ヒーラー・支援）',
+    nameEn: 'Yellow Builds (Skill / Healer / CC)',
+    shortName: '黄（スキル）',
+    shortNameEn: 'Yellow (Skill)',
+    description: '高スキルダメ砲台・CD短縮ループ・プロキシ破壊ヒーラー・高回復レイド支援・状態異常CC',
+    descriptionEn: 'High Skill Damage, Cooldown Loop, Proxy-Destroyer Healer, Raid Healer, Artillery & Status CC.',
+    accentHex: '#eab308',
+    badgeClass: 'border-amber-400/45 bg-amber-500/15 text-amber-200',
+    activeTabClass: 'border-amber-400 bg-amber-500 text-slate-950 shadow',
+  },
+  fun: {
+    id: 'fun',
+    name: '1芸・面白特化ビルド',
+    nameEn: 'One-Trick & Specialty Fun Builds',
+    shortName: '1芸（特化）',
+    shortNameEn: 'One-Trick',
+    description: '抜刀ワンパン・敵弾跳ね返し・無限グレネード・近接パンチ・360°火炎放射・カバー疾走など',
+    descriptionEn: 'Quickdraw Regulus, Bullet Deflector, Infinite Grenadier, Iron Fist Melee, 360° Flame & Cover-Sprint.',
+    accentHex: '#a855f7',
+    badgeClass: 'border-purple-400/45 bg-purple-500/15 text-purple-200',
+    activeTabClass: 'border-purple-400 bg-purple-600 text-white shadow',
+  },
+};
 
 export const MAX_SHD_WATCH: ShdWatchState = {
   weaponDamage: 50,
@@ -38,17 +105,23 @@ export const ZERO_SHD_WATCH: ShdWatchState = {
   ammoCapacity: 0,
 };
 
-export const PRESET_BUILDS: DivisionBuild[] = [
+const CORE_Y8S4_PRESET_BUILDS: DivisionBuild[] = [
   {
     id: 'preset-y8s4-pfe-striker',
-    name: '[Y8S4] エリート防御(PFE) 青ストライカー × メメント',
-    nameEn: "[Y8S4] PFE Striker's Battlegear × Memento",
+    presetCategory: 'blue',
+    presetTags: ['青/赤', 'PFE', 'エリート防御', 'ストライカー', 'メメント', 'ソロ鉄板'],
+    name: '[Y8S4] エリート防御(PFE) 青ストライカー × メメント（赤3・青4・黄1）',
+    nameEn: "[Y8S4] PFE Blue Striker × Memento (3R / 4B / 1Y)",
     description:
-      'Y8S4「Spearfall」レジェンダリー・オープンワールド＆エスカレーション対応のソロ最強クラスDPS。シェリフ／セント・エルモズエンジン＋ストライカーバトルギア4部位＋メメント＋パリセイドスチールワーク（オブリテレイト）にPFE MODを積み、高火力と鉄壁の対エリート耐久を両立。',
+      'レジェンダリー・オープンワールド＆エスカレーション対応のソロ鉄板DPS。セント・エルモズエンジン＋ストライカー4部位（青2・赤2）＋メメント（赤1・青1・黄1）＋パリセイド（青・オブリテレイト）にPFE MOD 3枠を積み、盾Tier5と高火力を両立（プロトタイプ化なし）。',
     descriptionEn:
-      "Top-tier solo DPS for Y8S4 Spearfall Legendary, Open World, and Escalation. Combines St. Elmo's Engine / Sheriff, 4pc Striker's Battlegear, Memento, and a Palisade Steelworks chest (Obliterate) stacked with Protection from Elites mods for lethal firepower and rock-solid elite survivability.",
+      "Top-tier solo DPS for Legendary, Open World, and Escalation. Combines St. Elmo's Engine, 4pc Striker's Battlegear (2B/2R), Memento (1R/1B/1Y), and a Blue Palisade chest (Obliterate) with 3x PFE mods for Shield Tier 5 and lethal firepower (no prototypes).",
+    playstyle:
+      '1. 開幕はロックンロールでストライカースタックを一気に稼ぎ、セント・エルモズエンジンへ切替えてエリートを集中撃破。\n2. 倒した敵のメメントトロフィーを積極的に回収し、30スタックの長期バフ（武器ダメ+30%・アーマー自動回復+3%）とボーナスアーマーを維持。\n3. PFE39%＋盾Tier5のおかげでエリート敵の前でも撃ち合えるが、赤・紫の雑魚敵はPFE対象外なので優先して処理する。',
+    playstyleEn:
+      "1. Build Striker stacks fast with Rock n' Roll, then swap to St. Elmo's Engine to burn down elites.\n2. Collect Memento trophies continuously to stack +30% Weapon Damage, +3% Armor Regen, and bonus armor.\n3. Prioritize red/purple adds first since PFE only mitigates Elites.",
     author: 'Y8S4 Spearfall Meta',
-    updatedAt: '2026-12-10',
+    updatedAt: '2026-12-12',
     specializationId: 'gunner',
     grenadeId: 'riot_foam_grenade',
     weapons: {
@@ -88,17 +161,11 @@ export const PRESET_BUILDS: DivisionBuild[] = [
         slot: 'mask',
         rarity: 'gearset',
         itemId: 'striker',
-        core: { type: 'weapon_damage', value: 15 },
+        core: { type: 'armor', value: 170000 },
         attributes: [{ stat: 'chc', value: 6 }],
         mods: [{ stat: 'pfe', value: 13 }],
         talentId: null,
         expertise: 15,
-        prototype: {
-          enabled: true,
-          augmentId: 'echo',
-          augmentLevel: 10,
-          schematicId: 'gearset_advanced_all_166', // ブラックジャック (CHD +2.6%)
-        },
       },
       backpack: {
         slot: 'backpack',
@@ -122,28 +189,16 @@ export const PRESET_BUILDS: DivisionBuild[] = [
         mods: [{ stat: 'pfe', value: 13 }],
         talentId: 'obliterate',
         expertise: 15,
-        prototype: {
-          enabled: true,
-          augmentId: 'quantum',
-          augmentLevel: 10,
-          schematicId: 'brand_experimental_all_153', // オプティマイザー (CHD +3.5% / オーグメント効率 +6%)
-        },
       },
       gloves: {
         slot: 'gloves',
         rarity: 'gearset',
         itemId: 'striker',
-        core: { type: 'weapon_damage', value: 15 },
-        attributes: [{ stat: 'chd', value: 12 }],
+        core: { type: 'armor', value: 170000 },
+        attributes: [{ stat: 'chc', value: 6 }],
         mods: [],
         talentId: null,
         expertise: 15,
-        prototype: {
-          enabled: true,
-          augmentId: 'paradox',
-          augmentLevel: 10,
-          schematicBonus: null,
-        },
       },
       holster: {
         slot: 'holster',
@@ -171,12 +226,18 @@ export const PRESET_BUILDS: DivisionBuild[] = [
   },
   {
     id: 'preset-y8s4-field-general-tank',
+    presetCategory: 'blue',
+    presetTags: ['Y8S4', '青/黄', 'フィールドジェネラル', 'ビーコン', 'サポートタンク', 'プロトタイプ'],
     name: '[Y8S4最注目] フィールドジェネラル × ビーコン × キーパー',
     nameEn: '[Y8S4 Meta] Field General × Beacon × Keeper Support Tank',
     description:
       'Y8S4環境を塗り替えた最強サポートタンク。プロトタイプ黄コア2部位（1.5×2＝3.0）＋FG3部位(+1)＋テクニシャン(+1)でスキルクラス5＆盾Tier6を達成しつつ、赤1・青3を両立してモスキート固定＆味方へ莫大なボーナスアーマー・CHD+30%・DTTOOC+30%を供給。',
     descriptionEn:
       'Meta-defining Y8S4 support tank. Uses 2 Prototype Yellow cores (1.5×2 = 3.0) + Field General 3pc (+1) + Technician (+1) to reach Skill Tier 5 and Shield Tier 6 while running 1 Red and 3 Blue cores—holding aggro with Mosquito while feeding allies massive Bonus Armor, +30% CHD, and +30% DTTOOC.',
+    playstyle:
+      '1. ブルワークシールドを展開して最前線へ出て、モスキートでボス・エリートへ10発当ててヘイトを完全固定する。\n2. 味方の攻撃陣地へプレシジョンスマートカバーを展開し、フィールドジェネラル＆ビーコンのバフ（CHD+30%・DTTOOC+30%・莫大なボーナスアーマー）を供給。\n3. 敵の攻撃を受け続けてキーパー（パーフェクトプロテクター）を発動し、味方全員の生存と火力を同時に支え続ける。',
+    playstyleEn:
+      '1. Frontline with Bulwark Shield and tag priority bosses/elites with Mosquito to lock aggro onto yourself.\n2. Deploy Precision Smart Cover on your DPS squad to feed Field General & Beacon buffs (+30% CHD, +30% DTTOOC, massive Bonus Armor).\n3. Absorb fire on your shield to continuously proc Perfect Protector for the whole team.',
     author: 'Y8S4 Spearfall Meta',
     updatedAt: '2026-12-10',
     specializationId: 'technician',
@@ -223,12 +284,6 @@ export const PRESET_BUILDS: DivisionBuild[] = [
         mods: [{ stat: 'pfe', value: 13 }],
         talentId: null,
         expertise: 15,
-        prototype: {
-          enabled: true,
-          augmentId: 'entropy',
-          augmentLevel: 10,
-          schematicId: 'gearset_advanced_mask_165', // ブライト・ウォード (アーマー +38,250 / 状態異常耐性 +11.3%)
-        },
       },
       backpack: {
         slot: 'backpack',
@@ -243,12 +298,6 @@ export const PRESET_BUILDS: DivisionBuild[] = [
         mods: [{ stat: 'pfe', value: 13 }],
         talentId: 'perfect_protector',
         expertise: 15,
-        prototype: {
-          enabled: true,
-          augmentId: 'quantum',
-          augmentLevel: 10,
-          schematicId: 'brand_experimental_all_154', // セーフガード (状態異常耐性 +3.5% / 値入替 100%)
-        },
       },
       chest: {
         slot: 'chest',
@@ -311,12 +360,18 @@ export const PRESET_BUILDS: DivisionBuild[] = [
   },
   {
     id: 'preset-y8s4-august-hs-observer',
+    presetCategory: 'red',
+    presetTags: ['Y8S4', '赤6', 'オーガスト', 'フォワード・オブザーバー', 'ヘッドショット', 'AR'],
     name: '[Y8S4新エキゾ] オーガスト HS特化 × フォワード・オブザーバー',
     nameEn: '[Y8S4 Exotic] August Headshot × Forward Observer',
     description:
       'Y8S4新エキゾチックAR「オーガスト」（リロード後HSD+150%＆命中率+100%）と新エキゾチックマスク「フォワード・オブザーバー」（マーク敵被ダメ+10%）を組み合わせた精密ヘッドショット＆支援火力ビルド。',
     descriptionEn:
       'Precision headshot and team-support DPS pairing the Y8S4 exotic AR August (+150% Headshot Damage & +100% Accuracy after reload) with the Forward Observer exotic mask (+10% Amplified Damage on marked targets and 10% squad armor repair on kill).',
+    playstyle:
+      '1. プレシジョンスマートカバーを展開し、オーガストで敵へ25スタック（50発命中）を素早く溜める。\n2. リロードを挟んで「10秒間 命中率+100%＆HSD+150%」のコンバージェントを起動し、レーザービームのような精密フルオートで頭部を連射。\n3. フォワード・オブザーバーで1秒照準した敵へ+10%増幅マークを付け、撃破ごとに味方全体のアーマーも10%修復する。',
+    playstyleEn:
+      '1. Drop Precision Smart Cover and quickly build 25 Convergent stacks with August.\n2. Reload to unleash 10s of +100% Accuracy and +150% Headshot Damage, beaming enemy heads at full auto.\n3. Aim 1s to apply Forward Observer (+10% amp mark) and heal your whole squad 10% armor on every kill.',
     author: 'Y8S4 Spearfall Meta',
     updatedAt: '2026-12-10',
     specializationId: 'sharpshooter',
@@ -431,12 +486,18 @@ export const PRESET_BUILDS: DivisionBuild[] = [
   },
   {
     id: 'preset-y8s4-tipping-scales-lmg',
+    presetCategory: 'red',
+    presetTags: ['Y8S4', '赤6', 'LMG', 'ティッピングスケール', 'ブルースクリーン', 'ボス溶解'],
     name: '[Y8S4 LMG最強] ティッピングスケール × ブルースクリーン',
     nameEn: '[Y8S4 LMG] Tipping Scales × Bluescreen',
     description:
       '継続射撃でクリティカルダメージを極限まで跳ね上げるティッピングスケール4部位に、ブルースクリーン＋コントラクターグローブ＋コヨーテマスクを合わせたレイド＆レジェンダリー定番LMGボス溶解ビルド。',
     descriptionEn:
       "Raid and Legendary boss-melting LMG staple combining 4pc Tipping Scales (sky-high sustained Critical Hit Damage) with Bluescreen, Contractor's Gloves, and Coyote's Mask.",
+    playstyle:
+      '1. カバーからブルースクリーンを継続射撃し、ティッピングスケールのクリダメスタックとブルースクリーンのマークを同時蓄積。\n2. 敵のラッシュやスキル展開に合わせてバンシーPulseを撃ち、ブルースクリーンの広範囲EMP・混乱・パルスを一斉起爆。\n3. 200発マガジンを活かしてリロードを挟まずボスや大型敵を削り切る。',
+    playstyleEn:
+      '1. Hold down the trigger with Bluescreen from cover to simultaneously ramp Tipping Scales CHD and Bluescreen marks.\n2. Trigger Banshee Pulse to detonate Bluescreen AoE EMP/Disrupt/Pulse across marked enemies.\n3. Leverage the 200-round belt to melt bosses with minimal reload downtime.',
     author: 'Y8S4 Spearfall Meta',
     updatedAt: '2026-12-10',
     specializationId: 'gunner',
@@ -483,7 +544,7 @@ export const PRESET_BUILDS: DivisionBuild[] = [
           { stat: 'chc', value: 6 },
           { stat: 'chd', value: 12 },
         ],
-        mods: [{ stat: 'chc', value: 6 }],
+        mods: [{ stat: 'chd', value: 12 }],
         talentId: null,
         expertise: 15,
       },
@@ -493,7 +554,7 @@ export const PRESET_BUILDS: DivisionBuild[] = [
         itemId: 'tipping_scales',
         core: { type: 'weapon_damage', value: 15 },
         attributes: [{ stat: 'chc', value: 6 }],
-        mods: [{ stat: 'chc', value: 6 }],
+        mods: [{ stat: 'chd', value: 12 }],
         talentId: null,
         expertise: 15,
       },
@@ -547,14 +608,20 @@ export const PRESET_BUILDS: DivisionBuild[] = [
   },
   {
     id: 'preset-y8s4-refactor-skill',
-    name: '[Y8S4 バトルヒーラー] リファクター × コンデンサー（赤1・青1・黄6）',
-    nameEn: '[Y8S4 Healer] Refactor × Capacitor (1R / 1B / 6Y)',
+    presetCategory: 'yellow',
+    presetTags: ['Y8S4', '黄6', 'バトルヒーラー', 'リファクター', 'コンデンサー'],
+    name: '[Y8S4 バトルヒーラー] リファクター × コンデンサー（赤1・黄6）',
+    nameEn: '[Y8S4 Healer] Refactor × Capacitor (1R / 6Y)',
     description:
-      'プロトタイプ黄コア3部位（1.5×3＝4.5）＋ウェーブフォーム(+1)＋テクニシャン(+1)でフルスキルクラス6を確保しつつ、空いた2部位に赤コア1・青コア1を導入。アサルトタレット＆ストライカードローンのスキル回復とコンデンサーの銃撃火力を高次元で両立。',
+      'リファクター4部位（黄3・赤1）＋フォースマルチプライヤー（黄1）＋ウェーブフォーム（黄1）＋テクニシャン（+1）により、プロトタイプ化なしでフルスキルクラス6と赤コア1を両立。アサルトタレット＆ストライカードローンの継続回復とコンデンサーの銃撃火力を両立。',
     descriptionEn:
-      'Reaches full Skill Tier 6 using 3 Prototype Yellow cores (1.5×3 = 4.5) + Waveform (+1) + Technician (+1), freeing 2 slots for 1 Red and 1 Blue core. Blends continuous Refactor healing from Assault Turret & Striker Drone with Capacitor weapon DPS.',
+      'Reaches full Skill Tier 6 without prototypes using 4pc Refactor (3Y/1R) + Force Multiplier (1Y) + Waveform (1Y) + Technician (+1). Blends continuous Refactor healing from Assault Turret & Striker Drone with Capacitor weapon DPS.',
+    playstyle:
+      '1. アサルトタレットとストライカードローンを常時展開し、2つのスキルダメージをリファクター4部位効果で味方全員の自動アーマー回復へ変換。\n2. 自身はカバーからコンデンサーを撃ち込んで40スタック＆パーフェクトコンバインドアームズを維持し、スキル火力＝回復量をさらに引き上げる。\n3. 味方がピンチでも回復スキルに持ち替える必要はなく、タレット＆ドローンに高HP敵を撃たせ続けるほど回復量が増える。',
+    playstyleEn:
+      '1. Keep Assault Turret and Striker Drone active at all times so Refactor converts their damage into constant squad-wide armor repair.\n2. Fire Capacitor from cover to maintain 40 stacks and Perfect Combined Arms—more skill damage directly means more healing.\n3. Focus your skills on high-HP targets to generate uninterrupted healing pulses.',
     author: 'Y8S4 Spearfall Meta',
-    updatedAt: '2026-12-10',
+    updatedAt: '2026-12-12',
     specializationId: 'technician',
     grenadeId: 'emp_grenade',
     weapons: {
@@ -599,12 +666,6 @@ export const PRESET_BUILDS: DivisionBuild[] = [
         mods: [{ stat: 'skill_haste', value: 12 }],
         talentId: null,
         expertise: 15,
-        prototype: {
-          enabled: true,
-          augmentId: 'anomaly',
-          augmentLevel: 10,
-          schematicId: 'gearset_experimental_all_172', // スーパーチャージ (スキルダメージ +3.5%)
-        },
       },
       backpack: {
         slot: 'backpack',
@@ -619,12 +680,6 @@ export const PRESET_BUILDS: DivisionBuild[] = [
         mods: [{ stat: 'skill_haste', value: 12 }],
         talentId: 'perfect_combined_arms',
         expertise: 15,
-        prototype: {
-          enabled: true,
-          augmentId: 'synesthesia',
-          augmentLevel: 10,
-          schematicId: 'brand_experimental_all_153', // オプティマイザー (CHD +3.5% / オーグメント効率 +6%)
-        },
       },
       chest: {
         slot: 'chest',
@@ -635,12 +690,6 @@ export const PRESET_BUILDS: DivisionBuild[] = [
         mods: [{ stat: 'skill_haste', value: 12 }],
         talentId: null,
         expertise: 15,
-        prototype: {
-          enabled: true,
-          augmentId: 'quantum',
-          augmentLevel: 10,
-          schematicBonus: null,
-        },
       },
       gloves: {
         slot: 'gloves',
@@ -669,7 +718,7 @@ export const PRESET_BUILDS: DivisionBuild[] = [
         slot: 'kneepads',
         rarity: 'gearset',
         itemId: 'refactor',
-        core: { type: 'armor', value: 170000 },
+        core: { type: 'skill_tier', value: 1 },
         attributes: [{ stat: 'skill_damage', value: 10 }],
         mods: [],
         talentId: null,
@@ -681,12 +730,18 @@ export const PRESET_BUILDS: DivisionBuild[] = [
   },
   {
     id: 'preset-y8s4-apex-hybrid',
+    presetCategory: 'fun',
+    presetTags: ['Y8S4', 'ハイブリッド', 'エーペックスプロトコル', '赤青黄', 'プロトタイプ'],
     name: '[Y8S4 ハイブリッド] エーペックスプロトコル × セント・エルモ',
     nameEn: "[Y8S4 Hybrid] Apex Protocol × St. Elmo's Engine",
     description:
       'セントラルパーク拡張〜Y8S4環境で注目の「エーペックスプロトコル」4部位構成。プロトタイプ黄コア2部位（1.5×2＝3.0）＋テクニシャン(+1)でベーススキルクラス4・盾Tier5を確保し、赤3・青1（ピカロズ）を積みながらエーペックスエンジン2段階で即スキルクラス6＆武器ダメ+195%に到達。',
     descriptionEn:
       "4pc Apex Protocol hybrid meta build. Secures base Skill Tier 4 and Shield Tier 5 via 2 Prototype Yellow cores (1.5×2 = 3.0) + Technician (+1) alongside 3 Red and 1 Blue (Picaro's Holster), hitting Skill Tier 6 and +195% Weapon Damage at Apex Engine stacks.",
+    playstyle:
+      '1. 開幕にストライカードローンを飛ばし、クルセイダーシールドを構えながらセント・エルモズエンジンで攻撃してエーペックスエンジンを2段階まで一気に起動。\n2. エンジン起動後はスキルクラス6＆大幅武器ダメバフが同時に乗るため、銃とドローンの双方でエリートを制圧。\n3. 盾が削れたらカバーへ一時退避し、スキルクラス6の高速回復で再び前線へ戻る。',
+    playstyleEn:
+      "1. Launch Striker Drone and engage with St. Elmo's Engine behind Crusader Shield to quickly ramp Apex Engine to stage 2.\n2. Once active, enjoy simultaneous Skill Tier 6 and massive Weapon Damage buffs across both gun and drone.\n3. Dip into cover briefly whenever your shield needs a fast Skill Tier 6 recharge.",
     author: 'Y8S4 Spearfall Meta',
     updatedAt: '2026-12-10',
     specializationId: 'technician',
@@ -810,16 +865,22 @@ export const PRESET_BUILDS: DivisionBuild[] = [
   // 7. Y8S4 Eclipse + Catalyst Status CC (Gas Bomber Drone + Blackout Seeker)
   {
     id: 'preset-y8s4-eclipse-catalyst-cc',
-    name: '[Y8S4 新スキルCC] エクリプス × 触媒 × ガスボマー＆ブラックアウト（赤1・青1・黄6）',
-    nameEn: '[Y8S4 Status CC] Eclipse Protocol × Catalyst × Gas Bomber & Blackout',
+    presetCategory: 'yellow',
+    presetTags: ['Y8S4', '黄6', '状態異常CC', 'エクリプス', 'ガスボマードローン', 'ブラックアウトシーカー'],
+    name: '[Y8S4 新スキルCC] エクリプス × 触媒 × ガスボマー＆ブラックアウト（赤1・黄6）',
+    nameEn: '[Y8S4 Status CC] Eclipse Protocol × Catalyst × Gas Bomber & Blackout (1R / 6Y)',
     description:
-      'プロトタイプ黄コア4部位（1.5×4＝6.0）により、サバイバリストのまま触媒マスク（赤）＋ニーパッド（青）を組み込みつつ完全スキルクラス6を達成！ Y8新スキル「ガスボマードローン」と「ブラックアウトシーカー」を戦場全体へ連鎖拡散する状態異常制圧ビルド。',
+      'エクリプス4部位（黄4）＋エレクトリーク（黄1）＋テクニシャン（+1）で、プロトタイプ化なしでも触媒マスク（赤）を組み込みつつ完全スキルクラス6を達成。Y8新スキル「ガスボマードローン」と「ブラックアウトシーカー」を戦場全体へ連鎖拡散する状態異常制圧ビルド。',
     descriptionEn:
-      'Hits full Skill Tier 6 with just 4 Prototype Yellow cores (1.5×4 = 6.0) on Survivalist—fitting Catalyst (Red) and a Blue kneepad! Chain-spreads Poison and Blind across the entire room using the Y8 Gas Bomber Drone and Blackout Seeker.',
+      'Hits full Skill Tier 6 without prototypes using 4pc Eclipse (4Y) + Electrique (1Y) + Technician (+1) while running Catalyst (1R). Chain-spreads Poison and Blind across the room using Gas Bomber Drone and Blackout Seeker.',
+    playstyle:
+      '1. 敵集団のルート上へガスボマードローンを飛ばして広範囲に毒を撒き、続けてブラックアウトシーカーで全員を視覚奪取にする。\n2. 状態異常にかかった最も脆い敵をスコーピオで1体仕留め、エクリプス4部位効果で戦場全体へ毒＆視覚奪取を連鎖拡散させる。\n3. 触媒マスクのスタックが溜まるほど状態異常ダメージと武器火力が上がるため、拡散後はスコーピオで優先目標を拘束し続ける。',
+    playstyleEn:
+      '1. Sweep enemy lanes with Gas Bomber Drone (Poison) and follow up with Blackout Seeker (Blind).\n2. Finish the weakest afflicted enemy with Scorpio to trigger 4pc Eclipse Protocol room-wide status spread.\n3. Keep stacking Catalyst while locking down elites with Scorpio.',
     author: 'Y8S4 Spearfall Meta',
-    updatedAt: '2026-12-10',
-    specializationId: 'survivalist',
-    grenadeId: 'incendiary_grenade',
+    updatedAt: '2026-12-12',
+    specializationId: 'technician',
+    grenadeId: 'emp_grenade',
     weapons: {
       primary: {
         slot: 'primary',
@@ -880,12 +941,6 @@ export const PRESET_BUILDS: DivisionBuild[] = [
         mods: [{ stat: 'skill_haste', value: 12 }],
         talentId: null,
         expertise: 15,
-        prototype: {
-          enabled: true,
-          augmentId: 'trapper',
-          augmentLevel: 10,
-          schematicBonus: null,
-        },
       },
       chest: {
         slot: 'chest',
@@ -896,12 +951,6 @@ export const PRESET_BUILDS: DivisionBuild[] = [
         mods: [{ stat: 'skill_haste', value: 12 }],
         talentId: null,
         expertise: 15,
-        prototype: {
-          enabled: true,
-          augmentId: 'trapper',
-          augmentLevel: 10,
-          schematicBonus: null,
-        },
       },
       gloves: {
         slot: 'gloves',
@@ -912,12 +961,6 @@ export const PRESET_BUILDS: DivisionBuild[] = [
         mods: [],
         talentId: null,
         expertise: 15,
-        prototype: {
-          enabled: true,
-          augmentId: 'quantum',
-          augmentLevel: 10,
-          schematicBonus: null,
-        },
       },
       holster: {
         slot: 'holster',
@@ -931,18 +974,12 @@ export const PRESET_BUILDS: DivisionBuild[] = [
         mods: [],
         talentId: null,
         expertise: 15,
-        prototype: {
-          enabled: true,
-          augmentId: 'synesthesia',
-          augmentLevel: 10,
-          schematicId: 'brand_advanced_all_150', // トリビュレーション (ステータス効果 +2.6%)
-        },
       },
       kneepads: {
         slot: 'kneepads',
         rarity: 'gearset',
         itemId: 'eclipse',
-        core: { type: 'armor', value: 170000 },
+        core: { type: 'skill_tier', value: 1 },
         attributes: [{ stat: 'status_effects', value: 10 }],
         mods: [],
         talentId: null,
@@ -955,14 +992,20 @@ export const PRESET_BUILDS: DivisionBuild[] = [
   // 8. Y8S4 Corrosive Trap + Leech Hive Area Denial Skill Build
   {
     id: 'preset-y8s4-corrosive-leech-skill',
-    name: '[Y8S4 腐食＆吸血スキル] コローシブトラップ × リーチハイヴ（赤2・黄6）',
-    nameEn: '[Y8S4 Skill] Corrosive Trap × Leech Hive (2R / 6Y)',
+    presetCategory: 'yellow',
+    presetTags: ['Y8S4', '黄6', 'コローシブトラップ', 'リーチハイヴ', '攻性スキル'],
+    name: '[Y8S4 腐食＆吸血スキル] コローシブトラップ × リーチハイヴ（赤1・黄6）',
+    nameEn: '[Y8S4 Skill] Corrosive Trap × Leech Hive (1R / 6Y)',
     description:
-      'プロトタイプ黄コア3部位（1.5×3＝4.5）＋ウェーブフォーム(+1)＋テクニシャン(+1)でフルスキルクラス6を維持しつつ、余剰枠のグローブ＆ニーパッドを赤コア2部位へ転換！ Y8新スキル「コローシブトラップ」＆「リーチハイヴ」にコンデンサーの高銃撃火力を重ねる攻性スキルビルド。',
+      'エンプレス3部位（黄2・赤1）＋フォースマルチプライヤー（黄1）＋ウェーブフォーム（黄1）＋ワイバーン（黄1）＋テクニシャン（+1）で、プロトタイプ化なしでも完全スキルクラス6＆赤コア1を確保。コローシブトラップ＆リーチハイヴにコンデンサーの銃撃火力を重ねる攻性スキルビルド。',
     descriptionEn:
-      'Maintains Skill Tier 6 with 3 Prototype Yellow cores (1.5×3 = 4.5) + Waveform (+1) + Technician (+1) while converting gloves and kneepads into 2 Red cores. Layers Capacitor gunfire over the Y8 Corrosive Trap and Leech Hive for aggressive area denial and self-sustain.',
+      'Maintains full Skill Tier 6 with 1 Red core without prototypes using 3pc Empress (2Y/1R) + Force Multiplier + Waveform + Wyvern + Technician (+1). Layers Capacitor gunfire over Corrosive Trap and Leech Hive.',
+    playstyle:
+      '1. 敵の進軍ルートや湧き口へコローシブトラップを敷設し、腐食ガス雲で敵アーマーを持続的に溶かす。\n2. 自分の近くへリーチハイヴを設置し、ハイヴ効果範囲内に留まりながらコンデンサーで射撃（ダーツダメージの80%が自身のアーマー回復に変換される）。\n3. リーチハイヴの吸血回復とコンデンサー40スタックを維持しつつ、トラップの張り替えで敵の接近を完全に阻止する。',
+    playstyleEn:
+      '1. Lay Corrosive Trap across choke points and spawn doors to melt enemy armor with corrosive gas clouds.\n2. Drop Leech Hive beside you and stay inside its radius while firing Capacitor (80% of hive dart damage repairs your armor).\n3. Maintain Capacitor 40 stacks and refresh traps to lock down advancing waves.',
     author: 'Y8S4 Spearfall Meta',
-    updatedAt: '2026-12-10',
+    updatedAt: '2026-12-12',
     specializationId: 'technician',
     grenadeId: 'emp_grenade',
     weapons: {
@@ -1015,12 +1058,6 @@ export const PRESET_BUILDS: DivisionBuild[] = [
         mods: [{ stat: 'skill_haste', value: 12 }],
         talentId: null,
         expertise: 15,
-        prototype: {
-          enabled: true,
-          augmentId: 'quantum',
-          augmentLevel: 10,
-          schematicId: 'brand_advanced_all_150', // トリビュレーション (ステータス効果 +2.6%)
-        },
       },
       backpack: {
         slot: 'backpack',
@@ -1035,12 +1072,6 @@ export const PRESET_BUILDS: DivisionBuild[] = [
         mods: [{ stat: 'skill_haste', value: 12 }],
         talentId: 'perfect_combined_arms',
         expertise: 15,
-        prototype: {
-          enabled: true,
-          augmentId: 'quantum',
-          augmentLevel: 10,
-          schematicId: 'brand_experimental_all_153', // オプティマイザー (CHD +3.5% / オーグメント効率 +6%)
-        },
       },
       chest: {
         slot: 'chest',
@@ -1054,12 +1085,6 @@ export const PRESET_BUILDS: DivisionBuild[] = [
         mods: [{ stat: 'skill_haste', value: 12 }],
         talentId: 'kinetic_momentum',
         expertise: 15,
-        prototype: {
-          enabled: true,
-          augmentId: 'quantum',
-          augmentLevel: 10,
-          schematicBonus: null,
-        },
       },
       gloves: {
         slot: 'gloves',
@@ -1091,7 +1116,7 @@ export const PRESET_BUILDS: DivisionBuild[] = [
         slot: 'kneepads',
         rarity: 'brand',
         itemId: 'wyvern',
-        core: { type: 'weapon_damage', value: 15 },
+        core: { type: 'skill_tier', value: 1 },
         attributes: [
           { stat: 'skill_damage', value: 10 },
           { stat: 'skill_haste', value: 12 },
@@ -1107,12 +1132,18 @@ export const PRESET_BUILDS: DivisionBuild[] = [
   // 9. Y8S4 Aegis Fortress Tank (Trophy System Drone + Fortified Smart Cover)
   {
     id: 'preset-y8s4-aegis-trophy-fortress',
+    presetCategory: 'blue',
+    presetTags: ['Y8S4', '青6', 'イージス', 'トロフィーシステム', 'スマートカバー', '要塞'],
     name: '[Y8S4 鉄壁迎撃要塞] イージス × トロフィーシステム × 防御強化スマートカバー',
     nameEn: '[Y8S4 Fortress] Aegis × Trophy System Drone × Fortified Smart Cover',
     description:
       'Y8新スキル「トロフィーシステムドローン」で敵のグレネード・迫撃砲を迎撃しつつ、「防御強化状態スマートカバー」とイージス4部位で圧倒的な耐性を確保。ビッグホーンのHS火力で殲滅力も妥協しない高難度エスカレーション要塞。',
     descriptionEn:
       'High-difficulty Escalation fortress pairing the Y8 Trophy System Drone (intercepting grenades and mortars) with Fortified Smart Cover and 4pc Aegis for massive damage resistance, backed by The Bighorn for lethal headshot stopping power.',
+    playstyle:
+      '1. 味方と拠点にするカバーへ防御強化状態スマートカバーを展開し、頭上にトロフィーシステムドローンを飛ばして敵グレネード＆迫撃砲を完全迎撃。\n2. 複数体の敵に狙われるほどイージス4部位のダメージ耐性が上昇するため、堂々と顔を出してビッグホーンのスコープ単発ヘッドショットで敵を撃ち抜く。\n3. カタルシスの回復クラウドとエンペラーズガードの自動回復でカバー上から一切退かずに拠点を死守する。',
+    playstyleEn:
+      '1. Anchor your hold with Fortified Smart Cover and deploy Trophy System Drone to intercept incoming grenades and mortars.\n2. Let 4pc Aegis scale damage resistance as enemies target you while landing scoped Bighorn headshots.\n3. Sustain through heavy fire with Catharsis healing mist and Emperor\'s Guard armor regen.',
     author: 'Y8S4 Spearfall Meta',
     updatedAt: '2026-12-10',
     specializationId: 'demolitionist',
@@ -1221,12 +1252,6 @@ export const PRESET_BUILDS: DivisionBuild[] = [
         mods: [],
         talentId: null,
         expertise: 20,
-        prototype: {
-          enabled: true,
-          augmentId: 'amalgam',
-          augmentLevel: 10,
-          schematicId: 'brand_experimental_all_155', // ハーベスター (キルによるアーマー +5,680 / 修復量 +12.5%)
-        },
       },
     },
     skills: ['trophy_system_drone', 'fortified_smart_cover'],
@@ -1235,20 +1260,26 @@ export const PRESET_BUILDS: DivisionBuild[] = [
   // 10. Y8S4 Tinkerer Dual-Talent AR + Howl Pulse
   {
     id: 'preset-y8s4-tinkerer-howl-ar',
+    presetCategory: 'red',
+    presetTags: ['Y8S4', '赤6', 'Wタレント', 'ティンカラー', 'イコライザー', 'ハウルPulse'],
     name: '[Y8S4 WタレントAR] ティンカラー × イコライザー × ハウルPulse',
     nameEn: '[Y8S4 Dual-Talent AR] Tinkerer × Equalizer × The Howl',
     description:
-      'ティンカラーマスクでレキシントン＋ポリスM4の2つのタレント（フラットライン＆キラー）を同時発動させる瞬間火力特化AR。Y8新スキル「ハウルPulse」のショック衝撃波で敵を足止めし、エコー装着の連撃で一瞬で溶かす。',
+      'ティンカラーマスクの条件（同種の通常ハイエンド武器2丁）を満たす FAMAS 2010＋ポリスM4 で、フラットライン＆キラーの2タレントを同時発動させる瞬間火力特化AR。Y8新スキル「ハウルPulse」で敵を足止めしつつ高RPMで溶かす（プロトタイプ化なし）。',
     descriptionEn:
-      'Burst-DPS dual-talent AR build using the Tinkerer exotic mask to run both Flatline (Lexington) and Killer (Police M4) simultaneously. Locks targets down with The Howl shock pulse and melts them in seconds with Prototype Echo.',
+      'Burst-DPS dual-talent AR build pairing two regular High-End ARs (FAMAS 2010 + Police M4) to trigger Tinkerer with both Flatline and Killer simultaneously. Locks down targets with The Howl shock pulse (no prototypes).',
+    playstyle:
+      '1. 敵集団へY8新スキル「ハウルPulse」を放ち、カバー外の敵を一斉にショック状態＋パルスマーク（フラットライン+15%発動＆弱った通常敵を即排除）。\n2. ティンカラー効果により FAMAS 2010 で撃つだけでフラットライン＆キラーの2タレントが同時発動し、クリティカル撃破ごとにCHD+40%が乗る。\n3. イコライザー（パーフェクトオブリテレイト）とストライカーを重ね、高RPMで瞬時に敵を溶かし切る。',
+    playstyleEn:
+      '1. Open with The Howl pulse to shock out-of-cover enemies and apply Pulse marks (activating Flatline +15% and executing weakened reds).\n2. Fire FAMAS 2010 to benefit from BOTH Flatline and Killer simultaneously via Tinkerer.\n3. Stack Equalizer (Perfect Obliterate) + Striker to shred rooms at 900 RPM.',
     author: 'Y8S4 Spearfall Meta',
-    updatedAt: '2026-12-10',
+    updatedAt: '2026-12-12',
     specializationId: 'gunner',
     grenadeId: 'riot_foam_grenade',
     weapons: {
       primary: {
         slot: 'primary',
-        weaponId: 'lexington',
+        weaponId: 'famas_2010',
         core1Value: 15,
         core2Value: 21,
         attribute3: { stat: 'dtooc', value: 10 },
@@ -1257,15 +1288,9 @@ export const PRESET_BUILDS: DivisionBuild[] = [
           optics: 'opt_chc_5',
           underbarrel: 'ub_chc_5',
           magazine: 'mag_ext_20',
-          muzzle: 'muz_chd_5',
+          muzzle: 'muz_chc_5',
         },
-        expertise: 25,
-        prototype: {
-          enabled: true,
-          augmentId: 'echo',
-          augmentLevel: 10,
-          schematicId: 'weapon_experimental_all_89', // キャスティゲーション (DTA +5% / DTTOOC +12% / 値入替 100%)
-        },
+        expertise: 20,
       },
       secondary: {
         slot: 'secondary',
@@ -1278,7 +1303,7 @@ export const PRESET_BUILDS: DivisionBuild[] = [
           optics: 'opt_chc_5',
           underbarrel: 'ub_chc_5',
           magazine: 'mag_ext_20',
-          muzzle: 'muz_chd_5',
+          muzzle: 'muz_chc_5',
         },
         expertise: 20,
       },
@@ -1303,7 +1328,7 @@ export const PRESET_BUILDS: DivisionBuild[] = [
           { stat: 'chc', value: 6 },
           { stat: 'chd', value: 12 },
         ],
-        mods: [{ stat: 'chd', value: 12 }],
+        mods: [{ stat: 'chc', value: 6 }],
         talentId: null,
         expertise: 20,
       },
@@ -1313,7 +1338,7 @@ export const PRESET_BUILDS: DivisionBuild[] = [
         itemId: 'striker',
         core: { type: 'weapon_damage', value: 15 },
         attributes: [{ stat: 'chd', value: 12 }],
-        mods: [{ stat: 'chd', value: 12 }],
+        mods: [{ stat: 'chc', value: 6 }],
         talentId: null,
         expertise: 20,
       },
@@ -1330,12 +1355,6 @@ export const PRESET_BUILDS: DivisionBuild[] = [
         mods: [{ stat: 'chd', value: 12 }],
         talentId: 'perfect_obliterate',
         expertise: 20,
-        prototype: {
-          enabled: true,
-          augmentId: 'echo',
-          augmentLevel: 10,
-          schematicId: 'brand_experimental_all_153', // オプティマイザー (CHD +3.5% / オーグメント効率 +6%)
-        },
       },
       gloves: {
         slot: 'gloves',
@@ -1371,4 +1390,9 @@ export const PRESET_BUILDS: DivisionBuild[] = [
     skills: ['howl_pulse', 'reviver_hive'],
     shdWatch: { ...MAX_SHD_WATCH },
   },
+];
+
+export const PRESET_BUILDS: DivisionBuild[] = [
+  ...CORE_Y8S4_PRESET_BUILDS,
+  ...EXPANDED_PRESET_BUILDS,
 ];

@@ -69,12 +69,7 @@ export default function GearEditorModal({ gear, exoticBlockedBy, onChange, onClo
     gear.rarity === 'gearset' ? GEAR_SETS.find((g) => g.id === gear.itemId) : undefined;
   const selectedBrand =
     gear.rarity === 'brand' ? BRANDS.find((b) => b.id === gear.itemId) : undefined;
-  const flavorSource = gear.customNameJa
-    ? undefined
-    : selectedExotic ?? selectedNamed ?? selectedGearSet ?? selectedBrand;
-  const currentFlavorText = flavorSource?.flavorTextJa
-    ? pick(flavorSource.flavorTextJa, flavorSource.flavorTextEn)
-    : undefined;
+  void selectedBrand;
 
   const expectedModCount =
     (slotMeta.hasModSlot ? 1 : 0) + (selectedNamed?.extraModSlot ? 1 : 0);
@@ -601,9 +596,11 @@ export default function GearEditorModal({ gear, exoticBlockedBy, onChange, onClo
                         <div className="mt-1.5 text-[11px] font-semibold text-orange-200">
                           ★ {pick(ex.talentNameJa, ex.talentNameEn)}
                         </div>
-                        <p className="mt-0.5 text-[11px] leading-relaxed text-slate-300">
-                          {ex.talentDescJa}
-                        </p>
+                        {ex.talentDescJa && (
+                          <p className="mt-0.5 text-[11px] leading-relaxed text-slate-300">
+                            {ex.talentDescJa}
+                          </p>
+                        )}
                       </button>
                     );
                   })}
@@ -611,13 +608,6 @@ export default function GearEditorModal({ gear, exoticBlockedBy, onChange, onClo
               </div>
             )}
           </div>
-
-          {/* Flavor Text (Lore) */}
-          {currentFlavorText && (
-            <div className="rounded-lg border-l-2 border-[#ff6b00]/70 bg-slate-950/75 px-3.5 py-2.5 text-xs leading-relaxed italic text-slate-300">
-              {currentFlavorText}
-            </div>
-          )}
 
           {/* Core Attribute */}
           <div className="rounded-lg border border-slate-800 bg-slate-950/60 p-4">
@@ -840,18 +830,34 @@ export default function GearEditorModal({ gear, exoticBlockedBy, onChange, onClo
                         className="flex-1 rounded border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-white focus:border-[#ff6b00] focus:outline-none"
                       >
                         <option value="none">{t('-- MOD未装着 --', '-- No Mod --')}</option>
-                        {GEAR_MOD_STAT_KEYS.map((k) => (
-                          <option key={k} value={k}>
-                            {pick(STAT_META[k].nameJa, STAT_META[k].nameEn)} [Max {formatStatValue(k, STAT_META[k].gearModMax ?? 0)}]
-                          </option>
-                        ))}
+                        <optgroup label={t('オフェンス (赤MOD)', 'Offense (Red Mods)')}>
+                          {GEAR_MOD_STAT_KEYS.filter((k) => STAT_META[k].category === 'offense').map((k) => (
+                            <option key={k} value={k}>
+                              {pick(STAT_META[k].nameJa, STAT_META[k].nameEn)} [Max {formatStatValue(k, STAT_META[k].gearModMax ?? 0)}]
+                            </option>
+                          ))}
+                        </optgroup>
+                        <optgroup label={t('ディフェンス (青MOD / 状態異常耐性)', 'Defense (Blue / Status Res Mods)')}>
+                          {GEAR_MOD_STAT_KEYS.filter((k) => STAT_META[k].category === 'defense').map((k) => (
+                            <option key={k} value={k}>
+                              {pick(STAT_META[k].nameJa, STAT_META[k].nameEn)} [Max {formatStatValue(k, STAT_META[k].gearModMax ?? 0)}]
+                            </option>
+                          ))}
+                        </optgroup>
+                        <optgroup label={t('ユーティリティ (黄MOD)', 'Utility (Yellow Mods)')}>
+                          {GEAR_MOD_STAT_KEYS.filter((k) => STAT_META[k].category === 'utility').map((k) => (
+                            <option key={k} value={k}>
+                              {pick(STAT_META[k].nameJa, STAT_META[k].nameEn)} [Max {formatStatValue(k, STAT_META[k].gearModMax ?? 0)}]
+                            </option>
+                          ))}
+                        </optgroup>
                       </select>
 
                       {mod && (
                         <div className="flex items-center gap-2">
                           <input
                             type="number"
-                            step={0.5}
+                            step={STAT_META[mod.stat].unit === '%' ? 0.5 : 100}
                             min={0}
                             max={maxVal}
                             value={mod.value}
@@ -860,7 +866,7 @@ export default function GearEditorModal({ gear, exoticBlockedBy, onChange, onClo
                             }
                             className="font-mono-num w-20 rounded border border-slate-700 bg-slate-950 px-2 py-1 text-right text-xs text-white focus:border-[#ff6b00] focus:outline-none"
                           />
-                          <span className="w-6 text-xs text-slate-400">%</span>
+                          <span className="w-6 text-xs text-slate-400">{STAT_META[mod.stat].unit}</span>
                           <button
                             onClick={() => updateMod(idx, mod.stat, maxVal)}
                             className="rounded border border-slate-700 px-1.5 py-1 text-[10px] font-bold text-slate-300 hover:border-[#ff6b00] hover:text-[#ff8c2a]"
@@ -898,7 +904,7 @@ export default function GearEditorModal({ gear, exoticBlockedBy, onChange, onClo
               ) : gear.rarity === 'exotic' && selectedExotic ? (
                 <div className="rounded-md border border-orange-500/40 bg-orange-500/10 p-3 text-xs text-orange-100">
                   <div className="font-bold text-orange-300">
-                    {selectedExotic.talentNameJa} ({selectedExotic.talentNameEn})
+                    {pick(selectedExotic.talentNameJa, selectedExotic.talentNameEn)}
                   </div>
                   <p className="mt-1 text-slate-300">{selectedExotic.talentDescJa}</p>
                 </div>
@@ -908,7 +914,7 @@ export default function GearEditorModal({ gear, exoticBlockedBy, onChange, onClo
                   return (
                     <div className="rounded-md border border-yellow-500/40 bg-yellow-500/10 p-3 text-xs text-yellow-100">
                       <div className="font-bold text-yellow-300">
-                        ★ {pt?.nameJa} ({pt?.nameEn})
+                        ★ {pt ? pick(pt.nameJa, pt.nameEn) : ''}
                       </div>
                       <p className="mt-1 text-slate-300">{pt?.descJa}</p>
                     </div>

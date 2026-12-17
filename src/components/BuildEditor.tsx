@@ -1,25 +1,32 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Ban,
+  BookOpen,
   Check,
   ChevronDown,
   Clock,
   Crosshair,
+  Eye,
   FolderOpen,
   Globe,
+  HelpCircle,
+  LayoutGrid,
   Link2,
+  Monitor,
   Save,
   Shield,
+  Smartphone,
   Sparkles,
   Swords,
   Wrench,
+  X,
   Youtube,
   Zap,
 } from 'lucide-react';
 import { BRANDS, EXOTIC_GEARS, GEAR_SETS, GEAR_TALENTS, NAMED_GEARS } from '@/data/gear';
-import { PRESET_BUILDS } from '@/data/presets';
+import { PRESET_BUILDS, PRESET_CATEGORY_META, PRESET_CATEGORY_ORDER } from '@/data/presets';
 import {
   createDefaultPrototype,
   getAugmentValue,
@@ -50,7 +57,17 @@ import {
   saveBuildToStorage,
 } from '@/lib/share';
 import { useLanguage } from '@/lib/i18n';
+import {
+  analyzeDetailScreenshot,
+  applyDetailOverwriteToBuild,
+  DetailTargetSlot,
+} from '@/lib/vision/detailScreenParser';
 import type { YoutubeImportResult } from '@/lib/youtubeImporter';
+import type {
+  SlotCandidateOption,
+  SlotResolutionMeta,
+  UnifiedBuildImportResult,
+} from '@/types/unifiedImport';
 import {
   CombatSimulationConfig,
   DivisionBuild,
@@ -59,6 +76,7 @@ import {
   GearSlot,
   WeaponSlot,
 } from '@/types/build';
+import DevicePreviewOverlay from './DevicePreviewOverlay';
 import GearEditorModal from './GearEditorModal';
 import {
   GearItemEmblem,
@@ -72,11 +90,15 @@ import {
   WeaponCategoryIcon,
 } from './icons/DivisionIcons';
 import { useIconMode } from './icons/IconAssetContext';
+import PresetBrowserModal from './PresetBrowserModal';
 import SavedBuildsModal from './SavedBuildsModal';
 import ShdWatchModal from './ShdWatchModal';
 import SpecSkillModal from './SpecSkillModal';
 import StatsPanel from './StatsPanel';
+import TalentAssetBuilderModal from './TalentAssetBuilderModal';
 import WeaponEditorModal from './WeaponEditorModal';
+import UnifiedImportModal from './UnifiedImportModal';
+import UserGuideModal from './UserGuideModal';
 import YoutubeImportModal from './YoutubeImportModal';
 import YoutubeImportTray, { YT_DRAG_MIME, YoutubeDragPayload } from './YoutubeImportTray';
 
@@ -97,7 +119,22 @@ export default function BuildEditor({ initialBuild }: Props) {
     'spec' | 'skill0' | 'skill1' | 'grenade' | null
   >(null);
   const [showSavedModal, setShowSavedModal] = useState(false);
+  const [showPresetBrowser, setShowPresetBrowser] = useState(false);
+  const [showUnifiedModal, setShowUnifiedModal] = useState(false);
+  const [showTalentBuilderModal, setShowTalentBuilderModal] = useState(false);
   const [showYoutubeModal, setShowYoutubeModal] = useState(false);
+  const [showImportHelp, setShowImportHelp] = useState(false);
+  const [showUserGuideModal, setShowUserGuideModal] = useState(false);
+  const [showMobilePreview, setShowMobilePreview] = useState(false);
+  const [isInDevPreviewFrame, setIsInDevPreviewFrame] = useState(false);
+  const presetSelectRef = useRef<HTMLSelectElement | null>(null);
+  const lastPresetWheelRef = useRef<number>(0);
+  const activeBuildIdRef = useRef<string>(build.id);
+  activeBuildIdRef.current = build.id;
+  const [importSlotMeta, setImportSlotMeta] = useState<
+    Partial<Record<SlotResolutionMeta['slot'], SlotResolutionMeta>>
+  >({});
+  const [detailUploadingSlot, setDetailUploadingSlot] = useState<DetailTargetSlot | null>(null);
   const [youtubeTrayResult, setYoutubeTrayResult] = useState<YoutubeImportResult | null>(null);
   const [trayAppliedKeys, setTrayAppliedKeys] = useState<Set<string>>(() => new Set());
   const [draggingPart, setDraggingPart] = useState<YoutubeDragPayload | null>(null);
@@ -106,11 +143,164 @@ export default function BuildEditor({ initialBuild }: Props) {
 
   useEffect(() => {
     setSavedBuilds(loadSavedBuilds());
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (window.self !== window.top || params.get('devPreview') === '1') {
+        setIsInDevPreviewFrame(true);
+      }
+    } catch {
+      setIsInDevPreviewFrame(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    const el = presetSelectRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) < 2) return;
+      e.preventDefault();
+      const now = Date.now();
+      if (now - lastPresetWheelRef.current < 120) return;
+      lastPresetWheelRef.current = now;
+
+      const curIdx = PRESET_BUILDS.findIndex((p) => p.id === activeBuildIdRef.current);
+      const dir = e.deltaY > 0 ? 1 : -1;
+      let nextIdx: number;
+      if (curIdx === -1) {
+        nextIdx = dir > 0 ? 0 : PRESET_BUILDS.length - 1;
+      } else {
+        nextIdx = (curIdx + dir + PRESET_BUILDS.length) % PRESET_BUILDS.length;
+      }
+      const nextPreset = PRESET_BUILDS[nextIdx];
+      if (nextPreset) {
+        setBuild(structuredClone(nextPreset));
+      }
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
   }, []);
 
   const showToast = (msg: string) => {
     setToast(msg);
     setTimeout(() => setToast(null), 2600);
+  };
+
+  const handleDetailScreenshotOnSlot = (slot: DetailTargetSlot, file: File) => {
+    if (!file.type.startsWith('image/')) {
+      showToast(t('画像ファイル（PNG/JPG）をドロップしてください', 'Please drop an image file.'));
+      return;
+    }
+    setDetailUploadingSlot(slot);
+    const reader = new FileReader();
+    reader.onload = async () => {
+      try {
+        if (typeof reader.result !== 'string') return;
+        let savedKey: string | undefined;
+        try {
+          savedKey = window.localStorage.getItem('shd_division2_gemini_api_key_v1') || undefined;
+        } catch {
+          // Ignore storage error
+        }
+        const detail = await analyzeDetailScreenshot({
+          imageDataUrl: reader.result,
+          forcedSlot: slot,
+          apiKey: savedKey,
+        });
+        setBuild((prev) => {
+          const applied = applyDetailOverwriteToBuild(prev, detail);
+          showToast(
+            t(
+              `詳細スクショから上書き: ${applied.summary}`,
+              `Detail overwrite: ${applied.summary}`
+            )
+          );
+          return applied.nextBuild;
+        });
+        setImportSlotMeta((prev) => ({
+          ...prev,
+          [slot]: {
+            slot,
+            confirmed: true,
+            confidence: detail.confidence,
+            source: 'detail_screen',
+          },
+        }));
+      } catch (err) {
+        showToast(
+          err instanceof Error
+            ? err.message
+            : t('詳細スクショの解析に失敗しました', 'Detail screenshot parse failed')
+        );
+      } finally {
+        setDetailUploadingSlot(null);
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleApplyGearCandidate = (slot: GearSlot, cand: SlotCandidateOption) => {
+    setBuild((prev) => {
+      const next = structuredClone(prev);
+      const cur = next.gear[slot];
+      cur.rarity = cand.rarity;
+      cur.itemId = cand.itemId;
+      cur.namedId = cand.namedId;
+      cur.customNameJa = undefined;
+      cur.customNameEn = undefined;
+      if (cand.rarity === 'named' && cand.namedId) {
+        const nm = NAMED_GEARS.find((n) => n.id === cand.namedId);
+        if (nm) {
+          cur.core = { type: nm.defaultCore, value: CORE_META[nm.defaultCore].max };
+          if (nm.fixedTalentId) cur.talentId = nm.fixedTalentId;
+          if (nm.fixedAttribute) {
+            const second =
+              cur.attributes.find((a) => a.stat !== nm.fixedAttribute!.stat) ?? {
+                stat: 'chd',
+                value: 12,
+              };
+            cur.attributes = [nm.fixedAttribute, second];
+          }
+          if (nm.extraModSlot && cur.mods.length < 2) {
+            cur.mods.push(null);
+          }
+        }
+      } else if (cand.rarity === 'exotic') {
+        const ex = EXOTIC_GEARS.find((e) => e.id === cand.itemId);
+        if (ex) {
+          cur.core = { type: ex.defaultCore, value: CORE_META[ex.defaultCore].max };
+          cur.attributes = [...ex.fixedAttributes];
+          cur.talentId = null;
+          cur.prototype = undefined;
+        }
+      } else if (cand.rarity === 'gearset') {
+        const gs = GEAR_SETS.find((g) => g.id === cand.itemId);
+        if (gs) {
+          cur.core = { type: gs.defaultCore, value: CORE_META[gs.defaultCore].max };
+          cur.attributes = cur.attributes.slice(0, 1);
+          cur.talentId = null;
+        }
+      } else if (cand.rarity === 'brand') {
+        const br = BRANDS.find((b) => b.id === cand.itemId);
+        if (br) {
+          cur.core = { type: br.defaultCore, value: CORE_META[br.defaultCore].max };
+        }
+      }
+      return next;
+    });
+    setImportSlotMeta((prev) => {
+      const next = { ...prev };
+      const curMeta = next[slot];
+      if (curMeta) {
+        next[slot] = { ...curMeta, candidates: undefined, conflictNote: undefined };
+      }
+      return next;
+    });
+    showToast(
+      t(
+        `${GEAR_SLOT_META[slot].nameJa}を「${cand.labelJa}」へ切り替えました`,
+        `Switched ${GEAR_SLOT_META[slot].nameEn} to ${cand.labelEn}`
+      )
+    );
   };
 
   const calc = useMemo(() => calculateBuild(build, sim), [build, sim]);
@@ -138,6 +328,7 @@ export default function BuildEditor({ initialBuild }: Props) {
       r: String(calc.cores.red),
       b: String(calc.cores.blue),
       y: String(calc.cores.yellow),
+      proto: String(calc.prototypeCount),
       armor: String(calc.totalArmor),
       chc: String(calc.effectiveChc),
       chd: String(Math.round(calc.stats.chd)),
@@ -398,7 +589,7 @@ export default function BuildEditor({ initialBuild }: Props) {
   const totalWatchPts = Object.values(build.shdWatch).reduce((s, v) => s + v, 0);
 
   return (
-    <div className="min-h-screen pb-14">
+    <div className="min-h-screen overflow-x-hidden pb-14">
       {/* Toast */}
       {toast && (
         <div className="fixed right-5 bottom-5 z-50 flex items-center gap-2 rounded-lg border border-[#ff6b00]/70 bg-[#131822]/95 px-4 py-2.5 text-xs font-bold text-white shadow-2xl">
@@ -409,17 +600,67 @@ export default function BuildEditor({ initialBuild }: Props) {
 
       {/* Top Tactical Header */}
       <header className="sticky top-0 z-30 border-b border-slate-800/90 bg-[#0a0d13]/92 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3">
-          {/* Brand + Editable Build Title */}
-          <div className="flex min-w-0 flex-1 items-center gap-3">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-2.5 px-3 py-2.5 sm:px-4 xl:flex-row xl:items-center xl:justify-between xl:gap-4">
+          {/* Left Edge: Developer PC / Mobile Real-Viewport Switcher + Brand + Editable Build Title */}
+          <div className="flex w-full min-w-0 items-center gap-2.5 sm:gap-3 xl:flex-1">
+            {!isForcedOriginal && !isInDevPreviewFrame && (
+              <div
+                className="inline-flex shrink-0 flex-nowrap items-center whitespace-nowrap rounded-md border border-slate-700/90 bg-slate-900/95 p-0.5 text-[11px] font-bold"
+                role="group"
+                aria-label={t('開発者PC/モバイル表示切替', 'Dev PC / Mobile Viewport Switcher')}
+                title={t(
+                  '開発者用：PC表示と実ビューポートのモバイル端末プレビューを切替',
+                  'Developer tool: toggle between PC and true-viewport Mobile device preview'
+                )}
+              >
+                <button
+                  type="button"
+                  onClick={() => setShowMobilePreview(false)}
+                  className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded px-2 py-1 transition ${
+                    !showMobilePreview
+                      ? 'bg-cyan-600 text-white shadow'
+                      : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  <Monitor className="h-3 w-3 shrink-0" />
+                  <span>PC</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowMobilePreview(true)}
+                  className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded px-2 py-1 transition ${
+                    showMobilePreview
+                      ? 'bg-cyan-600 text-white shadow'
+                      : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  <Smartphone className="h-3 w-3 shrink-0" />
+                  <span>{t('モバイル', 'Mobile')}</span>
+                </button>
+              </div>
+            )}
             <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#ff6b00]/70 bg-[#ff6b00]/15 shadow-[0_0_16px_rgba(255,107,0,0.28)]">
               <ShdPhoenixLogo className="h-6 w-6 text-[#ff8c2a]" />
             </div>
             <div className="min-w-0 flex-1">
-              <div className="font-tactical flex items-center gap-2 text-[11px] font-bold tracking-[0.18em] text-[#ff6b00] uppercase">
-                <span>SHD BUILD LAB</span>
-                <span className="text-slate-600">//</span>
-                <span className="text-slate-400">THE DIVISION 2 BUILD EDITOR</span>
+              <div className="font-tactical flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-bold tracking-[0.14em] text-[#ff6b00] uppercase sm:tracking-[0.18em]">
+                <span className="whitespace-nowrap">SHD BUILD LAB</span>
+                <span className="hidden text-slate-600 sm:inline">//</span>
+                <span className="hidden whitespace-nowrap text-slate-400 sm:inline">
+                  THE DIVISION 2 BUILD EDITOR
+                </span>
+                {calc.prototypeCount > 0 && (
+                  <span
+                    title={t(
+                      `このビルドはプロトタイプ装備を${calc.prototypeCount}箇所採用しています`,
+                      `This build uses ${calc.prototypeCount} Prototype item(s)`
+                    )}
+                    className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-fuchsia-400/70 bg-fuchsia-500/20 px-2 py-0.5 text-[10px] font-bold tracking-normal text-fuchsia-200 shadow-[0_0_10px_rgba(217,70,239,0.3)]"
+                  >
+                    <PrototypeEmblem className="h-3 w-3 shrink-0 text-fuchsia-300" />
+                    <span>{t(`プロト採用 ×${calc.prototypeCount}`, `PROTO ×${calc.prototypeCount}`)}</span>
+                  </span>
+                )}
               </div>
               <input
                 type="text"
@@ -430,130 +671,353 @@ export default function BuildEditor({ initialBuild }: Props) {
                   )
                 }
                 aria-label={t('ビルド名', 'Build Name')}
-                className="w-full max-w-md truncate bg-transparent text-base font-bold text-white focus:border-b focus:border-[#ff6b00] focus:outline-none sm:text-lg"
+                className="w-full max-w-xl truncate bg-transparent text-sm font-bold text-white focus:border-b focus:border-[#ff6b00] focus:outline-none sm:text-base lg:text-lg"
               />
             </div>
           </div>
 
-          {/* Preset Selector & Action Controls */}
-          <div className="flex flex-wrap items-center gap-2">
-            {/* Icon Mode Switcher (Local PNG vs Web-Safe Original SVG; hidden in Web Public builds) */}
-            {!isForcedOriginal && (
+          {/* Right-side Controls: 3-Row Tactical Layout
+              Row 1: Display Mode & Language Switcher
+              Row 2: Unified Import & YouTube Tray
+              Row 3: Preset, Saved, Save, Share URL */}
+          <div className="flex w-full flex-col items-start gap-1.5 xl:w-auto xl:shrink-0 xl:items-end">
+            {/* Row 1: Preview Mode & Language */}
+            <div className="flex w-full flex-wrap items-center justify-start gap-1.5 sm:gap-2 xl:w-auto xl:justify-end">
+              {!isForcedOriginal && (
+                <>
+                  {iconMode === 'original' && (
+                    <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded border border-sky-500/40 bg-sky-500/15 px-2 py-0.5 text-[10px] font-bold text-sky-200">
+                      <Eye className="h-3 w-3 shrink-0 text-sky-400" />
+                      <span>{t('Web公開プレビュー中 (オリジナルSVG)', 'Web Preview (Original SVG)')}</span>
+                    </span>
+                  )}
+                  <div
+                    className="inline-flex shrink-0 flex-nowrap items-center whitespace-nowrap rounded-md border border-slate-700/90 bg-slate-900/95 p-0.5 text-[11px] font-bold"
+                    role="group"
+                    aria-label={t('表示モード切替', 'Edition Preview Switcher')}
+                    title={t(
+                      'ローカル用（ゲーム内アイコン）とWeb公開用（オリジナルSVGアイコン）をプレビュー切替',
+                      'Switch between Local (in-game icons) and Web Public Preview (original SVG icons)'
+                    )}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIconMode('local');
+                        showToast(
+                          t(
+                            'ローカル用表示（ゲーム内アイコン）に切り替えました',
+                            'Switched to Local Mode (In-Game Icons)'
+                          )
+                        );
+                      }}
+                      className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded px-2.5 py-0.5 transition ${
+                        iconMode === 'local'
+                          ? 'bg-emerald-600 text-white shadow'
+                          : 'text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      <Monitor className="h-3 w-3 shrink-0" />
+                      <span>{t('ローカル用', 'Local')}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIconMode('original');
+                        showToast(
+                          t(
+                            'Web公開用プレビュー（100%オリジナルSVG）に切り替えました',
+                            'Switched to Web Public Preview (100% Original SVGs)'
+                          )
+                        );
+                      }}
+                      className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded px-2.5 py-0.5 transition ${
+                        iconMode === 'original'
+                          ? 'bg-sky-600 text-white shadow'
+                          : 'text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      <Eye className="h-3 w-3 shrink-0" />
+                      <span>{t('Web公開用', 'Web Public')}</span>
+                    </button>
+                  </div>
+                </>
+              )}
+
+              {/* Language Switcher (JA / EN) */}
               <div
-                className="flex items-center rounded-lg border border-slate-700 bg-slate-900/90 p-0.5 text-[11px] font-bold"
+                className="inline-flex shrink-0 flex-nowrap items-center whitespace-nowrap rounded-md border border-slate-700 bg-slate-900/90 p-0.5 text-[11px] font-bold"
                 role="group"
-                aria-label={t('アイコン切替', 'Icon Mode Switcher')}
-                title={t(
-                  'ローカル版（ゲーム内PNG）とWeb公開版（オリジナルSVG）をプレビュー切替',
-                  'Preview Local (in-game PNG) vs Web-Public (original SVG) icons'
-                )}
+                aria-label="Language Switcher"
               >
+                <Globe className="mx-1.5 h-3 w-3 shrink-0 text-slate-400" />
                 <button
                   type="button"
-                  onClick={() => setIconMode('local')}
-                  className={`rounded-md px-2 py-1 transition ${
-                    iconMode === 'local'
-                      ? 'bg-emerald-600 text-white'
+                  onClick={() => setLang('ja')}
+                  className={`shrink-0 whitespace-nowrap rounded px-2 py-0.5 transition ${
+                    lang === 'ja'
+                      ? 'bg-[#ff6b00] text-white'
                       : 'text-slate-400 hover:text-white'
                   }`}
                 >
-                  {t('ゲーム', 'Game')}
+                  日本語
                 </button>
                 <button
                   type="button"
-                  onClick={() => setIconMode('original')}
-                  className={`rounded-md px-2 py-1 transition ${
-                    iconMode === 'original'
-                      ? 'bg-sky-600 text-white'
+                  onClick={() => setLang('en')}
+                  className={`shrink-0 whitespace-nowrap rounded px-2 py-0.5 transition ${
+                    lang === 'en'
+                      ? 'bg-[#ff6b00] text-white'
                       : 'text-slate-400 hover:text-white'
                   }`}
                 >
-                  {t('Web用SVG', 'Web SVG')}
+                  EN
                 </button>
               </div>
-            )}
 
-            {/* Language Switcher (JA / EN) */}
-            <div
-              className="flex items-center rounded-lg border border-slate-700 bg-slate-900/90 p-0.5 text-[11px] font-bold"
-              role="group"
-              aria-label="Language Switcher"
-            >
-              <Globe className="mx-1.5 h-3.5 w-3.5 text-slate-400" />
+              {/* Comprehensive User Guide Button */}
               <button
                 type="button"
-                onClick={() => setLang('ja')}
-                className={`rounded-md px-2 py-1 transition ${
-                  lang === 'ja'
-                    ? 'bg-[#ff6b00] text-white'
-                    : 'text-slate-400 hover:text-white'
-                }`}
+                onClick={() => setShowUserGuideModal(true)}
+                className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-cyan-500/45 bg-cyan-500/12 px-2.5 py-1 text-[11px] font-bold text-cyan-200 transition hover:border-cyan-400 hover:bg-cyan-500/20 hover:text-white"
               >
-                日本語
-              </button>
-              <button
-                type="button"
-                onClick={() => setLang('en')}
-                className={`rounded-md px-2 py-1 transition ${
-                  lang === 'en'
-                    ? 'bg-[#ff6b00] text-white'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                EN
+                <BookOpen className="h-3.5 w-3.5 shrink-0 text-cyan-300" />
+                <span>{t('総合使い方ガイド', 'User Guide')}</span>
               </button>
             </div>
 
-            <div className="relative">
-              <select
-                value={PRESET_BUILDS.some((p) => p.id === build.id) ? build.id : ''}
-                onChange={(e) => {
-                  if (e.target.value) handleLoadPreset(e.target.value);
-                }}
-                aria-label={t('プリセットビルドを選択', 'Select Meta Preset')}
-                className="appearance-none rounded-lg border border-slate-700 bg-slate-900/90 py-2 pr-8 pl-3 text-xs font-bold text-slate-200 hover:border-[#ff6b00] focus:border-[#ff6b00] focus:outline-none"
+            {/* Row 2: Unified Import & YouTube Tray */}
+            <div className="relative flex w-full flex-wrap items-center justify-start gap-1.5 sm:gap-2 xl:w-auto xl:justify-end">
+              <button
+                onClick={() => setShowUnifiedModal(true)}
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#ff6b00]/60 bg-[#ff6b00]/15 px-2.5 py-1.5 text-xs font-bold text-orange-200 transition hover:border-[#ff6b00] hover:bg-[#ff6b00]/25 hover:text-white sm:px-3"
               >
-                <option value="">{t('メタ・プリセット読込...', 'Load Meta Preset...')}</option>
-                {PRESET_BUILDS.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {pick(p.name, p.nameEn)}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#ff6b00]" />
+                <span className="sm:hidden">{t('総合取り込み', 'Unified Import')}</span>
+                <span className="hidden sm:inline">
+                  {t('総合取り込み (テキスト/音声/スクショ/動画)', 'Unified Import')}
+                </span>
+              </button>
+
+              <button
+                onClick={() => setShowYoutubeModal(true)}
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-red-500/50 bg-red-500/15 px-2.5 py-1.5 text-xs font-bold text-red-200 transition hover:border-red-400 hover:bg-red-500/25 hover:text-white sm:px-3"
+              >
+                <Youtube className="h-3.5 w-3.5 shrink-0 text-red-400" />
+                <span>{t('YouTubeトレイ', 'YouTube Tray')}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShowImportHelp((v) => !v)}
+                aria-expanded={showImportHelp}
+                aria-label={t('総合取り込みとYouTubeトレイの違いを表示', 'Compare Unified Import vs YouTube Tray')}
+                title={t('総合取り込みとYouTubeトレイの違い', 'Unified Import vs YouTube Tray')}
+                className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border text-xs font-bold transition ${
+                  showImportHelp
+                    ? 'border-cyan-400 bg-cyan-500/20 text-cyan-200'
+                    : 'border-slate-700 bg-slate-900/90 text-slate-400 hover:border-cyan-400/70 hover:text-cyan-200'
+                }`}
+              >
+                <HelpCircle className="h-3.5 w-3.5" />
+              </button>
+
+              {iconMode === 'local' && (
+                <button
+                  onClick={() => setShowTalentBuilderModal(true)}
+                  className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-amber-500/50 bg-amber-500/15 px-2.5 py-1.5 text-xs font-bold text-amber-200 transition hover:border-amber-400 hover:bg-amber-500/25 hover:text-white sm:px-3"
+                >
+                  <Wrench className="h-3.5 w-3.5 shrink-0 text-amber-300" />
+                  <span>{t('タレントPNG作成', 'Talent PNG')}</span>
+                </button>
+              )}
+
+              {showImportHelp && (
+                <>
+                  <div
+                    className="fixed inset-0 z-40"
+                    onClick={() => setShowImportHelp(false)}
+                    aria-hidden="true"
+                  />
+                  <div className="absolute top-full right-0 z-50 mt-2 w-[360px] max-w-[92vw] rounded-xl border border-slate-700/90 bg-slate-950/98 p-4 text-left shadow-2xl ring-1 ring-cyan-500/25 backdrop-blur-md">
+                    <div className="mb-2.5 flex items-center justify-between gap-2 border-b border-slate-800 pb-2">
+                      <div className="flex items-center gap-1.5 text-xs font-bold text-white">
+                        <HelpCircle className="h-4 w-4 text-cyan-400" />
+                        {t('取り込み機能の使い分けガイド', 'Import Tools Guide')}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setShowImportHelp(false)}
+                        aria-label={t('閉じる', 'Close')}
+                        className="rounded p-0.5 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+
+                    <div className="space-y-2.5 text-[11px] leading-relaxed">
+                      <div className="rounded-lg border border-[#ff6b00]/35 bg-[#ff6b00]/8 p-2.5">
+                        <div className="flex items-center gap-1.5 font-bold text-orange-200">
+                          <Sparkles className="h-3.5 w-3.5 text-[#ff6b00]" />
+                          {t('総合取り込み（一括反映・推奨）', 'Unified Import (Full Build Apply)')}
+                        </div>
+                        <ul className="mt-1.5 space-y-1 text-slate-300">
+                          <li>
+                            •{' '}
+                            {t(
+                              'YouTube動画・一覧／詳細スクショ・テキスト・音声をまとめて解析し、エディタへ一括反映。',
+                              'Parses YouTube URL, overview/detail screenshots, text, or voice and applies the full build at once.'
+                            )}
+                          </li>
+                          <li>
+                            •{' '}
+                            {t(
+                              'BYOK（自身のGemini APIキー）・日英辞書・スクショ×口頭マージ・未確定枠に対応。',
+                              'Supports BYOK Gemini API key, JA/EN dictionary normalization, visual+verbal merge, and unconfirmed slots.'
+                            )}
+                          </li>
+                          <li className="font-semibold text-orange-300">
+                            →{' '}
+                            {t(
+                              '動画やスクショからビルドを丸ごと素早く読み込みたいとき向け。',
+                              'Best when importing an entire build from a video or screenshot.'
+                            )}
+                          </li>
+                        </ul>
+                      </div>
+
+                      <div className="rounded-lg border border-red-500/35 bg-red-500/8 p-2.5">
+                        <div className="flex items-center gap-1.5 font-bold text-red-200">
+                          <Youtube className="h-3.5 w-3.5 text-red-400" />
+                          {t('YouTubeトレイ（パーツ個別D&D）', 'YouTube Tray (Pick Parts via D&D)')}
+                        </div>
+                        <ul className="mt-1.5 space-y-1 text-slate-300">
+                          <li>
+                            •{' '}
+                            {t(
+                              '動画から抽出した装備・武器・スキルを画面上部のパーツトレイに一覧表示。',
+                              'Extracts gear, weapons, and skills from a video into a draggable parts tray.'
+                            )}
+                          </li>
+                          <li>
+                            •{' '}
+                            {t(
+                              '今のビルドを崩さず、欲しい部位だけドラッグ＆ドロップで組み込み可能。',
+                              'Drag & drop only the specific pieces you want without overwriting your current build.'
+                            )}
+                          </li>
+                          <li className="font-semibold text-red-300">
+                            →{' '}
+                            {t(
+                              '現在のビルドの1〜2部位だけ動画の装備に差し替えたいとき向け。',
+                              'Best for cherry-picking 1–2 pieces into an existing build.'
+                            )}
+                          </li>
+                        </ul>
+                      </div>
+
+                      {iconMode === 'local' && (
+                        <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 px-2.5 py-2 text-[10.5px] text-slate-300">
+                          <span className="font-bold text-amber-200">
+                            {t('タレントPNG作成：', 'Talent PNG: ')}
+                          </span>
+                          {t(
+                            '防具・武器タレントの透過PNG確認、スクショからの切り抜き登録＆即時学習ツール。',
+                            'Inspect pre-loaded talent PNGs or crop & train new transparent icons directly from screenshots.'
+                          )}
+                        </div>
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowImportHelp(false);
+                          setShowUserGuideModal(true);
+                        }}
+                        className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-cyan-500/45 bg-cyan-500/15 py-1.5 text-[11px] font-bold text-cyan-200 transition hover:bg-cyan-500/25 hover:text-white"
+                      >
+                        <BookOpen className="h-3.5 w-3.5" />
+                        {t('総合使い方ガイドを開く', 'Open Comprehensive User Guide')}
+                      </button>
+                    </div>
+                  </div>
+                </>
+              )}
             </div>
 
-            <button
-              onClick={() => setShowYoutubeModal(true)}
-              className="flex items-center gap-1.5 rounded-lg border border-red-500/50 bg-red-500/15 px-3 py-2 text-xs font-bold text-red-200 transition hover:border-red-400 hover:bg-red-500/25 hover:text-white"
-            >
-              <Youtube className="h-3.5 w-3.5 text-red-400" />
-              {t('YouTube取込', 'YouTube Import')}
-            </button>
+            {/* Row 3: Preset, Saved, Save, Share URL */}
+            <div className="flex w-full flex-wrap items-center justify-start gap-1.5 sm:gap-2 xl:w-auto xl:justify-end">
+              <button
+                type="button"
+                onClick={() => setShowPresetBrowser(true)}
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-purple-500/50 bg-purple-500/15 px-2.5 py-1.5 text-xs font-bold text-purple-200 transition hover:border-purple-400 hover:bg-purple-500/25 hover:text-white sm:px-3"
+              >
+                <LayoutGrid className="h-3.5 w-3.5 shrink-0 text-purple-300" />
+                <span>{t(`テンプレ集 (${PRESET_BUILDS.length})`, `Templates (${PRESET_BUILDS.length})`)}</span>
+              </button>
 
-            <button
-              onClick={() => setShowSavedModal(true)}
-              className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/90 px-3 py-2 text-xs font-bold text-slate-200 transition hover:border-slate-500 hover:text-white"
-            >
-              <FolderOpen className="h-3.5 w-3.5 text-slate-400" />
-              {t(`保存一覧 (${savedBuilds.length})`, `Saved (${savedBuilds.length})`)}
-            </button>
+              <div className="relative min-w-0 flex-1 sm:flex-initial">
+                <select
+                  ref={presetSelectRef}
+                  value={PRESET_BUILDS.some((p) => p.id === build.id) ? build.id : ''}
+                  onChange={(e) => {
+                    if (e.target.value) handleLoadPreset(e.target.value);
+                  }}
+                  title={t(
+                    'マウスホイールでプリセットを順番に切り替えできます',
+                    'Scroll mouse wheel to cycle through presets'
+                  )}
+                  aria-label={t('プリセットビルドを選択', 'Select Meta Preset')}
+                  className="w-full appearance-none truncate rounded-lg border border-slate-700 bg-slate-900/90 py-1.5 pr-8 pl-3 text-xs font-bold text-slate-200 hover:border-[#ff6b00] focus:border-[#ff6b00] focus:outline-none sm:w-[290px] xl:w-[330px]"
+                >
+                  <option value="">{t(`テンプレート読込 (全${PRESET_BUILDS.length}件)...`, `Load Template (${PRESET_BUILDS.length})...`)}</option>
+                  {PRESET_CATEGORY_ORDER.map((cat) => {
+                    const meta = PRESET_CATEGORY_META[cat];
+                    const items = PRESET_BUILDS.filter((p) => (p.presetCategory ?? 'red') === cat);
+                    return (
+                      <optgroup key={cat} label={pick(meta.name, meta.nameEn)}>
+                        {items.map((p) => {
+                          const protoCount =
+                            Object.values(p.gear).filter((g) => g.rarity !== 'exotic' && g.prototype?.enabled).length +
+                            Object.values(p.weapons).filter((w) => w.prototype?.enabled).length;
+                          const label = pick(p.name, p.nameEn);
+                          return (
+                            <option key={p.id} value={p.id}>
+                              {protoCount > 0 ? `[PROTO ×${protoCount}] ${label}` : label}
+                            </option>
+                          );
+                        })}
+                      </optgroup>
+                    );
+                  })}
+                </select>
+                <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+              </div>
 
-            <button
-              onClick={handleSave}
-              className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/90 px-3 py-2 text-xs font-bold text-slate-200 transition hover:border-[#ff6b00] hover:text-white"
-            >
-              <Save className="h-3.5 w-3.5 text-[#ff6b00]" />
-              {t('保存', 'Save')}
-            </button>
+              <button
+                onClick={() => setShowSavedModal(true)}
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-700 bg-slate-900/90 px-2.5 py-1.5 text-xs font-bold text-slate-200 transition hover:border-slate-500 hover:text-white sm:px-3"
+              >
+                <FolderOpen className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                <span>{t(`保存一覧 (${savedBuilds.length})`, `Saved (${savedBuilds.length})`)}</span>
+              </button>
 
-            <button
-              onClick={handleCopyShareUrl}
-              className="flex items-center gap-1.5 rounded-lg bg-[#ff6b00] px-3.5 py-2 text-xs font-bold text-white shadow-[0_0_16px_rgba(255,107,0,0.28)] transition hover:bg-[#ff8528]"
-            >
-              <Link2 className="h-3.5 w-3.5" />
-              {t('URL共有', 'Share URL')}
-            </button>
+              <button
+                onClick={handleSave}
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-700 bg-slate-900/90 px-2.5 py-1.5 text-xs font-bold text-slate-200 transition hover:border-[#ff6b00] hover:text-white sm:px-3"
+              >
+                <Save className="h-3.5 w-3.5 shrink-0 text-[#ff6b00]" />
+                <span>{t('保存', 'Save')}</span>
+              </button>
+
+              <button
+                onClick={handleCopyShareUrl}
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#ff6b00] px-3 py-1.5 text-xs font-bold text-white shadow-[0_0_16px_rgba(255,107,0,0.28)] transition hover:bg-[#ff8528] sm:px-3.5"
+              >
+                <Link2 className="h-3.5 w-3.5 shrink-0" />
+                <span>{t('URL共有', 'Share URL')}</span>
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -1311,12 +1775,6 @@ export default function BuildEditor({ initialBuild }: Props) {
                           })()}
                         </div>
                       )}
-
-                      {resolvedDef.flavorTextJa && !eq.customNameJa && (
-                        <p className="mt-2 border-t border-slate-800/75 pt-1.5 text-[11px] leading-relaxed italic text-slate-400">
-                          {pick(resolvedDef.flavorTextJa, resolvedDef.flavorTextEn)}
-                        </p>
-                      )}
                     </button>
                   );
                 })}
@@ -1349,6 +1807,73 @@ export default function BuildEditor({ initialBuild }: Props) {
                   const gear = build.gear[slot];
                   const slotMeta = GEAR_SLOT_META[slot];
                   const display = getGearDisplayName(gear);
+                  const isUnconfirmedGear = !gear.itemId && !gear.customNameJa;
+                  const resolvedSlotMeta = importSlotMeta[slot];
+
+                  if (isUnconfirmedGear) {
+                    return (
+                      <button
+                        key={slot}
+                        onClick={() => setEditingGearSlot(slot)}
+                        onDragOver={(e) => {
+                          if (e.dataTransfer.types.includes('Files')) {
+                            e.preventDefault();
+                            e.dataTransfer.dropEffect = 'copy';
+                            setDragOverTarget(gTargetKey);
+                          }
+                        }}
+                        onDragLeave={() => {
+                          if (dragOverTarget === gTargetKey) setDragOverTarget(null);
+                        }}
+                        onDrop={(e) => {
+                          const imgFile = Array.from(e.dataTransfer.files || []).find((f) =>
+                            f.type.startsWith('image/')
+                          );
+                          if (imgFile) {
+                            e.preventDefault();
+                            setDragOverTarget(null);
+                            handleDetailScreenshotOnSlot(slot, imgFile);
+                          }
+                        }}
+                        className="relative flex flex-col justify-between overflow-hidden rounded-xl border border-dashed border-amber-500/45 bg-slate-900/45 p-4 text-left transition hover:border-[#ff6b00] hover:bg-slate-900/75"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-1.5">
+                            <GearSlotIcon slot={slot} className="h-4 w-4 text-slate-400" />
+                            <span className="font-tactical text-xs font-bold tracking-wider text-slate-300 uppercase">
+                              {pick(slotMeta.nameJa, slotMeta.nameEn)}
+                            </span>
+                          </div>
+                          <span className="rounded bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-300">
+                            {detailUploadingSlot === slot
+                              ? t('解析中...', 'Parsing...')
+                              : t('未確定枠', 'UNCONFIRMED')}
+                          </span>
+                        </div>
+                        <div className="my-4 flex items-center gap-2.5 text-slate-400">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-dashed border-slate-700 bg-slate-950/60">
+                            <Ban className="h-4 w-4 text-slate-500" />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="text-sm font-bold text-slate-200">
+                              {t('未確定の防具スロット', 'Unconfirmed Gear Slot')}
+                            </div>
+                            <div className="text-[11px] text-slate-400">
+                              {t(
+                                'クリックで選択、または詳細スクショをドロップ',
+                                'Click to select, or drop Detail Screenshot'
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                        {resolvedSlotMeta?.conflictNote && (
+                          <div className="rounded bg-amber-500/15 px-2 py-1 text-[10px] text-amber-200">
+                            {resolvedSlotMeta.conflictNote}
+                          </div>
+                        )}
+                      </button>
+                    );
+                  }
 
                   const exoticDef =
                     gear.rarity === 'exotic'
@@ -1366,12 +1891,10 @@ export default function BuildEditor({ initialBuild }: Props) {
                     gear.rarity === 'brand'
                       ? BRANDS.find((b) => b.id === gear.itemId)
                       : undefined;
-                  const gearFlavorSource = gear.customNameJa
-                    ? undefined
-                    : exoticDef ?? namedDef ?? gsDef ?? brandDef;
-                  const gearFlavorText = gearFlavorSource?.flavorTextJa
-                    ? pick(gearFlavorSource.flavorTextJa, gearFlavorSource.flavorTextEn)
-                    : undefined;
+                  void exoticDef;
+                  void gsDef;
+                  void namedDef;
+                  void brandDef;
 
                   const stripeClass =
                     gear.rarity === 'exotic'
@@ -1440,7 +1963,10 @@ export default function BuildEditor({ initialBuild }: Props) {
                       key={slot}
                       onClick={() => setEditingGearSlot(slot)}
                       onDragOver={(e) => {
-                        if (canDropGearOnSlot(draggingPart, slot)) {
+                        if (
+                          canDropGearOnSlot(draggingPart, slot) ||
+                          e.dataTransfer.types.includes('Files')
+                        ) {
                           e.preventDefault();
                           e.dataTransfer.dropEffect = 'copy';
                           setDragOverTarget(gTargetKey);
@@ -1450,6 +1976,16 @@ export default function BuildEditor({ initialBuild }: Props) {
                         if (dragOverTarget === gTargetKey) setDragOverTarget(null);
                       }}
                       onDrop={(e) => {
+                        const imgFile = Array.from(e.dataTransfer.files || []).find((f) =>
+                          f.type.startsWith('image/')
+                        );
+                        if (imgFile) {
+                          e.preventDefault();
+                          setDragOverTarget(null);
+                          setDraggingPart(null);
+                          handleDetailScreenshotOnSlot(slot, imgFile);
+                          return;
+                        }
                         const part = getDragPayload(e);
                         setDragOverTarget(null);
                         setDraggingPart(null);
@@ -1506,11 +2042,35 @@ export default function BuildEditor({ initialBuild }: Props) {
                             </span>
                           )}
                         </div>
-                        {gear.expertise > 0 && (
-                          <span className="font-mono-num rounded bg-[#ff6b00]/15 px-1.5 py-0.5 text-[10px] font-bold text-[#ff8c2a]">
-                            Exp +{gear.expertise}
-                          </span>
-                        )}
+                        <div className="flex items-center gap-1.5">
+                          <label
+                            onClick={(e) => e.stopPropagation()}
+                            title={t(
+                              'この部位の詳細スクショをドロップまたは選択して上書き',
+                              'Drop or select a Detail Screenshot to overwrite this slot'
+                            )}
+                            className="cursor-pointer rounded border border-slate-700/80 bg-slate-900/90 px-1.5 py-0.5 text-[9px] font-bold text-slate-400 transition hover:border-cyan-500/60 hover:text-cyan-200"
+                          >
+                            {detailUploadingSlot === slot
+                              ? t('解析中...', 'Parsing...')
+                              : t('詳細SS上書き', 'Detail SS')}
+                            <input
+                              type="file"
+                              accept="image/*"
+                              className="hidden"
+                              onChange={(e) => {
+                                const f = e.target.files?.[0];
+                                e.target.value = '';
+                                if (f) handleDetailScreenshotOnSlot(slot, f);
+                              }}
+                            />
+                          </label>
+                          {gear.expertise > 0 && (
+                            <span className="font-mono-num rounded bg-[#ff6b00]/15 px-1.5 py-0.5 text-[10px] font-bold text-[#ff8c2a]">
+                              Exp +{gear.expertise}
+                            </span>
+                          )}
+                        </div>
                       </div>
 
                       {/* Gear Emblem + Name */}
@@ -1657,10 +2217,49 @@ export default function BuildEditor({ initialBuild }: Props) {
                         </div>
                       )}
 
-                      {gearFlavorText && (
-                        <p className="mt-2 border-t border-slate-800/75 pt-1.5 text-[11px] leading-relaxed italic text-slate-400">
-                          {gearFlavorText}
-                        </p>
+                      {/* Disambiguation / Named Upgrade 1-Click Candidates & Conflict Note */}
+                      {resolvedSlotMeta?.candidates && resolvedSlotMeta.candidates.length > 0 && (
+                        <div
+                          className="mt-2.5 flex flex-wrap items-center gap-1 border-t border-slate-800/80 pt-2"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <span className="text-[10px] font-bold text-slate-400">
+                            {t('候補切替:', 'Switch:')}
+                          </span>
+                          {resolvedSlotMeta.candidates.slice(0, 3).map((cand, ci) => (
+                            <span
+                              key={`${cand.itemId}-${cand.namedId ?? ''}-${ci}`}
+                              role="button"
+                              tabIndex={0}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleApplyGearCandidate(slot, cand);
+                              }}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter' || e.key === ' ') {
+                                  e.preventDefault();
+                                  e.stopPropagation();
+                                  handleApplyGearCandidate(slot, cand);
+                                }
+                              }}
+                              className={`cursor-pointer rounded border px-1.5 py-0.5 text-[10px] font-bold transition ${
+                                cand.reason === 'named_upgrade'
+                                  ? 'border-yellow-500/50 bg-yellow-500/15 text-yellow-200 hover:bg-yellow-500/30'
+                                  : cand.reason === 'same_model'
+                                  ? 'border-orange-500/50 bg-orange-500/15 text-orange-200 hover:bg-orange-500/30'
+                                  : 'border-cyan-500/45 bg-cyan-500/15 text-cyan-200 hover:bg-cyan-500/30'
+                              }`}
+                            >
+                              → {pick(cand.labelJa, cand.labelEn)}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
+                      {resolvedSlotMeta?.conflictNote && (
+                        <div className="mt-2 rounded border border-amber-500/40 bg-amber-500/10 px-2 py-1 text-[10px] text-amber-200">
+                          ⚠ {resolvedSlotMeta.conflictNote}
+                        </div>
                       )}
                     </button>
                   );
@@ -1857,6 +2456,74 @@ export default function BuildEditor({ initialBuild }: Props) {
         />
       )}
 
+      {showTalentBuilderModal && iconMode === 'local' && (
+        <TalentAssetBuilderModal
+          onSaved={(_id, total) => {
+            showToast(
+              t(
+                `タレントPNGを保存＆自動学習しました（計 ${total} 種）`,
+                `Saved & trained talent PNG (${total} total)`
+              )
+            );
+          }}
+          onClose={() => setShowTalentBuilderModal(false)}
+        />
+      )}
+
+      {showUnifiedModal && (
+        <UnifiedImportModal
+          currentBuild={build}
+          onOpenTalentBuilder={
+            iconMode === 'local'
+              ? () => {
+                  setShowUnifiedModal(false);
+                  setShowTalentBuilderModal(true);
+                }
+              : undefined
+          }
+          onApplyDetailOverwrite={(nextBuild, summary) => {
+            setBuild(structuredClone(nextBuild));
+            showToast(t(`詳細スクショで上書き: ${summary}`, `Detail overwrite: ${summary}`));
+          }}
+          onApplyUnified={(res: UnifiedBuildImportResult, mergeMode) => {
+            if (mergeMode === 'replace') {
+              setBuild(structuredClone(res.build));
+              setImportSlotMeta(res.slotMeta);
+            } else {
+              setBuild((prev) => {
+                const next = structuredClone(prev);
+                for (const s of GEAR_SLOTS_ORDER) {
+                  if (res.slotMeta[s]?.confirmed) {
+                    next.gear[s] = structuredClone(res.build.gear[s]);
+                  }
+                }
+                for (const ws of ['primary', 'secondary', 'sidearm'] as const) {
+                  if (res.slotMeta[ws]?.confirmed) {
+                    next.weapons[ws] = structuredClone(res.build.weapons[ws]);
+                  }
+                }
+                if (res.slotMeta.specialization?.confirmed) {
+                  next.specializationId = res.build.specializationId;
+                  next.grenadeId = res.build.grenadeId;
+                }
+                if (res.slotMeta.skill0?.confirmed) next.skills[0] = res.build.skills[0];
+                if (res.slotMeta.skill1?.confirmed) next.skills[1] = res.build.skills[1];
+                return next;
+              });
+              setImportSlotMeta((prev) => ({ ...prev, ...res.slotMeta }));
+            }
+            const unconfCount = res.unconfirmedSlots.length;
+            showToast(
+              t(
+                `「${res.build.name}」を取り込みました${unconfCount > 0 ? `（未確定枠 ${unconfCount}）` : ''}`,
+                `Imported "${res.build.nameEn || res.build.name}"${unconfCount > 0 ? ` (${unconfCount} unconfirmed)` : ''}`
+              )
+            );
+          }}
+          onClose={() => setShowUnifiedModal(false)}
+        />
+      )}
+
       {showYoutubeModal && (
         <YoutubeImportModal
           onApplyBuild={(imported) => {
@@ -1871,6 +2538,34 @@ export default function BuildEditor({ initialBuild }: Props) {
             showToast('取り込みトレイを開きました。武器・防具を下の装備欄へドラッグ＆ドロップできます');
           }}
           onClose={() => setShowYoutubeModal(false)}
+        />
+      )}
+
+      {showPresetBrowser && (
+        <PresetBrowserModal
+          activeBuildId={build.id}
+          onSelect={(preset) => {
+            handleLoadPreset(preset.id);
+          }}
+          onClose={() => setShowPresetBrowser(false)}
+        />
+      )}
+
+      {showUserGuideModal && (
+        <UserGuideModal
+          onClose={() => setShowUserGuideModal(false)}
+          onOpenUnified={() => setShowUnifiedModal(true)}
+          onOpenYoutubeTray={() => setShowYoutubeModal(true)}
+          onOpenTalentBuilder={
+            iconMode === 'local' ? () => setShowTalentBuilderModal(true) : undefined
+          }
+        />
+      )}
+
+      {showMobilePreview && !isForcedOriginal && !isInDevPreviewFrame && (
+        <DevicePreviewOverlay
+          build={build}
+          onClose={() => setShowMobilePreview(false)}
         />
       )}
     </div>

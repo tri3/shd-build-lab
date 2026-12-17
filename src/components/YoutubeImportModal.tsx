@@ -38,6 +38,7 @@ import {
   SpecializationIcon,
   WeaponCategoryIcon,
 } from './icons/DivisionIcons';
+import ColorblindModeSelector, { useColorblindModePreference } from './ColorblindModeSelector';
 
 interface Props {
   onApplyBuild: (build: DivisionBuild) => void;
@@ -55,6 +56,7 @@ export default function YoutubeImportModal({ onApplyBuild, onOpenTray, onClose }
   const [keyMessage, setKeyMessage] = useState('');
   const [extraNotes, setExtraNotes] = useState('');
   const [mode, setMode] = useState<'auto' | 'gemini' | 'local'>('auto');
+  const [colorblindMode, setColorblindMode] = useColorblindModePreference();
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [showRawText, setShowRawText] = useState(false);
   const [serverHasGemini, setServerHasGemini] = useState<boolean | null>(null);
@@ -123,6 +125,7 @@ export default function YoutubeImportModal({ onApplyBuild, onOpenTray, onClose }
           apiKey: apiKey.trim() || undefined,
           extraNotes: extraNotes.trim() || undefined,
           mode,
+          colorblindMode,
         }),
       });
       const data = await res.json();
@@ -301,6 +304,13 @@ export default function YoutubeImportModal({ onApplyBuild, onOpenTray, onClose }
 
           {/* URL Form */}
           <form onSubmit={handleAnalyze} className="space-y-3">
+            <div className="rounded-lg border border-violet-500/30 bg-violet-500/5 px-2.5 py-2">
+              <ColorblindModeSelector
+                value={colorblindMode}
+                onChange={setColorblindMode}
+                detected={result?.detectedColorblindMode ?? null}
+              />
+            </div>
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-slate-300">
                 {t(

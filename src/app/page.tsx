@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import BuildEditor from '@/components/BuildEditor';
+import ClientBuildEditorGate from '@/components/ClientBuildEditorGate';
 import { PRESET_BUILDS } from '@/data/presets';
 import { SPECIALIZATIONS } from '@/data/skills';
 import { WEAPONS } from '@/data/weapons';
@@ -73,5 +73,5 @@ export default async function HomePage({ searchParams }: PageProps) {
   const decoded = params.b ? decodeBuildFromParam(params.b) : null;
   const initialBuild = decoded ?? PRESET_BUILDS[0];
 
-  return <BuildEditor initialBuild={initialBuild} />;
+  return <ClientBuildEditorGate initialBuild={initialBuild} />;
 }

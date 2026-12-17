@@ -1,0 +1,68 @@
+{
+  "version": "2.0.0",
+  "description": "Externalized coordinates, padding ratios, and tile sub-regions for Division 2 inventory overview parsing (16:9, 21:9, windowed, and cropped screenshots).",
+  "slotPaddingRatio": {
+    "x": 0.12,
+    "y": 0.12
+  },
+  "slidingSearch": {
+    "maxOffsetPx": 4,
+    "stepPx": 2
+  },
+  "defaultArmorGridAnchor": {
+    "x": 0.355,
+    "y": 0.22,
+    "w": 0.287,
+    "h": 0.46
+  },
+  "armorGridLayout": {
+    "columns": 2,
+    "rows": 3,
+    "colGapRatio": 0.1,
+    "rowGapRatio": 0.032,
+    "slotOrder": [
+      { "slot": "mask", "col": 0, "row": 0 },
+      { "slot": "backpack", "col": 1, "row": 0 },
+      { "slot": "chest", "col": 0, "row": 1 },
+      { "slot": "gloves", "col": 1, "row": 1 },
+      { "slot": "holster", "col": 0, "row": 2 },
+      { "slot": "kneepads", "col": 1, "row": 2 }
+    ]
+  },
+  "relativeWeaponOffsetsFromArmorGrid": {
+    "primary": { "dx": -0.02, "dy": -0.44, "dw": 0.68, "dh": 0.36 },
+    "secondary": { "dx": 0.68, "dy": -0.44, "dw": 0.34, "dh": 0.36 },
+    "sidearm": { "dx": 0.68, "dy": -0.06, "dw": 0.34, "dh": 0.22 }
+  },
+  "relativeSkillOffsetsFromArmorGrid": {
+    "skill0": { "dx": 0.0, "dy": 1.05, "dw": 0.48, "dh": 0.24 },
+    "skill1": { "dx": 0.52, "dy": 1.05, "dw": 0.48, "dh": 0.24 }
+  },
+  "tileSubRegions": {
+    "rarityTopBar": { "x": 0.04, "y": 0.02, "w": 0.92, "h": 0.14 },
+    "rarityBackground": { "x": 0.06, "y": 0.16, "w": 0.88, "h": 0.72 },
+    "brandLogoTopRight": { "x": 0.62, "y": 0.08, "w": 0.34, "h": 0.46 },
+    "gearsetWatermark": { "x": 0.16, "y": 0.12, "w": 0.68, "h": 0.76 },
+    "maskThumbnailLeftCenter": { "x": 0.06, "y": 0.14, "w": 0.58, "h": 0.74 },
+    "coreIcon": { "x": 0.04, "y": 0.70, "w": 0.18, "h": 0.24 },
+    "subAttributesRow": { "x": 0.22, "y": 0.72, "w": 0.44, "h": 0.22 },
+    "talentIcon": { "x": 0.68, "y": 0.56, "w": 0.26, "h": 0.36 },
+    "weaponBody": { "x": 0.06, "y": 0.16, "w": 0.76, "h": 0.64 },
+    "weaponTalentIcon": { "x": 0.80, "y": 0.56, "w": 0.18, "h": 0.36 }
+  },
+  "rarityHsvRules": {
+    "gearsetGreen": { "hMin": 125, "hMax": 182, "sMin": 0.22, "vMin": 0.18 },
+    "exoticRed": { "hRanges": [[0, 24], [340, 360]], "sMin": 0.35, "vMin": 0.24 },
+    "brandYellow": { "hMin": 26, "hMax": 62, "sMin": 0.25, "vMin": 0.22 }
+  },
+  "coreHsvRules": {
+    "weapon_damage": { "hRanges": [[0, 18], [342, 360]], "sMin": 0.35, "vMin": 0.25 },
+    "armor": { "hMin": 185, "hMax": 240, "sMin": 0.30, "vMin": 0.25 },
+    "skill_tier": { "hMin": 34, "hMax": 66, "sMin": 0.35, "vMin": 0.30 }
+  },
+  "localFallbackPolicy": {
+    "confidenceThreshold": 0.72,
+    "fallbackToGeminiSlotsOnly": true,
+    "maxEscalatedSlots": 6
+  }
+}

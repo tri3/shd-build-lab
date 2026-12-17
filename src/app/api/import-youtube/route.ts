@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { importBuildFromYoutube } from '@/lib/youtubeImporter';
+import type { ColorblindMode } from '@/types/unifiedImport';
 
 export const runtime = 'nodejs';
 
@@ -16,6 +17,7 @@ export async function POST(request: NextRequest) {
       apiKey?: string;
       extraNotes?: string;
       mode?: 'auto' | 'gemini' | 'local';
+      colorblindMode?: ColorblindMode;
     };
 
     if (!body?.url || typeof body.url !== 'string') {
@@ -30,6 +32,7 @@ export async function POST(request: NextRequest) {
       apiKey: body.apiKey,
       extraNotes: body.extraNotes,
       mode: body.mode,
+      colorblindMode: body.colorblindMode,
     });
 
     return NextResponse.json(result);

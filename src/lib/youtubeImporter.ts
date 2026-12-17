@@ -23,6 +23,15 @@ import {
   StatKey,
   WeaponCategory,
 } from '@/types/build';
+import {
+  ColorblindMode,
+  InventoryKeyframeWindow,
+  ResolvedColorblindMode,
+  SlotResolutionMeta,
+  TranscriptSegment,
+  UnifiedBuildImportResult,
+} from '@/types/unifiedImport';
+import { buildColorblindPromptBlock } from '@/lib/core/colorblindGuidance';
 
 export interface YoutubeVideoMeta {
   videoId: string;
@@ -32,7 +41,9 @@ export interface YoutubeVideoMeta {
   description: string;
   keywords: string[];
   chapters: string[];
+  chapterTimestamps: { timeSec: number; title: string }[];
   transcript: string;
+  transcriptSegments: TranscriptSegment[];
   transcriptLang?: string;
   thumbnailUrl: string;
   hasTranscript: boolean;
@@ -75,6 +86,8 @@ export interface YoutubeImportResult {
   assumedNotes: string[];
   observedStats?: ObservedStatsScreen;
   predictedMods?: PredictedGearMod[];
+  /** Colorblind palette reported by Gemini video analysis */
+  detectedColorblindMode?: ResolvedColorblindMode;
   warning?: string;
   build: DivisionBuild;
 }
@@ -152,10 +165,57 @@ function extractBalancedJson(source: string, marker: string): string | null {
 }
 
 /**
- * Fetch caption text supporting json3, srv3 (<p>/<s>), and legacy <text> XML.
+ * Extract transcript segments within a time window [t - windowBeforeSec, t + windowAfterSec]
+ * around an inventory screen keyframe timestamp t (seconds).
  */
-async function fetchCaptionText(baseUrl: string, headers: Record<string, string>): Promise<string> {
-  // Try json3 first (most reliable on modern YouTube)
+export function extractTranscriptWindow(
+  segments: TranscriptSegment[],
+  timestampSec: number,
+  windowBeforeSec = 10,
+  windowAfterSec = 12,
+  frameDataUrl?: string
+): InventoryKeyframeWindow {
+  const minT = Math.max(0, timestampSec - windowBeforeSec);
+  const maxT = timestampSec + windowAfterSec;
+  const matchedSegments = segments.filter((seg) => {
+    const segEnd = seg.startSec + Math.max(seg.durationSec, 0.5);
+    return segEnd >= minT && seg.startSec <= maxT;
+  });
+  const nearbyTranscript = matchedSegments
+    .map((s) => s.text)
+    .join(' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  return {
+    timestampSec,
+    windowBeforeSec,
+    windowAfterSec,
+    frameDataUrl,
+    nearbyTranscript,
+    matchedSegments,
+  };
+}
+
+/**
+ * Parse timestamp strings like "1:25" or "01:02:15" into seconds.
+ */
+export function parseChapterTimestampSec(ts: string): number {
+  const parts = ts.trim().split(':').map((n) => Number(n));
+  if (parts.some((n) => !Number.isFinite(n))) return 0;
+  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  if (parts.length === 2) return parts[0] * 60 + parts[1];
+  return parts[0] ?? 0;
+}
+
+/**
+ * Fetch timed caption segments + joined text supporting json3, srv3 (<p>/<s>), and legacy <text> XML.
+ */
+async function fetchCaptionData(
+  baseUrl: string,
+  headers: Record<string, string>
+): Promise<{ text: string; segments: TranscriptSegment[] }> {
+  // Try json3 first (most reliable on modern YouTube and includes tStartMs/dDurationMs)
   try {
     const jsonUrl = baseUrl.includes('fmt=')
       ? baseUrl.replace(/fmt=[^&]+/, 'fmt=json3')
@@ -165,47 +225,87 @@ async function fetchCaptionText(baseUrl: string, headers: Record<string, string>
       const text = await res.text();
       if (text.trim().startsWith('{')) {
         const parsed = JSON.parse(text) as {
-          events?: { segs?: { utf8?: string }[] }[];
+          events?: { tStartMs?: number; dDurationMs?: number; segs?: { utf8?: string }[] }[];
         };
-        const joined = (parsed.events ?? [])
-          .flatMap((ev) => (ev.segs ?? []).map((s) => s.utf8 || ''))
+        const segments: TranscriptSegment[] = [];
+        for (const ev of parsed.events ?? []) {
+          const line = (ev.segs ?? [])
+            .map((s) => s.utf8 || '')
+            .join('')
+            .replace(/\s+/g, ' ')
+            .trim();
+          if (!line) continue;
+          segments.push({
+            startSec: Number(((ev.tStartMs ?? 0) / 1000).toFixed(2)),
+            durationSec: Number(((ev.dDurationMs ?? 2000) / 1000).toFixed(2)),
+            text: line,
+          });
+        }
+        const joined = segments
+          .map((s) => s.text)
           .join(' ')
           .replace(/\s+/g, ' ')
           .trim();
-        if (joined.length > 20) return joined.slice(0, 18000);
+        if (joined.length > 20) {
+          return { text: joined.slice(0, 18000), segments };
+        }
       }
     }
   } catch {
     // Fall through to XML
   }
 
-  // Fallback to XML (<text> or <p>)
+  // Fallback to XML (<text start="..." dur="..."> or <p t="..." d="...">)
   try {
     const res = await fetch(baseUrl, { headers, signal: AbortSignal.timeout(7000) });
     if (res.ok) {
       const xml = await res.text();
-      const textMatches = [...xml.matchAll(/<text[^>]*>([\s\S]*?)<\/text>/g)];
+      const textMatches = [...xml.matchAll(/<text([^>]*)>([\s\S]*?)<\/text>/g)];
       if (textMatches.length > 0) {
-        return textMatches
-          .map((m) => decodeHtmlEntities(m[1]))
-          .filter(Boolean)
-          .join(' ')
-          .slice(0, 18000);
+        const segments: TranscriptSegment[] = [];
+        for (const m of textMatches) {
+          const attrs = m[1] || '';
+          const startMatch = attrs.match(/start="([\d.]+)"/);
+          const durMatch = attrs.match(/dur="([\d.]+)"/);
+          const clean = decodeHtmlEntities(m[2]);
+          if (!clean) continue;
+          segments.push({
+            startSec: startMatch ? Number(startMatch[1]) : 0,
+            durationSec: durMatch ? Number(durMatch[1]) : 2,
+            text: clean,
+          });
+        }
+        return {
+          text: segments.map((s) => s.text).join(' ').slice(0, 18000),
+          segments,
+        };
       }
-      const pMatches = [...xml.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)];
+      const pMatches = [...xml.matchAll(/<p([^>]*)>([\s\S]*?)<\/p>/g)];
       if (pMatches.length > 0) {
-        return pMatches
-          .map((m) => decodeHtmlEntities(m[1].replace(/<[^>]+>/g, ' ')))
-          .filter(Boolean)
-          .join(' ')
-          .slice(0, 18000);
+        const segments: TranscriptSegment[] = [];
+        for (const m of pMatches) {
+          const attrs = m[1] || '';
+          const tMatch = attrs.match(/\bt="(\d+)"/);
+          const dMatch = attrs.match(/\bd="(\d+)"/);
+          const clean = decodeHtmlEntities(m[2].replace(/<[^>]+>/g, ' '));
+          if (!clean) continue;
+          segments.push({
+            startSec: tMatch ? Number(tMatch[1]) / 1000 : 0,
+            durationSec: dMatch ? Number(dMatch[1]) / 1000 : 2,
+            text: clean,
+          });
+        }
+        return {
+          text: segments.map((s) => s.text).join(' ').slice(0, 18000),
+          segments,
+        };
       }
     }
   } catch {
     // Ignore
   }
 
-  return '';
+  return { text: '', segments: [] };
 }
 
 /**
@@ -279,7 +379,9 @@ export async function fetchYoutubeVideoMeta(videoId: string): Promise<YoutubeVid
   let description = '';
   let keywords: string[] = [];
   let chapters: string[] = [];
+  let chapterTimestamps: { timeSec: number; title: string }[] = [];
   let transcript = '';
+  let transcriptSegments: TranscriptSegment[] = [];
   let transcriptLang: string | undefined;
   let captionTracks: { baseUrl: string; languageCode: string; kind?: string }[] = [];
 
@@ -343,13 +445,19 @@ export async function fetchYoutubeVideoMeta(videoId: string): Promise<YoutubeVid
   }
 
   // 3. Also parse timestamped chapters from description (e.g. "01:20 装備紹介")
-  if (chapters.length === 0 && description) {
-    const descChapters = description
-      .split('\n')
-      .map((l) => l.trim())
-      .filter((l) => /^\d{1,2}:\d{2}(?::\d{2})?\s+.+/.test(l))
-      .map((l) => l.replace(/^\d{1,2}:\d{2}(?::\d{2})?\s+/, '').trim());
-    chapters = [...new Set(descChapters)];
+  if (description) {
+    for (const rawLine of description.split('\n')) {
+      const m = rawLine.trim().match(/^(\d{1,2}:\d{2}(?::\d{2})?)\s+(.+)$/);
+      if (m) {
+        chapterTimestamps.push({
+          timeSec: parseChapterTimestampSec(m[1]),
+          title: m[2].trim(),
+        });
+      }
+    }
+    if (chapters.length === 0 && chapterTimestamps.length > 0) {
+      chapters = [...new Set(chapterTimestamps.map((c) => c.title))];
+    }
   }
 
   // 4. Fetch best caption track (prefer manual ja -> auto ja -> manual en -> auto en)
@@ -362,7 +470,9 @@ export async function fetchYoutubeVideoMeta(videoId: string): Promise<YoutubeVid
       captionTracks[0];
 
     if (preferredTrack?.baseUrl) {
-      transcript = await fetchCaptionText(preferredTrack.baseUrl, reqHeaders);
+      const cap = await fetchCaptionData(preferredTrack.baseUrl, reqHeaders);
+      transcript = cap.text;
+      transcriptSegments = cap.segments;
       if (transcript) transcriptLang = preferredTrack.languageCode;
     }
   }
@@ -392,7 +502,9 @@ export async function fetchYoutubeVideoMeta(videoId: string): Promise<YoutubeVid
     description,
     keywords,
     chapters,
+    chapterTimestamps,
     transcript,
+    transcriptSegments,
     transcriptLang,
     thumbnailUrl,
     hasTranscript: transcript.length > 0,
@@ -925,16 +1037,18 @@ const OBSERVED_STAT_RANGES: Record<GearModStatKey, { min: number; max: number }>
   skill_duration: { min: 10, max: 180 },
 };
 
+const OBSERVED_MOD_STAT_KEYS = Object.keys(OBSERVED_STAT_RANGES) as GearModStatKey[];
+
 function sanitizeObservedStats(
   raw?: Partial<Record<GearModStatKey, number | null>> | null
 ): ObservedStatsScreen {
   const out: ObservedStatsScreen = {};
   if (!raw) return out;
-  for (const key of GEAR_MOD_STAT_KEYS as GearModStatKey[]) {
+  for (const key of OBSERVED_MOD_STAT_KEYS) {
     const val = raw[key];
     if (typeof val !== 'number' || !Number.isFinite(val)) continue;
     const range = OBSERVED_STAT_RANGES[key];
-    if (val >= range.min && val <= range.max) {
+    if (range && val >= range.min && val <= range.max) {
       out[key] = Number(val.toFixed(1));
     }
   }
@@ -977,10 +1091,12 @@ function extractObservedStatsFromText(text: string): ObservedStatsScreen {
     ],
   };
 
-  for (const key of GEAR_MOD_STAT_KEYS as GearModStatKey[]) {
+  for (const key of OBSERVED_MOD_STAT_KEYS) {
     const range = OBSERVED_STAT_RANGES[key];
-    const modMax = STAT_META[key].gearModMax ?? 12;
-    for (const re of patterns[key]) {
+    const modMax = STAT_META[key]?.gearModMax ?? 12;
+    const keyPatterns = patterns[key];
+    if (!range || !keyPatterns) continue;
+    for (const re of keyPatterns) {
       let m: RegExpExecArray | null;
       while ((m = re.exec(normalized)) !== null) {
         // Skip explicit single-mod / additive mentions like "+6%" or "MOD 12%"
@@ -1016,7 +1132,7 @@ function predictGearModsFromObservedStats(
   const predictedMods: PredictedGearMod[] = [];
   const summaryNotes: string[] = [];
 
-  const observedKeys = (GEAR_MOD_STAT_KEYS as GearModStatKey[]).filter(
+  const observedKeys = OBSERVED_MOD_STAT_KEYS.filter(
     (k) => typeof observedStats[k] === 'number'
   );
   if (observedKeys.length === 0 || openModSlots.length === 0) {
@@ -1520,7 +1636,11 @@ function buildFromExtracted(raw: RawExtractedBuild, meta: YoutubeVideoMeta): Bui
  * Gemini Multimodal + Text Extractor (Enhanced Vision Prompt)
  * ========================================================= */
 
-function buildGeminiCatalogPrompt(meta: YoutubeVideoMeta, extraNotes?: string): string {
+function buildGeminiCatalogPrompt(
+  meta: YoutubeVideoMeta,
+  extraNotes?: string,
+  colorblindMode: ColorblindMode = 'auto'
+): string {
   const catalog = {
     specializations: SPECIALIZATIONS.map((s) => `${s.id}:${s.nameJa}/${s.nameEn}(${s.signatureWeaponJa})`),
     grenades: GRENADES.map((g) => `${g.id}:${g.nameJa}/${g.nameEn}${g.specId ? `(spec=${g.specId})` : ''}`),
@@ -1539,7 +1659,7 @@ function buildGeminiCatalogPrompt(meta: YoutubeVideoMeta, extraNotes?: string): 
     ),
     prototypeAugments: PROTOTYPE_AUGMENTS.map((a) => `${a.id}:${a.nameJa}/${a.nameEn}`),
     gearMinorStats: ['chc', 'chd', 'hsd', 'weapon_handling', 'armor_regen_flat', 'hazard_prot', 'explosive_res', 'health_flat', 'skill_damage', 'skill_haste', 'skill_repair', 'status_effects'],
-    gearModStats: ['chc', 'chd', 'hsd', 'pfe', 'incoming_repairs', 'skill_haste', 'skill_repair', 'skill_duration'],
+    gearModStats: GEAR_MOD_STAT_KEYS,
     weaponAttr3Stats: ['dtooc', 'dta', 'dth', 'chc', 'chd', 'hsd', 'rate_of_fire', 'mag_size', 'reload_speed'],
   };
 
@@ -1561,7 +1681,8 @@ function buildGeminiCatalogPrompt(meta: YoutubeVideoMeta, extraNotes?: string): 
 2. 比較用や過去の装備（「以前は〇〇だった」「〇〇の代わりに△△」）は除外し、メイン構成のみを抽出すること。
 3. エキゾチック武器は最大1つ、エキゾチック防具は最大1つまで。
 4. detectedItems には動画内で確認できた要素を具体的に列挙し、assumedNotes には「動画内で未確認のため未選択のまま保持した枠」を正直に記載すること。
-
+5. 【色覚設定・ギアセット／プロトタイプ色反転対応】投稿者がゲーム内の色覚モード（1型/2型/3型）を使用していると、ギアセットが水色・青・紫になり、逆にプロトタイプ装備が緑・ティール系になるなど「ギアセットとプロトタイプの色が反転」する場合があります。背景色だけでレアリティやプロトタイプ有無・コア色を判断せず、装備名テキスト・オーグメント名・タレント名・エンブレム形状（ギアセット透かし＋特性1枠 vs ブランドロゴ＋特性2枠）・コアアイコン形状（照準=赤/盾=青/バッテリー=黄）を必ず優先すること。
+${buildColorblindPromptBlock(colorblindMode)}
 【動画メタデータ】
 タイトル: ${meta.title}
 チャンネル: ${meta.channel}
@@ -1605,7 +1726,8 @@ ${JSON.stringify(catalog)}
   "preferStatusEffects": false,
   "observedStats": { "chc": null, "chd": null, "hsd": null, "pfe": null, "incoming_repairs": null, "skill_haste": null, "skill_repair": null, "skill_duration": null },
   "detectedItems": ["動画で確認できた具体的な武器・装備・コア・タレント・オーグメント・スケマティック"],
-  "assumedNotes": ["動画内で未確認のため未選択のまま保持した枠"]
+  "assumedNotes": ["動画内で未確認のため未選択のまま保持した枠"],
+  "detectedColorblindMode": "default|protanopia|deuteranopia|tritanopia"
 }`;
 }
 
@@ -1613,9 +1735,10 @@ async function callGeminiApi(
   apiKey: string,
   meta: YoutubeVideoMeta,
   includeVideoFile: boolean,
-  extraNotes?: string
+  extraNotes?: string,
+  colorblindMode: ColorblindMode = 'auto'
 ): Promise<RawExtractedBuild> {
-  const prompt = buildGeminiCatalogPrompt(meta, extraNotes);
+  const prompt = buildGeminiCatalogPrompt(meta, extraNotes, colorblindMode);
   const parts: Record<string, unknown>[] = [];
   if (includeVideoFile) {
     parts.push({
@@ -2827,6 +2950,7 @@ export async function importBuildFromYoutube(params: {
   apiKey?: string;
   extraNotes?: string;
   mode?: 'auto' | 'gemini' | 'local';
+  colorblindMode?: ColorblindMode;
 }): Promise<YoutubeImportResult> {
   const videoId = extractYoutubeVideoId(params.url);
   if (!videoId) {
@@ -2845,11 +2969,11 @@ export async function importBuildFromYoutube(params: {
 
   if (mode !== 'local' && effectiveKey) {
     try {
-      raw = await callGeminiApi(effectiveKey, meta, true, params.extraNotes);
+      raw = await callGeminiApi(effectiveKey, meta, true, params.extraNotes, params.colorblindMode);
       method = 'gemini_video';
     } catch (videoErr) {
       try {
-        raw = await callGeminiApi(effectiveKey, meta, false, params.extraNotes);
+        raw = await callGeminiApi(effectiveKey, meta, false, params.extraNotes, params.colorblindMode);
         method = 'gemini_text';
         warning = `映像直接解析がスキップされたため、字幕・概要欄からGeminiで解析しました（${
           videoErr instanceof Error ? videoErr.message : 'Video parse skipped'
@@ -2880,6 +3004,14 @@ export async function importBuildFromYoutube(params: {
   const { build, observedStats, predictedMods, modPredictionNotes } = buildFromExtracted(raw, meta);
   const detectedItems = [...(raw.detectedItems ?? []), ...modPredictionNotes];
   const assumedNotes = [...(raw.assumedNotes ?? [])];
+  const cbRaw = (raw as { detectedColorblindMode?: string }).detectedColorblindMode;
+  const detectedColorblindMode =
+    cbRaw === 'protanopia' || cbRaw === 'deuteranopia' || cbRaw === 'tritanopia' ? cbRaw : undefined;
+  if (detectedColorblindMode) {
+    detectedItems.push(
+      `色覚モード検出: ${detectedColorblindMode}（背景色ではなく名称・アイコン形状優先で照合）`
+    );
+  }
 
   return {
     method,
@@ -2899,7 +3031,122 @@ export async function importBuildFromYoutube(params: {
     assumedNotes,
     observedStats: Object.keys(observedStats).length > 0 ? observedStats : undefined,
     predictedMods: predictedMods.length > 0 ? predictedMods : undefined,
+    detectedColorblindMode,
     warning,
     build,
+  };
+}
+
+/**
+ * Unified interface wrapper for YouTube imports, including keyframe time-window
+ * transcript slices ready for Phase 2 multimodal merging.
+ */
+export async function importYoutubeToUnified(params: {
+  url: string;
+  apiKey?: string;
+  extraNotes?: string;
+  mode?: 'auto' | 'gemini' | 'local';
+  keyframeTimestampsSec?: number[];
+  colorblindMode?: ColorblindMode;
+}): Promise<UnifiedBuildImportResult> {
+  const t0 = Date.now();
+  const videoId = extractYoutubeVideoId(params.url);
+  if (!videoId) {
+    throw new Error(
+      '有効なYouTube URLを入力してください / Please enter a valid YouTube URL.'
+    );
+  }
+
+  const meta = await fetchYoutubeVideoMeta(videoId);
+  const ytRes = await importBuildFromYoutube(params);
+
+  // Build keyframe time-windows from explicit timestamps or build-related chapters
+  const buildChapterTimes = meta.chapterTimestamps
+    .filter((c) => /装備|ビルド|構成|解説|防具|武器|build|gear|loadout|overview|breakdown/i.test(c.title))
+    .map((c) => c.timeSec);
+  const candidateTimes =
+    params.keyframeTimestampsSec && params.keyframeTimestampsSec.length > 0
+      ? params.keyframeTimestampsSec
+      : buildChapterTimes.slice(0, 4);
+
+  const keyframeWindows: InventoryKeyframeWindow[] = candidateTimes.map((ts) =>
+    extractTranscriptWindow(meta.transcriptSegments, ts, 10, 14)
+  );
+
+  const slotMeta: Partial<Record<SlotResolutionMeta['slot'], SlotResolutionMeta>> = {};
+  const unconfirmedSlots: SlotResolutionMeta['slot'][] = [];
+
+  for (const slot of GEAR_SLOTS_ORDER) {
+    const g = ytRes.build.gear[slot];
+    const confirmed = Boolean(g.itemId || g.customNameJa);
+    slotMeta[slot] = {
+      slot,
+      confirmed,
+      confidence: confirmed ? (ytRes.method === 'gemini_video' ? 0.92 : 0.8) : 0,
+      source: confirmed ? 'youtube' : 'unconfirmed',
+    };
+    if (!confirmed) unconfirmedSlots.push(slot);
+  }
+
+  for (const wSlot of ['primary', 'secondary', 'sidearm'] as const) {
+    const w = ytRes.build.weapons[wSlot];
+    const confirmed = Boolean(w.weaponId || w.customNameJa);
+    slotMeta[wSlot] = {
+      slot: wSlot,
+      confirmed,
+      confidence: confirmed ? 0.88 : 0,
+      source: confirmed ? 'youtube' : 'unconfirmed',
+    };
+    if (!confirmed) unconfirmedSlots.push(wSlot);
+  }
+
+  for (let i = 0; i < 2; i++) {
+    const key = i === 0 ? 'skill0' : 'skill1';
+    const confirmed = Boolean(ytRes.build.skills[i]);
+    slotMeta[key] = {
+      slot: key,
+      confirmed,
+      confidence: confirmed ? 0.85 : 0,
+      source: confirmed ? 'youtube' : 'unconfirmed',
+    };
+    if (!confirmed) unconfirmedSlots.push(key);
+  }
+
+  slotMeta.specialization = {
+    slot: 'specialization',
+    confirmed: Boolean(ytRes.build.specializationId),
+    confidence: ytRes.build.specializationId ? 0.85 : 0,
+    source: ytRes.build.specializationId ? 'youtube' : 'unconfirmed',
+  };
+
+  return {
+    source: 'youtube',
+    method: ytRes.method,
+    build: ytRes.build,
+    slotMeta,
+    unconfirmedSlots,
+    detectedItems: ytRes.detectedItems,
+    assumedNotes: ytRes.assumedNotes,
+    conflicts: [],
+    observedStats: ytRes.observedStats,
+    predictedMods: ytRes.predictedMods,
+    keyframeWindows: keyframeWindows.length > 0 ? keyframeWindows : undefined,
+    warning: ytRes.warning,
+    video: {
+      videoId: meta.videoId,
+      url: meta.url,
+      title: meta.title,
+      channel: meta.channel,
+      thumbnailUrl: meta.thumbnailUrl,
+      hasTranscript: meta.hasTranscript,
+      transcriptLang: meta.transcriptLang,
+      transcriptSegmentsCount: meta.transcriptSegments.length,
+    },
+    diagnostics: {
+      localHitCount: ytRes.detectedItems.length,
+      geminiEscalatedCount: ytRes.method === 'local_dictionary' ? 0 : 1,
+      elapsedMs: Date.now() - t0,
+      detectedColorblindMode: ytRes.detectedColorblindMode,
+    },
   };
 }

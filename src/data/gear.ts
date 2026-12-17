@@ -17,8 +17,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'shotgun_damage', value: 24 },
       { stat: 'hazard_prot', value: 30 },
     ],
-    flavorTextJa: 'チェコの精密工業技術が生んだタクティカルギア。致命の一撃と過酷環境への耐性を両立する。',
-    flavorTextEn: 'Precision Czech engineering built for tactical operations, pairing lethal critical strikes with environmental resilience.',
   },
   {
     id: 'grupo',
@@ -30,8 +28,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'explosive_damage', value: 20 },
       { stat: 'hsd', value: 39 },
     ],
-    flavorTextJa: '「影の集団」の名を冠する軍事コングロマリット。急所を穿つ決定的な火力を追求する。',
-    flavorTextEn: 'A military conglomerate operating from the shadows, engineered for devastating critical firepower.',
   },
   {
     id: 'fenris',
@@ -43,8 +39,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'mag_size', value: 32 },
       { stat: 'weapon_handling', value: 50 },
     ],
-    flavorTextJa: '北欧の軍需メーカーが手掛ける実戦仕様。アサルトライフルの運用効率を極限まで高める。',
-    flavorTextEn: 'Nordic combat gear refined for sustained firefights, maximizing assault rifle handling and efficiency.',
   },
   {
     id: 'sokolov',
@@ -56,8 +50,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'chd', value: 13 },
       { stat: 'chc', value: 8 },
     ],
-    flavorTextJa: '近接戦闘のスペシャリスト向けに設計された軽量装備。SMGの制圧力と急所破壊に特化。',
-    flavorTextEn: 'Lightweight close-quarters gear tailored for SMG specialists focused on lethal precision.',
   },
   {
     id: 'providence',
@@ -69,8 +61,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'chc', value: 8 },
       { stat: 'chd', value: 13 },
     ],
-    flavorTextJa: '「備えあれば憂いなし」──洗練されたバランス設計で、あらゆる銃器火力を底上げする名門ブランド。',
-    flavorTextEn: '"Fortune favors the prepared." A storied defense brand delivering balanced upgrades to every firearm.',
   },
   {
     id: 'walker',
@@ -82,8 +72,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'dta', value: 5 },
       { stat: 'dth', value: 10 },
     ],
-    flavorTextJa: '一切の無駄を削ぎ落とした純粋火力主義。装甲だろうが生身だろうが確実に撃ち抜く。',
-    flavorTextEn: 'Pure offensive doctrine stripped of excess—built to punch cleanly through armor and flesh alike.',
   },
   {
     id: 'petrov',
@@ -95,8 +83,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'weapon_handling', value: 15 },
       { stat: 'ammo_capacity', value: 50 },
     ],
-    flavorTextJa: '重火器運用を前提とした堅牢なハーネス設計。弾幕を途切れさせない継続制圧の要。',
-    flavorTextEn: 'Heavy-duty harnesses engineered for light machine guns, anchoring relentless suppressive fire.',
   },
   {
     id: 'overlord',
@@ -108,8 +94,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'weapon_handling', value: 30 },
       { stat: 'weapon_handling', value: 30 },
     ],
-    flavorTextJa: '精密射撃と中遠距離制圧に特化した老舗軍需ブランド。ライフルマンの信頼を一身に集める。',
-    flavorTextEn: 'A veteran defense manufacturer trusted by riflemen for crisp accuracy and mid-to-long-range dominance.',
   },
   {
     id: 'airaldi',
@@ -121,8 +105,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'hsd', value: 26 },
       { stat: 'dta', value: 5 },
     ],
-    flavorTextJa: 'イタリアの精密光学・狙撃装備メーカー。一発必中のヘッドショットを約束する。',
-    flavorTextEn: 'Italian optics and sniper-craft specialists dedicated to making every single headshot count.',
   },
   {
     id: 'habsburg',
@@ -134,8 +116,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'mmr_damage', value: 24 },
       { stat: 'status_effects', value: 25 },
     ],
-    flavorTextJa: '伝統ある王室衛兵の名を継ぐ重装狙撃ブランド。防護力と長距離精密射撃を高次元で融合。',
-    flavorTextEn: 'Heir to a storied royal guard tradition, uniting heavy armor protection with long-range marksmanship.',
   },
   {
     id: 'badger',
@@ -147,8 +127,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'armor_on_kill_pct', value: 10 },
       { stat: 'armor_pct', value: 15 },
     ],
-    flavorTextJa: '穴熊のごとき執念と頑丈さ。散弾銃を抱えて敵陣へ突撃するタフな前衛のための装備。',
-    flavorTextEn: 'Built with the grit and tenacity of its namesake—rugged frontline armor made for shotgun breachers.',
   },
   {
     id: 'douglas',
@@ -160,8 +138,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'skill_health', value: 20 },
       { stat: 'weapon_handling', value: 50 },
     ],
-    flavorTextJa: 'サイドアームの名手たちに愛される伝統の工房。盾越しの一撃に確かな重みを宿す。',
-    flavorTextEn: 'A revered workshop among sidearm masters, lending decisive stopping power behind every ballistic shield.',
   },
   {
     id: 'palisade',
@@ -173,8 +149,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'pfe', value: 24 },
       { stat: 'skill_tier', value: 1 },
     ],
-    flavorTextJa: '防護柵のごとく強固な鋼鉄加工技術。撃破ごとに装甲を補い、単独行でも戦線を維持する。',
-    flavorTextEn: 'Fortified steelwork that restores armor with every takedown, keeping solo agents standing in the thickest fights.',
   },
   {
     id: 'belstone',
@@ -186,8 +160,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'armor_on_kill_pct', value: 10 },
       { stat: 'pfe', value: 36 },
     ],
-    flavorTextJa: '自動修復ナノプレートを採用した新世代アーマー。傷つくそばから戦場での継戦力を取り戻す。',
-    flavorTextEn: 'Next-generation armor lined with self-repairing nano-plates that mend battle damage on the move.',
   },
   {
     id: 'gila',
@@ -199,8 +171,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'hazard_prot', value: 20 },
       { stat: 'armor_regen_pct', value: 2 },
     ],
-    flavorTextJa: '砂漠の装甲トカゲを模した重防弾プレート。過酷な弾雨の中でも決して揺るがない。',
-    flavorTextEn: 'Heavy ballistic plating inspired by desert armor—unyielding under the fiercest hail of gunfire.',
   },
   {
     id: 'brazos',
@@ -212,8 +182,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'skill_tier', value: 1 },
       { stat: 'mag_size', value: 50 },
     ],
-    flavorTextJa: '火縄銃の腕の名を持つハイブリッド戦術装備。防護・スキル・装弾数のすべてを底上げする。',
-    flavorTextEn: 'Hybrid tactical gear balancing armor, skill output, and extended magazine capacity in one versatile frame.',
   },
   {
     id: 'yaahl',
@@ -225,8 +193,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'weapon_damage', value: 12 },
       { stat: 'hazard_prot', value: 40 },
     ],
-    flavorTextJa: '汚染区域・ダークゾーンの深部で流通する特殊防護装備。あらゆる状態異常を無力化する。',
-    flavorTextEn: 'Specialized hazmat gear circulating deep within the Dark Zone, neutralizing status threats before they take hold.',
   },
   {
     id: 'empress',
@@ -238,8 +204,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'skill_damage', value: 13 },
       { stat: 'skill_damage', value: 8 },
     ],
-    flavorTextJa: 'SHDテックの出力効率を最大化するハイテク企業。スキル運用の頂点に君臨する女帝の名に恥じない性能。',
-    flavorTextEn: 'Cutting-edge tech built to maximize SHD skill efficiency—reigning supreme over electronic warfare.',
   },
   {
     id: 'hana_u',
@@ -251,8 +215,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'skill_damage', value: 13 },
       { stat: 'weapon_damage', value: 18 },
     ],
-    flavorTextJa: '銃撃戦と電子戦の融合を目指す先進電子機器メーカー。スキル回転率と火力を高水準で両立。',
-    flavorTextEn: 'Advanced tactical electronics uniting gunplay and skill combat with rapid cooldowns and potent output.',
   },
   {
     id: 'wyvern',
@@ -264,8 +226,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'status_effects', value: 20 },
       { stat: 'skill_duration', value: 45 },
     ],
-    flavorTextJa: '飛竜のごとく戦場を焼き払う攻性電子装備。スキルダメージと状態異常の相乗効果を引き出す。',
-    flavorTextEn: 'Offensive tech gear that scorches the battlefield, amplifying skill damage and status synergies alike.',
   },
   {
     id: 'china_light',
@@ -277,8 +237,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'status_effects', value: 20 },
       { stat: 'skill_haste', value: 30 },
     ],
-    flavorTextJa: '火薬と爆破工学の粋を集めた重爆撃支援ギア。一撃の爆風で敵陣を更地へと変える。',
-    flavorTextEn: 'Explosive engineering at its peak—built to turn fortified enemy positions into smoking craters.',
   },
   {
     id: 'alps',
@@ -290,8 +248,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'skill_duration', value: 30 },
       { stat: 'skill_haste', value: 30 },
     ],
-    flavorTextJa: '山岳救難と戦場医療のノウハウを凝縮。極限状況で仲間の命を繋ぎ止めるヒーラーの象徴。',
-    flavorTextEn: 'Distilling mountain rescue and field medicine into the signature gear of dedicated combat medics.',
   },
   {
     id: 'golan',
@@ -303,8 +259,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'armor_regen_pct', value: 1.5 },
       { stat: 'armor_pct', value: 5 },
     ],
-    flavorTextJa: '実戦の砲火を耐え抜くために鍛え上げられた重防護ブランド。爆風と長期戦に無類の強さを誇る。',
-    flavorTextEn: 'Battle-hardened defensive armor forged to endure blast waves and prolonged attrition warfare.',
   },
   {
     id: 'uzina',
@@ -316,8 +270,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'armor_on_kill_pct', value: 10 },
       { stat: 'hazard_prot', value: 30 },
     ],
-    flavorTextJa: '東欧の重工業プラントで製造された高耐久防具。前線を張り続けるエージェントの頼れる装甲。',
-    flavorTextEn: 'Heavy-duty armor forged in Eastern European industrial plants for agents holding the frontline.',
   },
   {
     id: '511',
@@ -329,8 +281,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'incoming_repairs', value: 20 },
       { stat: 'hazard_prot', value: 30 },
     ],
-    flavorTextJa: '世界中の法執行官と特殊部隊が選ぶ実在のタクティカルブランド。強敵の猛攻をいなし切る。',
-    flavorTextEn: 'Trusted worldwide by law enforcement and special operators—built to weather elite enemy assaults.',
   },
   {
     id: 'unit_alloys',
@@ -342,8 +292,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'ar_damage', value: 24 },
       { stat: 'mag_size', value: 50 },
     ],
-    flavorTextJa: '特殊軽量合金で連射時の反動を吸収。ARの回転率と弾倉容量を異次元へ引き上げる新鋭ブランド。',
-    flavorTextEn: 'Specialized lightweight alloys absorb full-auto recoil, pushing assault rifle fire rate and capacity beyond limits.',
   },
   {
     id: 'lengmo',
@@ -355,8 +303,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'lmg_damage', value: 24 },
       { stat: 'weapon_handling', value: 30 },
     ],
-    flavorTextJa: '感情を排した冷徹な火力投射。LMGの装填と取り回しを研ぎ澄ます東洋発の戦術ブランド。',
-    flavorTextEn: 'Cold, calculated firepower projection—Eastern tactical gear engineered for crisp LMG reloads and control.',
   },
   {
     id: 'electrique',
@@ -368,8 +314,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'hazard_prot', value: 20 },
       { stat: 'skill_damage', value: 8 },
     ],
-    flavorTextJa: '高電圧制御と絶縁防護のスペシャリスト。状態異常の伝播と電磁戦において圧倒的な効率を誇る。',
-    flavorTextEn: 'High-voltage control and insulated defense specialists excelling in electromagnetic and status warfare.',
   },
   {
     id: 'zwiadowka',
@@ -381,8 +325,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'rifle_damage', value: 24 },
       { stat: 'weapon_handling', value: 30 },
     ],
-    flavorTextJa: 'ポーランド語で「斥候」を意味する戦術工房。ライフルの継戦能力と精密な取り回しを支える。',
-    flavorTextEn: 'Named after the Polish word for \'scout,\' crafted for rifle endurance and razor-sharp handling.',
   },
   {
     id: 'legatus',
@@ -394,8 +336,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'smg_damage', value: 24 },
       { stat: 'weapon_handling', value: 30 },
     ],
-    flavorTextJa: '古代ローマの軍団長の名を戴くイタリア製ギア。SMGの弾倉を拡張し、敵陣を疾風のごとく駆け抜ける。',
-    flavorTextEn: 'Italian tactical gear bearing the title of a Roman legion commander—expanding SMG mags for lightning raids.',
   },
   {
     id: 'richter',
@@ -407,8 +347,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'explosive_res', value: 40 },
       { stat: 'skill_repair', value: 52 },
     ],
-    flavorTextJa: 'ドイツ工学の粋を結集した防護・医療支援装備。爆発に耐えながら即座に味方を立て直す。',
-    flavorTextEn: 'German engineering uniting blast protection and rapid field recovery to keep squads upright under fire.',
   },
   {
     id: 'murakami',
@@ -420,8 +358,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'skill_repair', value: 35 },
       { stat: 'skill_damage', value: 18 },
     ],
-    flavorTextJa: '高精度バッテリーと制御モジュールで知られる総合重工。スキルの持続力と出力を静かに支える。',
-    flavorTextEn: 'Precision heavy industry famed for high-density batteries and control modules that sustain deployed skills.',
   },
   {
     id: 'urban_lookout',
@@ -433,8 +369,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'mmr_damage', value: 24 },
       { stat: 'skill_duration', value: 45 },
     ],
-    flavorTextJa: '市街地の高所監視を想定した狙撃観測ギア。長時間の待ち伏せと確実な初弾命中を支援する。',
-    flavorTextEn: 'Overwatch gear designed for rooftop snipers, supporting patient ambushes and guaranteed first-shot hits.',
   },
   {
     id: 'shiny_monkey',
@@ -446,8 +380,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'skill_damage', value: 5 },
       { stat: 'skill_repair', value: 52 },
     ],
-    flavorTextJa: '鮮やかな意匠の裏に高効率バッテリーを秘めた支援ブランド。スキルの持続力と修復力を底上げする。',
-    flavorTextEn: 'Vibrant aesthetics housing high-efficiency power cells that boost both skill duration and repair output.',
   },
   {
     id: 'imminence',
@@ -459,8 +391,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'pistol_damage', value: 48 },
       { stat: 'skill_health', value: 30 },
     ],
-    flavorTextJa: '切迫した危機に即応するための実戦軍需ブランド。ピストルと盾の運用を極限まで強化する。',
-    flavorTextEn: 'Rapid-response armaments engineered for immediate threats, maximizing pistol and shield lethality.',
   },
   {
     id: 'royal_works',
@@ -472,8 +402,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'lmg_damage', value: 24 },
       { stat: 'weapon_handling', value: 50 },
     ],
-    flavorTextJa: '王室御用達の名を冠する精密火器工房。重機関銃の取り回しと命中精度を芸術の域へと高める。',
-    flavorTextEn: 'A precision firearms atelier elevating heavy machine gun handling and accuracy into an art form.',
   },
   {
     id: 'edelweiss',
@@ -485,8 +413,6 @@ export const BRANDS: BrandDefinition[] = [
       { stat: 'skill_haste', value: 20 },
       { stat: 'skill_damage', value: 8 },
     ],
-    flavorTextJa: '高山の白花の名を宿す先進医療・電子支援ブランド。修復量と回転率を兼ね備えた新世代ヒーラーギア。',
-    flavorTextEn: 'Named after the alpine white flower—next-gen medical and electronic support gear combining repair and haste.',
   },
 ];
 
@@ -505,8 +431,6 @@ export const GEAR_SETS: GearSetDefinition[] = [
     chestTalentDescJa: 'ストライカーギャンブルの最大累積数が100→200に増加。',
     backpackTalentNameJa: 'リスクマネジメント',
     backpackTalentDescJa: '1累積あたりの武器ダメージ上昇量が +0.65% → +0.85% に増加。',
-    flavorTextJa: '「撃ち続けろ、当て続けろ。連射の勢いこそが最強の矛となる」— SHD 強襲部隊ドクトリン',
-    flavorTextEn: '"Keep firing, keep landing shots. Relentless momentum is the sharpest spear." — SHD Assault Doctrine',
   },
   {
     id: 'hunters_fury',
@@ -522,8 +446,6 @@ export const GEAR_SETS: GearSetDefinition[] = [
     chestTalentDescJa: 'エーペックスプレデターのスタック持続時間が10秒→30秒に延長。',
     backpackTalentNameJa: 'オーバーウェルミングフォース',
     backpackTalentDescJa: 'キル時の混乱範囲がさらに拡大。',
-    flavorTextJa: '「距離を詰め、獲物を逃すな。近接戦では躊躇が一瞬で命取りになる」',
-    flavorTextEn: '"Close the gap and never let your prey escape. In close quarters, hesitation is fatal."',
   },
   {
     id: 'heartbreaker',
@@ -539,8 +461,6 @@ export const GEAR_SETS: GearSetDefinition[] = [
     chestTalentDescJa: 'ハートストッパーの最大累積数が50→100に増加。',
     backpackTalentNameJa: 'コールド',
     backpackTalentDescJa: '1累積あたりのボーナスアーマー付与量を強化。',
-    flavorTextJa: '「鼓動を捉え、装甲を奪え。Pulseで炙り出した標的はもはや逃げられない」',
-    flavorTextEn: '"Lock onto their heartbeat and strip their armor. Once pulsed, no target escapes."',
   },
   {
     id: 'hotshot',
@@ -556,8 +476,6 @@ export const GEAR_SETS: GearSetDefinition[] = [
     chestTalentDescJa: 'ヘッドエイクのボーナスアーマー上限が50%→100%に上昇。',
     backpackTalentNameJa: 'ブレシド',
     backpackTalentDescJa: '連続ヘッドショットを1回外してもサイクルがリセットされない。',
-    flavorTextJa: '「一発目で見極め、二発目で立て直し、三発目で息の根を止める」— 精密狙撃班教本',
-    flavorTextEn: '"First shot sights them in, second resets the rhythm, third puts them down for good." — Marksman Field Manual',
   },
   {
     id: 'negotiators',
@@ -573,8 +491,6 @@ export const GEAR_SETS: GearSetDefinition[] = [
     chestTalentDescJa: '同時マーク可能数が3体→5体に増加。',
     backpackTalentNameJa: 'クリティカルメジャー',
     backpackTalentDescJa: 'マーク敵への伝播ダメージが65%→100%に上昇。',
-    flavorTextJa: '「交渉の余地はない。一人を撃ち抜けば、その痛みは仲間全員へ等しく分け与えられる」',
-    flavorTextEn: '"No room for negotiation. Wound one, and every marked ally shares the pain equally."',
   },
   {
     id: 'umbra',
@@ -590,8 +506,6 @@ export const GEAR_SETS: GearSetDefinition[] = [
     chestTalentDescJa: 'カバーバフの最大累積数が50→100に増加。',
     backpackTalentNameJa: 'ライトマスター',
     backpackTalentDescJa: 'アーマー回復バフの累積上限と回復量を大幅強化。',
-    flavorTextJa: '「影の中で力を蓄え、光の中へ飛び出した瞬間にすべてを解き放て」',
-    flavorTextEn: '"Gather strength within the shadows, then unleash everything the instant you step into the light."',
   },
   {
     id: 'eclipse',
@@ -607,8 +521,6 @@ export const GEAR_SETS: GearSetDefinition[] = [
     chestTalentDescJa: '拡散範囲が10m→15m、持続時間が50%→75%に強化。',
     backpackTalentNameJa: '症状悪化',
     backpackTalentDescJa: 'ステータス効果中の敵に対して与える全ダメージが30%増幅。',
-    flavorTextJa: '「エクリプス・ウイルスの拡散モデルを戦術転用。一つの異常は連鎖し、戦場全体を呑み込む」',
-    flavorTextEn: '"Weaponized from the Eclipse dispersion model. One affliction chains until it swallows the entire battlefield."',
   },
   {
     id: 'future_initiative',
@@ -624,8 +536,6 @@ export const GEAR_SETS: GearSetDefinition[] = [
     chestTalentDescJa: 'グラウンドコントロールのダメージバフが15%→25%に上昇。',
     backpackTalentNameJa: '高度戦闘医療',
     backpackTalentDescJa: '連動修復量が60%→120%に増加。',
-    flavorTextJa: '「全員が万全の状態で戦うとき、部隊の戦力は倍加する」— 統合戦場医療計画',
-    flavorTextEn: '"When every agent operates at peak condition, the squad\'s combat power doubles." — Joint Field Medicine Program',
   },
   {
     id: 'foundry',
@@ -641,8 +551,6 @@ export const GEAR_SETS: GearSetDefinition[] = [
     chestTalentDescJa: 'メイクシフトリペアの修復割合をさらに強化。',
     backpackTalentNameJa: 'プロセス・リファイナリー',
     backpackTalentDescJa: '修復スピードを短縮。',
-    flavorTextJa: '「鉄馬製鉄所の溶鉱炉で鍛えられた不沈の防壁。受けた傷すら修復の糧とする」',
-    flavorTextEn: '"An unsinkable bulwark forged in the furnaces of Iron Horse—turning every blow taken into self-repair."',
   },
   {
     id: 'field_general',
@@ -658,8 +566,6 @@ export const GEAR_SETS: GearSetDefinition[] = [
     chestTalentDescJa: 'ヘルピングハンドのチームバフ持続時間と攻撃支援効果を強化。',
     backpackTalentNameJa: 'ウォーターボーイ',
     backpackTalentDescJa: 'ヘルピングハンドによる味方へのボーナスアーマー・サポート効果を大幅強化。',
-    flavorTextJa: '「指揮官が前線に立ち標的を示せば、部隊全体が鉄壁と圧倒的火力を手にする」',
-    flavorTextEn: '"When a commander leads from the front and marks the target, the whole squad gains iron defense and crushing fire."',
   },
   {
     id: 'tipping_scales',
@@ -675,8 +581,6 @@ export const GEAR_SETS: GearSetDefinition[] = [
     chestTalentDescJa: 'スロットルコントロールの累積上限とピーク火力を拡張。',
     backpackTalentNameJa: 'スノーボール',
     backpackTalentDescJa: '1累積あたりのクリティカルダメージ上昇量を大幅強化。',
-    flavorTextJa: '「弾幕の天秤が傾いた瞬間、制圧された敵に反撃の機会は二度と訪れない」',
-    flavorTextEn: '"Once the scales of suppressive fire tip, pinned enemies never get a second chance to shoot back."',
   },
   {
     id: 'refactor',
@@ -692,8 +596,6 @@ export const GEAR_SETS: GearSetDefinition[] = [
     chestTalentDescJa: 'リターン・トゥ・センダーの修復変換率を強化。',
     backpackTalentNameJa: 'オーバーエンジニアード',
     backpackTalentDescJa: 'アーマー満タン時の余剰修復量をボーナスアーマーに変換（最大80%）。',
-    flavorTextJa: '「敵に与えた電子戦ダメージを即座に修復エネルギーへ再構築する次世代SHDフィードバック回路」',
-    flavorTextEn: '"Next-generation SHD feedback circuitry that converts offensive skill damage directly into squad armor repair."',
   },
   {
     id: 'apex_protocol',
@@ -709,8 +611,6 @@ export const GEAR_SETS: GearSetDefinition[] = [
     chestTalentDescJa: '最大段階中、スキルでダメージを与えた敵を10秒間マークし増幅ダメージ+20%。',
     backpackTalentNameJa: 'ヴィア・フェイルセーフ',
     backpackTalentDescJa: 'ボーナス段階ごとにキル時アーマー回復+5%＆スキルダメージ+10%。',
-    flavorTextJa: '「セントラルパークの深淵で回収された試作戦術プロトコル。銃火器とスキルを頂点で同期させる」',
-    flavorTextEn: '"An experimental combat protocol recovered from Central Park, synchronizing firearms and skills at their apex."',
   },
   {
     id: 'aegis',
@@ -726,8 +626,6 @@ export const GEAR_SETS: GearSetDefinition[] = [
     chestTalentDescJa: 'ストイックのダメージ耐性上限と軽減率をさらに引き上げる。',
     backpackTalentNameJa: 'タフネス強化',
     backpackTalentDescJa: 'ストイック発動中の生存力・耐性スケーリングを強化。',
-    flavorTextJa: '「どれほど多くの銃口が自らに向かおうとも、神話の盾のごとく揺るがず耐え抜く」',
-    flavorTextEn: '"No matter how many barrels turn your way, stand unshaken like the mythic shield of legend."',
   },
   {
     id: 'ongoing',
@@ -743,8 +641,6 @@ export const GEAR_SETS: GearSetDefinition[] = [
     chestTalentDescJa: 'ホローポイント弾の武器ダメージ増幅が40%→50%に上昇。',
     backpackTalentNameJa: 'トラウマ・スペシャリスト',
     backpackTalentDescJa: '出血の持続時間+50%＆出血ダメージ+100%。',
-    flavorTextJa: '「交戦規定更新：出血弾薬を全員へ配布せよ。標的を逃さず仕留め切る」',
-    flavorTextEn: '"Directive updated: issue hollow-point ammunition to all units. Leave no target standing."',
   },
   {
     id: 'true_patriot',
@@ -760,8 +656,6 @@ export const GEAR_SETS: GearSetDefinition[] = [
     chestTalentDescJa: 'デバフ切替間隔が2秒→1.5秒に短縮。',
     backpackTalentNameJa: 'パトリオット強化',
     backpackTalentDescJa: '赤・白・青それぞれのデバフ・回復効果を強化。',
-    flavorTextJa: '「赤き炎、白き誓い、青き鉄壁──三色が揃うとき、星条旗のもとに勝利が鳴り響く」',
-    flavorTextEn: '"Red flame, white oath, blue bulwark—when all three align, victory echoes beneath the stars and stripes."',
   },
   {
     id: 'breaking_point',
@@ -777,8 +671,6 @@ export const GEAR_SETS: GearSetDefinition[] = [
     chestTalentDescJa: 'オンポイントの効果時間を20秒→30秒に延長。',
     backpackTalentNameJa: 'ブレイキング・パック',
     backpackTalentDescJa: 'オンポイントの武器ダメージ上昇量を強化。',
-    flavorTextJa: '「限界点まで研ぎ澄ました照準は、再装填の瞬間に敵の戦線を一気に決壊させる」',
-    flavorTextEn: '"Sight in to the breaking point; on reload, shatter the enemy line in a single devastating volley."',
   },
   {
     id: 'hard_wired',
@@ -794,8 +686,6 @@ export const GEAR_SETS: GearSetDefinition[] = [
     chestTalentDescJa: 'フィードバックループのダメージ・修復バフが10%→25%に上昇。',
     backpackTalentNameJa: 'ショートサーキット',
     backpackTalentDescJa: 'フィードバックループのクールダウンが20秒→10秒に短縮。',
-    flavorTextJa: '「回路を直結し冷却サイクルを強制短縮。途切れることのないスキル連撃を実現する」',
-    flavorTextEn: '"Direct-wired circuits force-cycle cooldowns, enabling an unbroken cascade of skill deployments."',
   },
   {
     id: 'concentrated_company',
@@ -811,8 +701,6 @@ export const GEAR_SETS: GearSetDefinition[] = [
     chestTalentDescJa: 'カマラデリの累積上限とマーク効率を強化。',
     backpackTalentNameJa: 'バックパック強化',
     backpackTalentDescJa: 'カマラデリの1累積あたりの火力ボーナスを強化。',
-    flavorTextJa: '「仲間とスキルが同じ標的を狙い定めるとき、戦友の絆は最大の火力へと昇華する」',
-    flavorTextEn: '"When agents and skills focus on the same target, camaraderie becomes overwhelming firepower."',
   },
   {
     id: 'tip_of_the_spear',
@@ -828,8 +716,6 @@ export const GEAR_SETS: GearSetDefinition[] = [
     chestTalentDescJa: 'アグレッシブ・リコンのダメージボーナスをさらに強化。',
     backpackTalentNameJa: 'シグネチャー・ムーブ',
     backpackTalentDescJa: 'シグネチャーウェポン弾薬の自動補充とダメージボーナスを強化。',
-    flavorTextJa: '「槍の穂先として敵陣を切り拓け。特殊火器の轟音が部隊の進撃を告げる」',
-    flavorTextEn: '"Be the tip of the spear breaking enemy lines. The roar of signature weapons heralds the advance."',
   },
   {
     id: 'aces_eights',
@@ -845,8 +731,6 @@ export const GEAR_SETS: GearSetDefinition[] = [
     chestTalentDescJa: 'デッドマンズ・ハンドの強化射撃回数を増加させる。',
     backpackTalentNameJa: 'エース・イン・ザ・スリーブ',
     backpackTalentDescJa: 'カードめくり完了時の追加強化射撃を付与する。',
-    flavorTextJa: '「黒のAと8──死人の手札が揃った瞬間、引き金の一撃はすべてを貫く」',
-    flavorTextEn: '"Aces and eights—the Dead Man\'s Hand. When the cards align, every pull of the trigger pierces all."',
   },
   {
     id: 'system_corruption',
@@ -862,8 +746,6 @@ export const GEAR_SETS: GearSetDefinition[] = [
     chestTalentDescJa: 'ハックステッププロトコルのクールダウンを20秒→15秒に短縮。',
     backpackTalentNameJa: 'マルチスレッド・エグゼキューション',
     backpackTalentDescJa: 'ハックステップ発動時のボーナスアーマーを50%→100%に倍増。',
-    flavorTextJa: '「システムを侵食し、敵の視界から痕跡を消せ。予測不能の奇襲が戦場を撹乱する」',
-    flavorTextEn: '"Corrupt their sensors and vanish from sight. Unpredictable ambushes tear enemy formations apart."',
   },
   {
     id: 'rigger',
@@ -879,8 +761,6 @@ export const GEAR_SETS: GearSetDefinition[] = [
     chestTalentDescJa: 'テンド＆ビフレンドのスキルダメージ上昇量が25%→50%に倍増。',
     backpackTalentNameJa: 'コンプリート・アップタイム',
     backpackTalentDescJa: '展開中のスキルをキャンセルするとクールダウンが即座にリセットされる。',
-    flavorTextJa: '「相棒たるガジェットを自在に操り、壊れる前に回収せよ。戦場の機械は決して止まらない」',
-    flavorTextEn: '"Command your gadgets like trusted partners and retrieve them before they break—the machinery never stops."',
   },
   {
     id: 'cavalier',
@@ -896,8 +776,6 @@ export const GEAR_SETS: GearSetDefinition[] = [
     chestTalentDescJa: 'フルチャージ後の共有効果時間を10秒→20秒に延長。',
     backpackTalentNameJa: 'チャージング・ブースター',
     backpackTalentDescJa: 'チャージ速度と共有ダメージ軽減効果をさらに強化。',
-    flavorTextJa: '「嵐のただ中へ真っ先に駆け込み、自らの盾と耐性で仲間全員を護り抜け」',
-    flavorTextEn: '"Charge headfirst into the storm and shield your entire squad with unbreakable hazard resilience."',
   },
   {
     id: 'ortiz_exuro',
@@ -913,8 +791,6 @@ export const GEAR_SETS: GearSetDefinition[] = [
     chestTalentDescJa: 'インシネレータータレットで倒した敵が周囲へ炎上を拡散させる。',
     backpackTalentNameJa: 'イレクトロライト・バーン',
     backpackTalentDescJa: 'インシネレータータレットで炎上させた敵への武器ダメージ+25%＆移動速度低下。',
-    flavorTextJa: '「オルティス・ロボティクス製焼夷試作機。全方位へ放たれる業火からは何者も逃れられない」',
-    flavorTextEn: '"An Ortiz Robotics incendiary prototype. None escape the sweeping wall of flame it unleashes."',
   },
   {
     id: 'virtuoso',
@@ -930,8 +806,6 @@ export const GEAR_SETS: GearSetDefinition[] = [
     chestTalentDescJa: 'シンフォニーのボーナス効果量と持続を強化。',
     backpackTalentNameJa: 'テンポ',
     backpackTalentDescJa: 'シンフォニー発動に必要な累積数を短縮し、全バフ発動を加速。',
-    flavorTextJa: '「遠近の銃声を自在に紡ぐ戦場の巨匠。交響曲が頂点に達するとき、敵陣は崩れ落ちる」',
-    flavorTextEn: '"A battlefield maestro weaving near and far gunfire—when the symphony peaks, enemy lines collapse."',
   },
   {
     id: 'measured_assembly',
@@ -947,8 +821,6 @@ export const GEAR_SETS: GearSetDefinition[] = [
     chestTalentDescJa: 'ハドルの迎撃範囲と味方支援ボーナスをさらに拡大。',
     backpackTalentNameJa: 'バックパック強化',
     backpackTalentDescJa: 'ハドルの敵スキル迎撃クールダウンを大幅に短縮。',
-    flavorTextJa: '「緻密に組み上げられた防衛陣地。仲間が集うとき、あらゆる砲火と敵ガジェットは無力化される」',
-    flavorTextEn: '"A meticulously engineered defensive perimeter where allied ranks neutralize incoming fire and hostile tech."',
   },
   {
     id: 'core_strength',
@@ -964,8 +836,6 @@ export const GEAR_SETS: GearSetDefinition[] = [
     chestTalentDescJa: 'コアエクササイズによる副次コア変換効率をさらに引き上げる。',
     backpackTalentNameJa: 'コア強化バックパック',
     backpackTalentDescJa: 'コア構成に応じた複合ステータスボーナスを強化。',
-    flavorTextJa: '「攻・防・技の境界を取り払うハイブリッド設計。あらゆるコアが互いを高め合う」',
-    flavorTextEn: '"A hybrid architecture dissolving the boundary between offense, defense, and tech—every core empowers the rest."',
   },
   {
     id: 'ortiz_reficere',
@@ -981,8 +851,6 @@ export const GEAR_SETS: GearSetDefinition[] = [
     chestTalentDescJa: '瞬間回復効率と状態異常耐性付与効果をさらに強化。',
     backpackTalentNameJa: 'ナナイト・アクセラレーション',
     backpackTalentDescJa: '味方への状態異常耐性付与クールダウン短縮＆修復量を強化。',
-    flavorTextJa: '「オルティス・ロボティクス製ナノ医療プロトタイプ。一瞬で致命傷を塞ぎ、あらゆる異常を弾き返す」',
-    flavorTextEn: '"An Ortiz Robotics nano-medical prototype that seals mortal wounds instantly and shrugs off every affliction."',
   },
   {
     id: 'ember_engine',
@@ -998,8 +866,6 @@ export const GEAR_SETS: GearSetDefinition[] = [
     chestTalentDescJa: '自然発火の発火確率と炎上ダメージ倍率をさらに強化。',
     backpackTalentNameJa: 'バックパック強化',
     backpackTalentDescJa: '炎上中の敵に対する追加ダメージと拡散効率を強化。',
-    flavorTextJa: '「わずかな異常の火花さえも、瞬く間にすべてを焼き尽くす熾火へと変わる」',
-    flavorTextEn: '"Even the faintest spark of a status effect flares into a roaring blaze that consumes the battlefield."',
   },
 ];
 
@@ -1013,8 +879,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'weapon_damage',
     fixedAttribute: { stat: 'dta', value: 8 },
     noteJa: '固有特性：アーマーへのダメージ +8%（乗算枠の定番グローブ）',
-    flavorTextJa: '「契約は果たされる。どれほど分厚い装甲も、プロの仕事の前では紙同然だ」',
-    flavorTextEn: '"A contract is a contract. No armor plate holds up against a true professional."',
   },
   {
     id: 'foxs_prayer',
@@ -1025,8 +889,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'weapon_damage',
     fixedAttribute: { stat: 'dtooc', value: 8 },
     noteJa: '固有特性：カバー外のターゲットへのダメージ +8%（乗算枠の定番ニーパッド）',
-    flavorTextJa: '「遮蔽物の外に飛び出した愚か者へ、せめて安らかな最後を祈ってやれ」',
-    flavorTextEn: '"Say a quiet prayer for any fool caught out of cover."',
   },
   {
     id: 'picaros_holster',
@@ -1037,8 +899,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'armor',
     fixedAttribute: { stat: 'weapon_damage', value: 10 },
     noteJa: '固有特性：武器ダメージ +10% を持ちつつ青コアや黄コアにできるハイブリッド定番。',
-    flavorTextJa: '「ルールに縛られる必要はない。手札を増やした者こそが最後まで生き残る」',
-    flavorTextEn: '"Why play by the rules? The agent holding an extra card walks away alive."',
   },
   {
     id: 'equalizer',
@@ -1049,8 +909,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'weapon_damage',
     fixedTalentId: 'perfect_obliterate',
     noteJa: 'ユニット合金製ネームド。パーフェクト・オブリテレイト（最大24累積 = +24%）搭載。',
-    flavorTextJa: '「戦力差など関係ない。すべての不均衡は、圧倒的な連射火力が等しく均してくれる」',
-    flavorTextEn: '"Forget the odds. Overwhelming rate of fire levels every battlefield."',
   },
   {
     id: 'chainkiller',
@@ -1061,8 +919,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'weapon_damage',
     fixedTalentId: 'perfect_headhunter',
     noteJa: 'パーフェクト・ヘッドハンター搭載。ワンショットスナイパーの核。',
-    flavorTextJa: '「壁に並んだ99本のボトルを、端から一発ずつ撃ち落としていくだけさ」',
-    flavorTextEn: '"99 bottles on the wall—take one down, pass it around, one clean headshot at a time."',
   },
   {
     id: 'the_sacrifice',
@@ -1073,8 +929,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'weapon_damage',
     fixedTalentId: 'perfect_glass_cannon',
     noteJa: 'パーフェクト・グラスキャノン搭載（全与ダメ+30% / 被ダメ+60%）。',
-    flavorTextJa: '「最大の破壊力を望むなら、己の命を天秤に乗せる覚悟を決めろ」',
-    flavorTextEn: '"If you want maximum lethality, be ready to put your own life on the scales."',
   },
   {
     id: 'the_gift',
@@ -1085,8 +939,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'weapon_damage',
     fixedTalentId: 'perfect_vigilance',
     noteJa: 'パーフェクト・ヴィジランス搭載（被弾時の無効化が3秒に短縮）。',
-    flavorTextJa: '「油断なき警戒こそが、生き残った者に贈られる最高の贈り物だ」',
-    flavorTextEn: '"Unwavering vigilance is the greatest gift a survivor can earn."',
   },
   {
     id: 'force_multiplier',
@@ -1097,8 +949,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'skill_tier',
     fixedTalentId: 'perfect_combined_arms',
     noteJa: 'パーフェクト・コンバインドアームズ搭載（射撃で合計スキルダメ+30%）。',
-    flavorTextJa: '「単独の力ではない。すべてを掛け合わせたとき、戦力は幾倍にも跳ね上がる」',
-    flavorTextEn: '"Not lone strength—multiply every asset together and watch your output soar."',
   },
   {
     id: 'chill_out',
@@ -1109,8 +959,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'armor',
     extraModSlot: true,
     noteJa: 'MODスロットを2つ搭載できる特殊マスク（エリート防御ビルド等に最適）。',
-    flavorTextJa: '「凍てつく冬の夜でも冷静さを失うな。余白があるほど、戦術の選択肢は広がる」',
-    flavorTextEn: '"Stay ice-cold even on the darkest winter night. Extra slots mean extra tactical options."',
   },
   {
     id: 'hollow_man',
@@ -1121,8 +969,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'armor',
     fixedAttribute: { stat: 'dth', value: 14 },
     noteJa: '固有特性：HPへのダメージ +14%。',
-    flavorTextJa: '「虚ろな瞳の奥に感情はない。ただ標的の命を確実に削り取るだけだ」',
-    flavorTextEn: '"No emotion behind hollow eyes—only cold, clinical efficiency against unarmored targets."',
   },
   {
     id: 'closer',
@@ -1133,8 +979,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'armor',
     fixedTalentId: 'perfect_spotter',
     noteJa: 'パーフェクト・スポッター搭載（Pulse状態の敵へダメージ+20%）。',
-    flavorTextJa: '「標的を捉えた瞬間、勝負はすでに終わっている。あとは幕を下ろすだけだ」',
-    flavorTextEn: '"The moment you lock onto the target, the fight is already over. All that remains is closing the curtain."',
   },
   {
     id: 'keeper',
@@ -1145,8 +989,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'armor',
     fixedTalentId: 'perfect_protector',
     noteJa: '5.11 Tactical製ネームド。パーフェクト・プロテクター搭載でY8S4フィールドジェネラル盾タンクの核。',
-    flavorTextJa: '「誰一人として後ろの仲間には触れさせない。盾を構える限り、戦線は破られない」',
-    flavorTextEn: '"Nobody lays a finger on the squad behind you. So long as the shield holds, the line stands."',
   },
   {
     id: 'matador',
@@ -1157,8 +999,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'weapon_damage',
     fixedTalentId: 'perfect_adrenaline_rush',
     noteJa: 'パーフェクト・アドレナリンラッシュ搭載（10m以内の敵で+23%ボーナスアーマー×最大3）。',
-    flavorTextJa: '「猛牛が突進してくるほど血が滾る。闘牛士は最も危険な距離でこそ輝く」',
-    flavorTextEn: '"The harder the bull charges, the brighter the matador shines at point-blank range."',
   },
   {
     id: 'the_setup',
@@ -1169,8 +1009,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'armor',
     fixedTalentId: 'perfect_opportunistic',
     noteJa: 'パーフェクト・オポチュニスティック（便乗屋）搭載（SG/MMR命中で敵の被ダメ+15%）。',
-    flavorTextJa: '「お膳立ては完璧だ。あとは味方全員で一斉に仕留めるだけだ」',
-    flavorTextEn: '"The stage is set to perfection. Now let the whole squad bring the hammer down."',
   },
   {
     id: 'zero_fs',
@@ -1181,8 +1019,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'armor',
     fixedTalentId: 'perfect_unbreakable',
     noteJa: 'パーフェクト・アンブレイカブル搭載（アーマー100%修復／CD55秒）。',
-    flavorTextJa: '「装甲が砕けようが知ったことか。何度でも立ち上がってやり返すまでだ」',
-    flavorTextEn: '"Armor shattered? Couldn\'t care less. Stand right back up and return fire."',
   },
   {
     id: 'emperors_guard',
@@ -1193,8 +1029,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'skill_tier',
     fixedAttribute: { stat: 'armor_regen_pct', value: 1 },
     noteJa: '固有特性：アーマー自動回復 +1%。アーマー回復ビルドの定番。',
-    flavorTextJa: '「七転び八起き──何度打ち倒されようとも、立ち上がり続ける者に敗北はない」',
-    flavorTextEn: '"Fall down seven times, stand up eight—defeat cannot touch the one who never stops rising."',
   },
   {
     id: 'punch_drunk',
@@ -1205,8 +1039,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'weapon_damage',
     fixedAttribute: { stat: 'hsd', value: 20 },
     noteJa: '固有特性：ヘッドショットダメージ +20%。ピストル／HSビルドの定番マスク。',
-    flavorTextJa: '「頭を揺さぶられ続けても拳は止まらない。一発の重みでリングを支配しろ」',
-    flavorTextEn: '"Keep swinging even when the hits land hard—own the ring with every heavy strike."',
   },
   {
     id: 'nightwatcher',
@@ -1217,8 +1049,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'armor',
     fixedAttribute: { stat: 'skill_haste', value: 100 },
     noteJa: '固有特性：スキャナーPulseヘイスト +100%。',
-    flavorTextJa: '「暗闇に潜む敵を見逃すな。夜番の目は決して眠ることはない」',
-    flavorTextEn: '"Let no threat slip past in the dark. The night watch never sleeps."',
   },
   // --- Additional Named Backpacks ---
   {
@@ -1230,8 +1060,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'weapon_damage',
     fixedTalentId: 'perfect_versatile',
     noteJa: 'パーフェクト・バーサトル搭載（武器切替で最大+45%増幅ダメージ）。',
-    flavorTextJa: '「常に気を張り詰め、戦況に合わせて最適な武器へ即座に持ち替えろ」',
-    flavorTextEn: '"Stay sharp and swap to the right tool the instant the fight shifts."',
   },
   {
     id: 'captain',
@@ -1242,8 +1070,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'weapon_damage',
     fixedTalentId: 'perfect_leadership',
     noteJa: 'パーフェクト・リーダーシップ搭載（カバー間移動で味方全員へ+20%ボーナスアーマー、近距離3倍）。',
-    flavorTextJa: '「先頭に立って道を切り拓けば、部隊の士気と防壁は自然と高まる」',
-    flavorTextEn: '"Lead from the front and watch the squad\'s morale—and bonus armor—rise behind you."',
   },
   {
     id: 'devils_due',
@@ -1254,8 +1080,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'weapon_damage',
     fixedTalentId: 'perfect_clutch',
     noteJa: 'パーフェクト・クラッチ搭載（アーマー20%未満でクリティカル修復＋キル時最大100%修復）。',
-    flavorTextJa: '「悪魔に支払う代償は、絶体絶命の淵から這い上がるための生命力だ」',
-    flavorTextEn: '"Give the devil his due, and claw your way back from the brink with every critical strike."',
   },
   {
     id: 'bulldog',
@@ -1266,8 +1090,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'weapon_damage',
     fixedTalentId: 'perfect_composure',
     noteJa: 'パーフェクト・コンポージャー搭載（カバー中、合計武器ダメージ+20%）。',
-    flavorTextJa: '「楽勝だ」── 一度噛みついたら決して離さない頑強なカバー射撃の要。',
-    flavorTextEn: '"Easy peasy." Once it locks down behind cover, it never lets go.',
   },
   {
     id: 'melon_baller',
@@ -1278,8 +1100,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'weapon_damage',
     fixedTalentId: 'perfect_concussion',
     noteJa: 'パーフェクト・コンカッション搭載（HSで合計武器ダメ+20%、HSキルでさらに+15%）。',
-    flavorTextJa: '「頭部を綺麗にくり抜く一撃。連続ヘッドショットで火力は頂点へ達する」',
-    flavorTextEn: '"Clean, surgical headshots—chain them together until your firepower peaks."',
   },
   {
     id: 'festive_delivery',
@@ -1290,8 +1110,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'weapon_damage',
     fixedTalentId: 'fireworks_show',
     noteJa: '固有タレント『ファイアワークショー』搭載（コンカッショングレネードが連鎖爆発する祝祭グレネードに変化）。',
-    flavorTextJa: '「ホリデーシーズンの特別な配達物──包みを開ければ盛大な花火が打ち上がる」',
-    flavorTextEn: '"A special holiday parcel—unwrap it and watch the fireworks light up the block."',
   },
   {
     id: 'anarchists_cookbook',
@@ -1302,8 +1120,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'armor',
     fixedTalentId: 'perfect_wicked',
     noteJa: 'パーフェクト・ウィキッド搭載（ステータス効果付与で27秒間合計武器ダメージ+18%）。',
-    flavorTextJa: '「秩序を焼き払う禁断のレシピ。状態異常の連鎖が銃弾に毒を宿す」',
-    flavorTextEn: '"A forbidden recipe to burn down order, lacing every bullet with status-fueled venom."',
   },
   {
     id: 'hermano',
@@ -1314,8 +1130,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'armor',
     fixedTalentId: 'perfect_overclock',
     noteJa: 'パーフェクト・オーバークロック搭載（スキル15m以内の味方リロード+30%＆毎秒CD0.6秒短縮）。',
-    flavorTextJa: '「兄弟のように背中を預け合え。デバイスの傍に集えば反撃の回転が跳ね上がる」',
-    flavorTextEn: '"Watch each other\'s backs like brothers—huddle near your tech and watch cooldowns fly."',
   },
   {
     id: 'courier',
@@ -1326,8 +1140,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'armor',
     fixedTalentId: 'perfect_creeping_death',
     noteJa: 'パーフェクト・クリーピングデス搭載（状態異常を10m以内の全敵へ拡散／CD10秒）。',
-    flavorTextJa: '「どんな戦火の中でも確実に届ける配達人。ひとつの異常を敵陣全体へ運ぶ」',
-    flavorTextEn: '"Through any crossfire, the courier delivers—spreading a single affliction across enemy ranks."',
   },
   {
     id: 'proxy',
@@ -1338,8 +1150,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'armor',
     fixedTalentId: 'perfect_tamper_proof',
     noteJa: 'パーフェクト・タンパープルーフ搭載（ハイヴ/タレット/リモートPulse/デコイ3m以内の敵をショック／CD8秒）。',
-    flavorTextJa: '「無断で近づく侵入者には高圧電流のお返しだ」',
-    flavorTextEn: '"Uninvited guests get a high-voltage welcome."',
   },
   {
     id: 'backbone',
@@ -1350,8 +1160,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'armor',
     fixedTalentId: 'perfect_unstoppable_force',
     noteJa: 'パーフェクト・アンストッパブル搭載（キルで合計武器ダメ+7%×最大5累積 = +35%）。',
-    flavorTextJa: '「揺るがぬ背骨がある限り、敵を倒すたびに勢いは止まらなくなる」',
-    flavorTextEn: '"With an unbreakable spine, every kill feeds unstoppable momentum."',
   },
   {
     id: 'liquid_engineer',
@@ -1362,8 +1170,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'armor',
     fixedTalentId: 'perfect_bloodsucker',
     noteJa: 'パーフェクト・ブラッドサッカー搭載（キルごとにボーナスアーマー+12%×最大10累積）。',
-    flavorTextJa: '「敵を倒すほど装甲が満ちていく。流動する防壁で単独突破を可能にする」',
-    flavorTextEn: '"Every takedown replenishes the barrier—fluid armor built for solo breakthroughs."',
   },
   {
     id: 'accel',
@@ -1374,8 +1180,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'skill_tier',
     fixedTalentId: 'perfect_energize',
     noteJa: 'パーフェクト・エナジャイズ搭載（アーマーキット使用で15秒間SC+1/オーバーチャージ／CD30秒）。',
-    flavorTextJa: '「緊急修復のエネルギーをSHDテックへ直結し、瞬時にシステムを加速させる」',
-    flavorTextEn: '"Route emergency repair power straight into SHD tech and overclock your systems on the spot."',
   },
   {
     id: 'strategic_alignment',
@@ -1386,8 +1190,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'skill_tier',
     fixedTalentId: 'perfect_shock_and_awe',
     noteJa: 'パーフェクト・ショック＆オー搭載（状態異常付与で27秒間合計スキルダメ＆修復+20%）。',
-    flavorTextJa: '「衝撃と畏怖を同時に叩き込め。戦略的な連携が戦場の主導権を奪う」',
-    flavorTextEn: '"Deliver shock and awe in tandem—coordinated tech seizes control of the fight."',
   },
   {
     id: 'battery_pack',
@@ -1398,8 +1200,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'skill_tier',
     fixedTalentId: 'perfect_calculated',
     noteJa: 'パーフェクト・カリキュレーテッド搭載（カバーからのキルでスキルCD15%短縮）。',
-    flavorTextJa: '「緻密な計算と予備電源の連携。遮蔽物から敵を仕留めるたびに次のスキルが目を覚ます」',
-    flavorTextEn: '"Calculated precision meets reserve power—every kill from cover wakes your next skill."',
   },
   {
     id: 'percussive_maintenance',
@@ -1410,8 +1210,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'skill_tier',
     fixedTalentId: 'perfect_tech_support',
     noteJa: 'パーフェクト・テクニカルサポート搭載（スキルキルで27秒間合計スキルダメ+25%）。',
-    flavorTextJa: '「調子が悪ければ叩いて直せ──荒療治の衝撃が電子機器の出力を押し上げる」',
-    flavorTextEn: '"If it\'s acting up, hit it harder—a jolt of kinetic force supercharges your deployed tech."',
   },
   {
     id: 'mama_badger',
@@ -1422,8 +1220,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'skill_tier',
     fixedTalentId: 'perfect_safeguard',
     noteJa: 'パーフェクト・セーフガード搭載（フルアーマー時、合計スキル修復+160%）。',
-    flavorTextJa: '「この巣穴では許さない」── 仲間を守り抜く母のごとき圧倒的修復力。',
-    flavorTextEn: '"Not in my den." Fierce, protective repair output built to keep the squad alive.',
   },
   {
     id: 'lavoisier',
@@ -1434,8 +1230,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'skill_tier',
     fixedTalentId: 'perfect_galvanize',
     noteJa: 'パーフェクト・ガルバナイズ搭載（CC付与で敵30m以内の味方へアーマー50%分のボーナスアーマー）。',
-    flavorTextJa: '「質量保存の法則のごとく、敵を縛る異常エネルギーを味方の装甲へと変換する」',
-    flavorTextEn: '"Like conservation of mass, convert enemy afflictions directly into allied bonus armor."',
   },
   // --- Additional Named Chests ---
   {
@@ -1447,8 +1241,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'weapon_damage',
     fixedTalentId: 'perfect_braced',
     noteJa: 'パーフェクト・射撃準備（ブレイズド）搭載（カバー中、武器ハンドリング+50%）。',
-    flavorTextJa: '「雌熊のごとき安定感。どんな暴れ馬のLMGもカバー越しならレーザーと化す」',
-    flavorTextEn: '"Steady as a mother bear—tames even the wildest LMG into a laser from cover."',
   },
   {
     id: 'slate',
@@ -1459,8 +1251,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'armor',
     fixedTalentId: 'perfect_reload_protection',
     noteJa: 'パーフェクト・リロード・プロテクション搭載（リロード中+40%ボーナスアーマー＆味方にも共有）。',
-    flavorTextJa: '「再装填の隙こそ最大の弱点。それを逆手に取って鉄壁の防護を敷け」',
-    flavorTextEn: '"Reloading is your biggest vulnerability—flip it into a wall of instant protection."',
   },
   {
     id: 'door_kickers_knock',
@@ -1471,8 +1261,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'weapon_damage',
     fixedTalentId: 'perfect_spark',
     noteJa: 'パーフェクト・スパーク搭載（スキルダメージ発生で20秒間合計武器ダメ+18%）。',
-    flavorTextJa: '「ノックなど不要だ。扉ごと吹き飛ばして突入しろ」',
-    flavorTextEn: '"Don\'t bother knocking. Blow the whole door off its hinges and breach."',
   },
   {
     id: 'trickshot',
@@ -1483,8 +1271,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'weapon_damage',
     fixedTalentId: 'perfect_reassigned',
     noteJa: 'パーフェクト・リアサインド搭載（敵キルでサイドアームへ特殊弾薬追加／CD8秒）。',
-    flavorTextJa: '「切り札は常にホルスターの中に隠してある。鮮やかな早撃ちで敵を翻弄しろ」',
-    flavorTextEn: '"Always keep an ace in the holster—dazzle the enemy with a lightning quickdraw."',
   },
   {
     id: 'ferocious_calm',
@@ -1495,8 +1281,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'weapon_damage',
     fixedTalentId: 'perfect_overwatch',
     noteJa: 'パーフェクト・オーバーウォッチ搭載（8秒カバー滞在で自分と味方の武器＆スキルダメ+14%）。',
-    flavorTextJa: '「獰猛なる静寂。息を潜めて戦場を見渡す者こそが、部隊全体の火力を引き上げる」',
-    flavorTextEn: '"Fierce stillness. The agent who reads the battlefield calmly elevates the entire squad\'s fire."',
   },
   {
     id: 'pristine_example',
@@ -1507,8 +1291,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'weapon_damage',
     fixedTalentId: 'perfect_focus',
     noteJa: 'パーフェクト・フォーカス搭載（8倍以上スコープ覗き込みで毎秒+6%、最大+60%武器ダメ）。',
-    flavorTextJa: '「一点の曇りもない完璧な手本。照準を絞るほどに破壊力は極限へ達する」',
-    flavorTextEn: '"A spotless textbook demonstration—the tighter you focus your sights, the deadlier the shot."',
   },
   {
     id: 'bobber',
@@ -1519,8 +1301,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'weapon_damage',
     fixedTalentId: 'perfect_entrench',
     noteJa: 'パーフェクト・エントレンチ搭載（アーマー30%未満時、カバーHSでアーマー30%回復／CD1秒）。',
-    flavorTextJa: '「波間に浮き沈みするウキのように、倒れそうで決して沈まない粘り強さ」',
-    flavorTextEn: '"Bobbing on rough waters—bent low under fire, yet refusing to sink."',
   },
   {
     id: 'robin',
@@ -1531,8 +1311,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'weapon_damage',
     fixedTalentId: 'perfect_gunslinger',
     noteJa: 'パーフェクト・ガンスリンガー搭載（武器切替で5秒間合計武器ダメ+28%）。',
-    flavorTextJa: '「金を払った銃だ。残らず使ってやる」',
-    flavorTextEn: '"I paid for the whole gun, I\'m going to use the whole gun."',
   },
   {
     id: 'everyday_carrier',
@@ -1543,8 +1321,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'armor',
     fixedTalentId: 'perfect_efficient',
     noteJa: 'パーフェクト・エフィシャント搭載（75%確率でアーマーキット非消費＆スペシャリゼーション効果+100%）。',
-    flavorTextJa: '「日常の備えが極限の戦場で命を救う。限られた物資を最大限に使い切れ」',
-    flavorTextEn: '"Everyday preparedness saves lives in extremes—stretch every last medkit to the limit."',
   },
   {
     id: 'carpenter',
@@ -1555,8 +1331,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'armor',
     fixedTalentId: 'perfect_mad_bomber',
     noteJa: 'パーフェクト・マッドボマー搭載（グレネード範囲+75%・キル時返還・クッキング可能）。',
-    flavorTextJa: '「壊すために組み上げる職人の仕事。狙い澄ました一投で障害物ごと解体する」',
-    flavorTextEn: '"A craftsman who builds to break—one well-placed throw dismantles enemy defenses."',
   },
   {
     id: 'cherish',
@@ -1567,8 +1341,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'armor',
     fixedTalentId: 'perfect_trauma',
     noteJa: 'パーフェクト・トラウマ搭載（頭部命中で視覚奪取、腹部命中で出血／各CD20秒）。',
-    flavorTextJa: '「一発ごとに深い傷跡を刻み込め。目が見えず血を流す標的に抗う術はない」',
-    flavorTextEn: '"Carve a lasting mark with every round; blinded and bleeding targets have no answer."',
   },
   {
     id: 'hunter_killer',
@@ -1579,8 +1351,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'armor',
     fixedTalentId: 'perfect_intimidate',
     noteJa: 'パーフェクト・インティミデイト搭載（ボーナスアーマー中、毎秒累積最大8、10m以内武器ダメ最大+40%）。',
-    flavorTextJa: '「ニューヨークのハンターたちを狩り尽くした証。至近距離での威圧感は絶対的だ」',
-    flavorTextEn: '"Proof of hunting down New York\'s Hunters—total intimidation at point-blank range."',
   },
   {
     id: 'combustor',
@@ -1591,8 +1361,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'armor',
     fixedTalentId: 'perfect_explosive_delivery',
     noteJa: 'パーフェクト・エクスプローシブ・デリバリー搭載（投擲スキル着地時＆以後5秒ごとに半径5m爆発）。',
-    flavorTextJa: '「投げたガジェットそのものが連鎖爆弾と化す。敵の遮蔽物を連続爆風で吹き飛ばせ」',
-    flavorTextEn: '"Every deployed gadget becomes a chain-reaction bomb, blasting enemies out of cover."',
   },
   {
     id: 'pointman',
@@ -1603,8 +1371,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'armor',
     fixedTalentId: 'perfect_vanguard',
     noteJa: 'パーフェクト・バンガード搭載（シールド展開5秒無敵＆味方全員へアーマー50%分のボーナスアーマー）。',
-    flavorTextJa: '「部隊の先陣を切る尖兵の誇り。その盾が味方全員の命を繋ぐ」',
-    flavorTextEn: '"Pride of the squad\'s vanguard—your shield keeps the entire team breathing."',
   },
   {
     id: 'henri',
@@ -1615,8 +1381,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'skill_tier',
     fixedTalentId: 'perfect_companion',
     noteJa: 'パーフェクト・コンパニオン搭載（味方/スキル10m以内で合計武器ダメージ+20%）。',
-    flavorTextJa: '「独りで戦う必要はない。寄り添う相棒がいる限り、銃弾は常に鋭さを保つ」',
-    flavorTextEn: '"No need to fight alone. With a companion beside you, every shot stays razor sharp."',
   },
   {
     id: 'impetus',
@@ -1627,8 +1391,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'skill_tier',
     fixedTalentId: 'perfect_kinetic_momentum',
     noteJa: 'パーフェクト・キネティックモーメンタム搭載（各スキル最大18累積：スキルダメ最大+54% / 修復+72%）。',
-    flavorTextJa: '「止まらない、止められない、止める気もない」',
-    flavorTextEn: '"Can\'t stop, won\'t stop, don\'t want to stop."',
   },
   {
     id: 'patron',
@@ -1639,8 +1401,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'skill_tier',
     fixedTalentId: 'perfect_empathetic_resolve',
     noteJa: 'パーフェクト・エンパシックリゾルブ搭載（修復した味方の武器＆スキルダメ最大+20%、自身最大+15%）。',
-    flavorTextJa: '「皆が確実に利益を得られる」── 癒やしを通じて部隊全体の出力を押し上げる。',
-    flavorTextEn: '"Everyone gets their cut." Heal the squad and lift everyone\'s output together.',
   },
   {
     id: 'caesars_guard',
@@ -1651,8 +1411,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'skill_tier',
     fixedTalentId: 'perfect_skilled',
     noteJa: 'パーフェクト・スキルド搭載（スキルキルで30%の確率でスキルCD即リセット）。',
-    flavorTextJa: '「皇帝の近衛隊に休みはない。一撃で敵を薙ぎ払うたび、次の電子戦兵器が即座に再起動する」',
-    flavorTextEn: '"The Emperor\'s guard never rests—each skill kill primes the next deployment instantly."',
   },
   {
     id: 'rushdown',
@@ -1663,8 +1421,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'skill_tier',
     fixedTalentId: 'perfect_tag_team',
     noteJa: 'パーフェクト・タッグチーム搭載（スキル命中マーク敵を撃つと有効CDを12秒短縮／CD4秒）。',
-    flavorTextJa: '「スキルと銃火器の息の合った連係攻撃。敵に息継ぎの隙すら与えない」',
-    flavorTextEn: '"Seamless synergy between skills and firearms—never give the enemy room to breathe."',
   },
   // --- Additional Named Masks ---
   {
@@ -1676,8 +1432,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'weapon_damage',
     fixedAttribute: { stat: 'weapon_handling', value: 50 },
     noteJa: '固有特性：最適射程 +50.0%（SMGの有効射程を大きく拡張）。',
-    flavorTextJa: '「常識の射程を超えた先を見据える先見の明。遠方の敵すら近距離火器の獲物に変える」',
-    flavorTextEn: '"Foresight beyond conventional range, turning distant targets into close-quarters prey."',
   },
   // --- Additional Named Gloves ---
   {
@@ -1689,8 +1443,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'weapon_damage',
     fixedAttribute: { stat: 'weapon_handling', value: 15 },
     noteJa: '固有特性：武器ハンドリング +15.0%（Zwiadowka 1部位装弾数+15%と相性抜群）。',
-    flavorTextJa: '「鷲の鉤爪のごとく銃把を握り込め。反動も装填時間もすべて意のままに操る」',
-    flavorTextEn: '"Grip the receiver like an eagle\'s talons—taming recoil and reload speed at will."',
   },
   {
     id: 'specter_gloves',
@@ -1701,8 +1453,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'weapon_damage',
     fixedAttribute: { stat: 'dta', value: 8 },
     noteJa: '固有特性：アーマーへのダメージ +8%（セントラルパーク悪魔の箱報酬／ウォーカー製DTAグローブ）。',
-    flavorTextJa: '「セントラルパークの亡霊から奪い取った漆黒の篭手。分厚い装甲を静かに切り裂く」',
-    flavorTextEn: '"Jet-black gauntlets claimed from a Central Park phantom, slicing silently through heavy armor."',
   },
   {
     id: 'firm_handshake',
@@ -1713,8 +1463,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'weapon_damage',
     fixedAttribute: { stat: 'status_effects', value: 16 },
     noteJa: '固有特性：ステータス効果 +16%。',
-    flavorTextJa: '「固い握手には礼儀だけでなく、強烈な異常を流し込む戦術的意図が込められている」',
-    flavorTextEn: '"More than courtesy—a firm grip delivering a jolt of potent status effects."',
   },
   {
     id: 'thrive',
@@ -1725,8 +1473,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'armor',
     fixedAttribute: { stat: 'health_pct', value: 50 },
     noteJa: '固有特性：HP +50%（Y8S4シーズンパス無料報酬）。',
-    flavorTextJa: '「極限の逆境でこそ生命力は燃え上がる。装甲が尽きても戦場に踏みとどまれ」',
-    flavorTextEn: '"Vitality burns brightest in adversity—stand your ground even after your armor breaks."',
   },
   {
     id: 'deathgrips',
@@ -1737,8 +1483,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'armor',
     fixedAttribute: { stat: 'armor_on_kill_pct', value: 10 },
     noteJa: '固有特性：キルによるアーマー +10.0%（DZ限定）。',
-    flavorTextJa: '「死神の握力で敵の命を奪うたび、自らの装甲が蘇る」',
-    flavorTextEn: '"Every life claimed by the reaper\'s grip restores your own armor."',
   },
   {
     id: 'motherly_love',
@@ -1749,8 +1493,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'skill_tier',
     fixedAttribute: { stat: 'skill_health', value: 25 },
     noteJa: '固有特性：スキルHP +25%（テクニシャン・フィールドリサーチ報酬）。',
-    flavorTextJa: '「慈愛に満ちた手仕事が、展開したシールドやデバイスの耐久力を劇的に高める」',
-    flavorTextEn: '"Careful craftsmanship that dramatically bolsters the durability of shields and deployed tech."',
   },
   // --- Additional Named Holsters ---
   {
@@ -1762,8 +1504,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'weapon_damage',
     fixedAttribute: { stat: 'rate_of_fire', value: 5 },
     noteJa: '固有特性：連射速度 +5.0%（ユニット合金1部位効果と合わせ合計+10% RPM）。',
-    flavorTextJa: '「瞬く間に消え去った」',
-    flavorTextEn: '"Gone in a flash."',
   },
   {
     id: 'spot_on',
@@ -1774,8 +1514,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'armor',
     fixedAttribute: { stat: 'weapon_handling', value: 38 },
     noteJa: '固有特性：命中率 +38.0%（アーバンルックアウト1部位と合わせ超高精度射撃）。',
-    flavorTextJa: '「キメるなら腰からだ」',
-    flavorTextEn: '"Shoot from the hip."',
   },
   {
     id: 'siphon',
@@ -1786,8 +1524,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'armor',
     fixedAttribute: { stat: 'incoming_repairs', value: 30 },
     noteJa: '固有特性：受ける修復量 +30%（Y8S4シーズンパス無料報酬）。',
-    flavorTextJa: '「あらゆる修復エネルギーを余さず吸い上げ、前線の耐久力を維持し続ける」',
-    flavorTextEn: '"Draw in every drop of incoming repair to sustain your frontline durability."',
   },
   {
     id: 'hearty',
@@ -1798,8 +1534,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'armor',
     fixedAttribute: { stat: 'health_pct', value: 50 },
     noteJa: '固有特性：HP +50%（Y8S4シーズンパス無料報酬）。',
-    flavorTextJa: '「屈強な体躯と鋼の意思。どれほどの重傷を負っても戦線を離脱しない」',
-    flavorTextEn: '"Iron frame and unyielding will—no matter the wound, never leave the firing line."',
   },
   {
     id: 'ammo_dump',
@@ -1810,8 +1544,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'armor',
     fixedAttribute: { stat: 'ammo_capacity', value: 10 },
     noteJa: '固有特性：弾薬数 +10%（ファイアウォール・フィールドリサーチ報酬）。',
-    flavorTextJa: '「弾薬ポーチの底に詰め込んだ予備弾薬が、長期戦の勝敗を分ける」',
-    flavorTextEn: '"The extra rounds packed deep in your pouches decide who wins a war of attrition."',
   },
   {
     id: 'claws_out',
@@ -1822,8 +1554,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'skill_tier',
     fixedAttribute: { stat: 'pistol_damage', value: 11 },
     noteJa: '固有特性：近接ダメージ +500% / ピストルダメージ +11.0%（DZ限定）。',
-    flavorTextJa: '「飛竜の爪を研ぎ澄ませ。至近距離での一撃とサイドアームの威力を跳ね上げる」',
-    flavorTextEn: '"Sharpen the wyvern\'s claws—amplifying melee strikes and sidearm punch at close quarters."',
   },
   {
     id: 'forge',
@@ -1834,8 +1564,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'skill_tier',
     fixedAttribute: { stat: 'skill_health', value: 50 },
     noteJa: '固有特性：シールドHP +50%。',
-    flavorTextJa: '「鍛冶場の炎で焼き入れられた強化フレーム。バリスティックシールドを不落の城壁へ変える」',
-    flavorTextEn: '"Reinforced framing quenched in the forge, turning a ballistic shield into an unbreachable fortress."',
   },
   // --- Additional Named Kneepads ---
   {
@@ -1847,8 +1575,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'weapon_damage',
     fixedAttribute: { stat: 'hazard_prot', value: 10 },
     noteJa: '固有特性：脅威低下 +50%（敵からのターゲッティング確率を低下させる）。',
-    flavorTextJa: '「気配を殺し、敵の視線の外側から静かに致命の一撃を叩き込め」',
-    flavorTextEn: '"Mask your presence and strike lethally from outside the enemy\'s line of sight."',
   },
   {
     id: 'turmoil',
@@ -1858,8 +1584,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     brandId: 'ceska',
     defaultCore: 'weapon_damage',
     noteJa: '固有タレント『ビウィルダート』搭載（与えた武器ダメージの50%を30m以内の別の敵へ同時分散／サブ特性2枠）。',
-    flavorTextJa: '「混乱の渦を巻き起こせ。一発の銃弾が戦場の別の標的をも同時に貫く」',
-    flavorTextEn: '"Unleash a whirlwind of chaos—a single round tearing into another target across the field."',
   },
   {
     id: 'magnet',
@@ -1870,8 +1594,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'armor',
     fixedAttribute: { stat: 'incoming_repairs', value: 30 },
     noteJa: '固有特性：受ける修復量 +30%（Y8S4シーズンパス無料報酬）。',
-    flavorTextJa: '「敵の銃弾も味方の修復もすべて自らに引き寄せる、揺るぎないタンクの足回り」',
-    flavorTextEn: '"Draw enemy gunfire and allied repairs alike—rock-solid footing for a true tank."',
   },
   {
     id: 'grease',
@@ -1882,8 +1604,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     defaultCore: 'skill_tier',
     fixedAttribute: { stat: 'status_effects', value: 16 },
     noteJa: '固有特性：ステータス効果 +16.0%。',
-    flavorTextJa: '「滑らかな駆動と鮮やかな一撃。戦術ガジェットの異常効果を増幅する」',
-    flavorTextEn: '"Silky mechanical motion and sharp strikes that amplify tactical status payloads."',
   },
   {
     id: 'snow_machine',
@@ -1893,8 +1613,6 @@ export const NAMED_GEARS: NamedGearDefinition[] = [
     brandId: 'electrique',
     defaultCore: 'skill_tier',
     noteJa: '固有タレント『フラーリー』搭載（ステータス効果付与時に対象へ降雪エフェクトを発生／サブ特性2枠）。',
-    flavorTextJa: '「真冬のニューヨークを思い出す吹雪の演出。状態異常とともに白い雪が舞い降りる」',
-    flavorTextEn: '"A flurry straight out of a New York winter—status effects falling alongside fresh snow."',
   },
 ];
 
@@ -1912,8 +1630,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: 'パック・インスティンクト',
     talentNameEn: 'Pack Instincts',
     talentDescJa: '最後に命中させた敵との距離に応じ味方全員を強化。0–15m: CHD+25% / 15–25m: CHC+10% & CHD+10% / 25m+: CHC+25%。',
-    flavorTextJa: '「群れを率いるコヨーテの本能──獲物との間合いを測り、仲間全員の牙を研ぎ澄ませ」',
-    flavorTextEn: '"Instinct of the pack leader—judge the distance to your prey and sharpen every ally\'s fangs."',
   },
   {
     id: 'memento',
@@ -1926,8 +1642,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: 'キルコンファームド',
     talentNameEn: 'Kill Confirmed',
     talentDescJa: '全3種コア（武器ダメ+15%・アーマー+17万・スキルクラス+1）持ち。トロフィー取得で短期バフ＋長期バフ（最大30累積：武器ダメ+30%、アーマー回復3%/s、スキル効率+30%）。',
-    flavorTextJa: '「監視し、狩り、回収する者たちから奪い去った。奴らの影しか残らなくなるまで、徹底的に。その役目を終える今、次はお前の番かもな」',
-    flavorTextEn: '"Taken from those who watch, hunt, and collect—until nothing remains of them but shadows. Now that my work is done, maybe you\'re next."',
   },
   {
     id: 'ninjabike_bp',
@@ -1941,8 +1655,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: '機転',
     talentNameEn: 'Resourceful',
     talentDescJa: '全3種コア持ち。装備中のすべてのブランドセットおよびギアセットの必要部位数を「+1」としてカウントする最強ハイブリッド装備。',
-    flavorTextJa: '「ニューヨークの荒れた通りから戻ってきた相棒だ。どんな装備の組み合わせも自在に繋ぎ合わせる」',
-    flavorTextEn: '"An old partner back from the rough streets of New York, bridging any gear combination effortlessly."',
   },
   {
     id: 'catharsis',
@@ -1957,8 +1669,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: '悪循環',
     talentNameEn: 'Vicious Cycle',
     talentDescJa: 'ダメージを受けるたびに累積（最大30、武器ダメ最大+30%）。最大時に状態異常を解除し回復クラウドを発生。',
-    flavorTextJa: '「苦痛を受け入れ、浄化の霧へと変えろ。限界の先にこそ真の解放が待っている」',
-    flavorTextEn: '"Embrace the pain and turn it into a cleansing mist—true liberation waits beyond the limit."',
   },
   {
     id: 'vile',
@@ -1973,8 +1683,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: 'トキシックデリバリー',
     talentNameEn: 'Toxic Delivery',
     talentDescJa: '状態異常を付与した敵に10秒間の追加継続ダメージ（コンカッショングレネードダメージの50%＋ステータス効果で強化）。',
-    flavorTextJa: '「呼吸するたびに毒が肺を焼く。ひとたび蝕まれれば、もはや逃れる術はない」',
-    flavorTextEn: '"Poison burns the lungs with every breath. Once it takes hold, there is no escape."',
   },
   {
     id: 'waveform',
@@ -1989,8 +1697,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: '交流電流',
     talentNameEn: 'Alternating Current',
     talentDescJa: 'スキルAとスキルBの間で毎秒3%ずつスキルダメージバフ（最大+30%）が交互に増幅・移動する。',
-    flavorTextJa: '「交流電流のごとく出力を往復させ、二つのデバイスを交互に限界突破させる」',
-    flavorTextEn: '"Alternating current surging back and forth, driving two deployed skills past their limits in turn."',
   },
   {
     id: 'dodge_city',
@@ -2005,8 +1711,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: 'クイックドロー',
     talentNameEn: 'Quick Draw',
     talentDescJa: 'ピストルを収納している間スタック蓄積（最大100）。抜刀1発目が+1000%ダメージ＆部位問わずヘッドショット判定。',
-    flavorTextJa: '「ドッジシティの保安官ワイアット・アープのように──早撃ちの一発で決着をつけろ」',
-    flavorTextEn: '"Like Wyatt Earp in Dodge City—settle the whole gunfight with one lightning draw."',
   },
   {
     id: 'centurions_scabbard',
@@ -2021,8 +1725,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: 'カウンター',
     talentNameEn: 'Standard Issue',
     talentDescJa: '武器切替で交互にバフ発動（①連射速度+20% & 武器ダメ+20%、②装弾数+50% & リロード速度+50%）。',
-    flavorTextJa: '「ローマ軍団の百人隊長は常に二振りの備えを持つ。抜くたびに戦術は新たな局面へ移る」',
-    flavorTextEn: '"A Roman centurion always keeps two blades ready—each draw shifts the battle into a new phase."',
   },
   {
     id: 'btsu_gloves',
@@ -2037,8 +1739,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: 'トランスファレンス・オーバークロック',
     talentNameEn: 'Transference Overclock',
     talentDescJa: 'ハイヴ破壊で味方全員に15秒間のオーバーチャージ付与＆ハイヴのスキルヘイストをチャージ数に応じ大幅強化。',
-    flavorTextJa: '「ブラックタスク特殊部隊の戦術インターフェース。指先一つで部隊全体のシステムを過負荷駆動する」',
-    flavorTextEn: '"Black Tusk Special Unit tactical interface—overclock your entire squad\'s tech with a flick of the wrist."',
   },
   {
     id: 'tardigrade',
@@ -2053,8 +1753,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: 'アブレイティブ・ナノプレーティング',
     talentNameEn: 'Ablative Nano-Plating',
     talentDescJa: '味方または自分のアーマーが割れた際、自分のアーマーの80%分のボーナスアーマーを10秒間付与。',
-    flavorTextJa: '「クマムシ（ターディグレイド）は極限環境でも死なない。仲間が倒れるその瞬間に装甲を分け与えろ」',
-    flavorTextEn: '"Tardigrades survive the harshest extremes—share your armor the instant a teammate goes down."',
   },
   {
     id: 'sawyers_kneepads',
@@ -2069,8 +1767,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: 'たゆまぬ歩み',
     talentNameEn: 'Stand Your Ground',
     talentDescJa: '爆発によるよろけ無効。カバー中/静止中に毎秒武器ダメ+3%（最大+30%）。',
-    flavorTextJa: '「爆風が吹き荒れようとも一歩も退くな。腰を据えた射撃こそが最大の破壊力を生む」',
-    flavorTextEn: '"Never yield a step to the blast wave. Plant your feet and unleash maximum firepower."',
   },
   {
     id: 'beacon',
@@ -2085,8 +1781,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: 'ビーコン・オーラ',
     talentNameEn: 'Beacon',
     talentDescJa: 'Y8S4サポートタンクの核。10m以内の味方全員へクリティカルダメージ+30%・スキル効率+15%・持続的なアーマー修復を共有する。',
-    flavorTextJa: '「闇夜の戦場に灯る道標。その光の下に集う仲間たちは、決して倒れることはない」',
-    flavorTextEn: '"A guiding light in the darkest firefight—those who rally beneath it refuse to fall."',
   },
   {
     id: 'forward_observer',
@@ -2101,8 +1795,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: 'ストライカーオーダー',
     talentNameEn: 'Strike Order',
     talentDescJa: '1秒間狙いを付けた敵が4秒間パルス状態になりマークされる。マークされた敵はあらゆる攻撃から受ける増幅ダメージが10%増加する。マークされた敵を倒すと、キルに貢献した全ての味方は自身の合計アーマー値の10%が修復される。',
-    flavorTextJa: '「前線観測員が標的を捉えた瞬間、すべての火力は一点へと集中する」',
-    flavorTextEn: '"The instant the forward observer paints the target, every barrel converges on one point."',
   },
   {
     id: 'tinkerer',
@@ -2117,8 +1809,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: 'アブストラクション',
     talentNameEn: 'Abstraction',
     talentDescJa: '同武器種のプライマリ＆セカンダリ（非エキゾ）装備時、セカンダリのタレント効果をプライマリにも同時発動させる強力マスク。',
-    flavorTextJa: '「どちらか一つを選ぶ必要があるのか？ 両方使えばいいじゃないか？」',
-    flavorTextEn: '"Why pick one when you can have both?"',
   },
   {
     id: 'catalyst',
@@ -2133,8 +1823,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: 'カタリスト',
     talentNameEn: 'Catalyst',
     talentDescJa: '状態異常の付与・解除・被弾でスタック蓄積し、武器ダメージとステータス効果を大幅強化するマスク。',
-    flavorTextJa: '「わずかな火花が連鎖反応を引き起こす。お前自身が戦場を変える触媒となれ」',
-    flavorTextEn: '"A single spark triggers a chain reaction—become the catalyst that transforms the battlefield."',
   },
   {
     id: 'overdog',
@@ -2149,8 +1837,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: 'オーバードッグ',
     talentNameEn: 'Overdog',
     talentDescJa: '強敵・高ティアターゲットに対する火力と制圧力を底上げするエキゾチックグローブ。',
-    flavorTextJa: '「頂点に立つ強敵ほど、引きずり下ろす手応えがある」',
-    flavorTextEn: '"The stronger the apex threat, the sweeter it feels to drag them down."',
   },
   {
     id: 'exodus_gloves',
@@ -2165,8 +1851,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: 'スモークスクリーン',
     talentNameEn: 'Smokescreen',
     talentDescJa: 'アーマー破損時にスモークを展開して敵の視線を遮り、緊急離脱＆立て直しを可能にするグローブ。',
-    flavorTextJa: '「窮地に陥ったら煙に紛れて消えろ。生き延びて反撃する者こそが勝者だ」',
-    flavorTextEn: '"When cornered, vanish into the smoke. The one who lives to counterattack wins the fight."',
   },
   {
     id: 'nimble_holster',
@@ -2181,8 +1865,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: 'ボブ&ウィーブ',
     talentNameEn: 'Bob & Weave',
     talentDescJa: 'カバー間を1m走るごとに合計アーマーの5%を修復し、カバー間移動中に受けたダメージも10秒かけて回復する機動力・生存特化ホルスター。',
-    flavorTextJa: '「同じ遮蔽物に留まるな。軽快なステップこそが最高の防護となる」',
-    flavorTextEn: '"Never stay pinned behind the same cover—swift footwork is the finest armor."',
   },
   // --- Additional Exotic Gear (All 6 slots synced to Gamerch Y8S4) ---
   {
@@ -2198,8 +1880,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: 'スロット',
     talentNameEn: 'Slot',
     talentDescJa: 'Y8S1追加。装備MOD枠の代わりに3つ目のランダム特性を持つ異色マスク。非コア特性1つごとに色に応じたボーナス発動（赤: CHD+10% / 黄: スキル効率+5% / 青: アーマー回復+1%）。',
-    flavorTextJa: '「どの特性に投資するかがすべてを決める。リスクを取った配分こそ最大の配当を生む」',
-    flavorTextEn: '"Where you invest your attributes decides everything—calculated risk yields the highest dividend."',
   },
   {
     id: 'acostas_go_bag',
@@ -2219,8 +1899,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
       { stat: 'skill_repair', value: 10 },
       { stat: 'status_effects', value: 10 },
     ],
-    flavorTextJa: '「何が起きても生き延びられるよう、エヴァ・アコスタが詰め込んだ究極の非常用パック」',
-    flavorTextEn: '"Eva Acosta\'s ultimate emergency pack, stocked with everything needed to survive the unthinkable."',
   },
   {
     id: 'saru',
@@ -2233,8 +1911,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: 'デコイキング',
     talentNameEn: 'Decoy King',
     talentDescJa: 'Y8S3.1追加の全3種コア持ちパック。戦闘中5秒ごとに8段階の月相が切り替わり全与ダメ+5%〜最大満月+25%増幅。満月中にデコイ展開でオーバーチャージ＆10秒間サイクル停止。',
-    flavorTextJa: '「紅き月が満ちるとき、虚像の王が戦場のすべての視線を欺き、破滅の火力を解き放つ」',
-    flavorTextEn: '"When the crimson moon rises full, the king of illusions deceives every eye and unleashes ruin."',
   },
   {
     id: 'harrier_pride',
@@ -2247,8 +1923,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: 'リバランス',
     talentNameEn: 'Rebalance',
     talentDescJa: '10周年記念シーズン追加の全3種コア持ちパック。攻撃3命中/キルで赤累積（武器ダメ+0.5%）、被弾3回で青累積（ダメ耐性+0.5%）。合計80到達で全消費し、赤分をダメ耐性・青分を武器ダメへ反転付与。',
-    flavorTextJa: '「攻めと守りの均衡を自在に反転させ、戦況の傾きを自らの誇りでねじ伏せる」',
-    flavorTextEn: '"Flip the balance between offense and defense at will, bending the tide of battle with fierce pride."',
   },
   {
     id: 'birdies_quick_fix',
@@ -2263,8 +1937,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: 'コンバットメディック',
     talentNameEn: 'Combat Medic',
     talentDescJa: '蘇生速度+80%、ハイヴ効率+45%、蘇生中および蘇生後に双方へダメージ耐性+50%付与。蘇生成功でSC+1（SC6なら15秒間オーバーチャージ）。',
-    flavorTextJa: '「バーディの応急処置キットがあれば、倒れた仲間も瞬く間に戦線へ舞い戻る」',
-    flavorTextEn: '"With Birdie\'s field kit on hand, fallen teammates spring right back into the fight."',
   },
   {
     id: 'iron_will',
@@ -2279,8 +1951,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: 'リゾルブ',
     talentNameEn: 'Resolve',
     talentDescJa: 'Y8S3追加。MMR・ライフル・ピストル装備時、次のボディショットをヘッドショット扱いとして計算する（CD2秒）。',
-    flavorTextJa: '「その覚悟のなさは気がかりだ」── 鉄の意志がすべての命中弾を致命の急所へと導く。',
-    flavorTextEn: '"I find your lack of faith disturbing." Iron resolve guides every hit straight to the vitals.',
   },
   {
     id: 'collector',
@@ -2295,8 +1965,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: 'コレクター',
     talentNameEn: 'Collector',
     talentDescJa: 'グレネード所持数+3、効果範囲+50%、グレネードダメ+35%。巻き込んだ敵1体ごとにさらに+25%。所持数2未満で30秒ごとに自動補充。',
-    flavorTextJa: '「ありとあらゆる爆発物を収集し尽くした爆破狂のベスト。密集した敵に最高の一投を」',
-    flavorTextEn: '"A demolitions fanatic\'s vest stuffed with every explosive imaginable—save the best throw for clustered foes."',
   },
   {
     id: 'provocator',
@@ -2311,8 +1979,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: 'チャレンジャー',
     talentNameEn: 'Challenger',
     talentDescJa: 'Y8S4上方修正済み。25m以内にいる敵からのダメージ耐性+35%を常時獲得する近中距離インファイト特化チェスト。',
-    flavorTextJa: '「挑発に応えて前に出た愚か者どもは、この装甲を前に弾薬を浪費するだけだ」',
-    flavorTextEn: '"Fools who take the bait only waste their ammo against this frontline plating."',
   },
   {
     id: 'ridgeways_pride',
@@ -2327,8 +1993,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: 'ブリーディングエッジ',
     talentNameEn: 'Bleeding Edge',
     talentDescJa: '15m以内の敵を撃つと出血付与。15m以内の出血敵人数に応じ毎秒3%〜48%（5人時）の超高速アーマー修復。',
-    flavorTextJa: '「トゥルーサンズ創設者アントワン・リッジウェイの誇り。流血の戦場でこそ不死身の力を発揮する」',
-    flavorTextEn: '"The pride of True Sons founder Antwon Ridgeway—unyielding resilience forged in bloody close combat."',
   },
   {
     id: 'bloody_knuckles',
@@ -2343,8 +2007,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: 'オーバー・ザ・トップ',
     talentNameEn: 'Over the Top',
     talentDescJa: 'グレネードまたは近接攻撃命中で20秒間、武器ダメージ+25%＆近接ダメージ+100%（CD60秒、再命中で即リセット）。',
-    flavorTextJa: '「血に染まった拳と爆炎が合図だ。一撃叩き込めば怒りの猛攻が幕を開ける」',
-    flavorTextEn: '"Bloodied knuckles and blast fire are the signal—land one blow and unleash a furious onslaught."',
   },
   {
     id: 'rugged_gauntlets',
@@ -2360,8 +2022,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameEn: 'Iron Grip',
     talentDescJa: 'Y8S3.2改訂済み。常時 +50% 武器ハンドリングを獲得する圧倒的取り回し特化エキゾチックグローブ。',
     passiveBonuses: [{ stat: 'weapon_handling', value: 50 }],
-    flavorTextJa: '「鋼鉄の握力がすべての反動をねじ伏せる。どんな重火器も微動だにしない」',
-    flavorTextEn: '"An iron grip that crushes recoil completely, holding even the heaviest weapons rock steady."',
   },
   {
     id: 'load_for_bear',
@@ -2376,8 +2036,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: 'アフターバーン',
     talentNameEn: 'Afterburn',
     talentDescJa: 'Y8S3.3追加・Y8S4大幅強化。敵への攻撃で敵1体につき最大20累積付与。リロードまたは武器切替時に全消費し、累積ごとに85%の武器ダメージを一斉起爆。',
-    flavorTextJa: '「大熊を仕留めるための満装填。刃を鞘に納めた瞬間に遅延斬撃が標的を切り裂く」',
-    flavorTextEn: '"Loaded heavy for the biggest game—on reload or swap, delayed strikes tear the target apart."',
   },
   {
     id: 'imperial_dynasty',
@@ -2392,8 +2050,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: 'ドラゴン・グレア',
     talentNameEn: "Dragon's Glare",
     talentDescJa: '戦闘中、20m以内にいる最も近い敵を自動で炎上させる（CD35秒）。クリーピングデスやエクリプスとの相性が抜群。',
-    flavorTextJa: '「龍の睨みが向けられた瞬間、接近する敵は声もなく業火に包まれる」',
-    flavorTextEn: '"The moment the dragon turns its gaze, closing enemies erupt in silent flame."',
   },
   {
     id: 'shocker_punch',
@@ -2408,8 +2064,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: 'ディファイブリレイター',
     talentNameEn: 'Defibrillator',
     talentDescJa: 'ショックスタン50%軽減。シールド近接ダメ+100%。セント・エルモズエンジン併用時は追加+100%＆5m範囲ショック（CD15秒）。',
-    flavorTextJa: '「除細動器の高圧電流を拳へと直結。盾越しの鉄拳で敵集団を一斉に感電させる」',
-    flavorTextEn: '"High-voltage defibrillator current wired straight to the knuckles—shock entire packs behind a shield."',
   },
   {
     id: 'acostas_kneepads',
@@ -2424,8 +2078,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: 'エスケープ・プラン',
     talentNameEn: 'Escape Plan',
     talentDescJa: 'Y8S3.2改訂済み（赤コア化）。移動速度 +20% を得る超高機動ニーパッド（赤・青ランダム特性を再構成可能）。',
-    flavorTextJa: '「脱出計画の要は足回りだ。誰よりも速く駆け抜け、戦場の主導権を握れ」',
-    flavorTextEn: '"Every escape plan starts with footwork—outrun everyone and seize control of the fight."',
   },
   {
     id: 'ninjabike_kneepads',
@@ -2440,8 +2092,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: 'パルクール！',
     talentNameEn: 'Parkour!',
     talentDescJa: 'カバー間移動または障害物の飛び越しで装備中の武器を瞬時にリロードし、5秒間ボーナスアーマー+25%を獲得。',
-    flavorTextJa: '「パルクール！パルクール！」── 止まらず飛び越え続ければ、弾倉が尽きることはない。',
-    flavorTextEn: '"Parkour! Parkour!" Keep vaulting without pause and your magazine never runs dry.',
   },
   {
     id: 'blacklister',
@@ -2456,8 +2106,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameJa: 'オストゥラサイズ',
     talentNameEn: 'Ostracize',
     talentDescJa: 'Y7S2追加・Y8S3.2強化。撃った敵1体を15秒間マーク。マーク敵からの被ダメ+600%になる代わりに、マーク以外の全ての敵への与ダメージが30%増幅。',
-    flavorTextJa: '「名簿に刻んだ一人の脅威と引き換えに、それ以外のすべての敵を圧倒的な火力で排除する」',
-    flavorTextEn: '"Trade heightened danger from one marked threat for overwhelming firepower against all the rest."',
   },
   {
     id: 'nurses_kneepads',
@@ -2473,8 +2121,6 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     talentNameEn: 'Impervious',
     talentDescJa: 'Y8S2追加。自分と10m以内の味方全員へ状態異常耐性 +40% を常時付与する予防支援ニーパッド。',
     passiveBonuses: [{ stat: 'hazard_prot', value: 40 }],
-    flavorTextJa: '「じっとしていろ」── 過酷な異常戦場でも部隊全員を無傷で守り抜く。',
-    flavorTextEn: '"Hold still." Keeping the whole squad intact even in the deadliest hazard zones.',
   },
 ];
 

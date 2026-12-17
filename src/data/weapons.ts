@@ -22,8 +22,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'chc', value: 10 },
       { stat: 'weapon_handling', value: 15 },
     ],
-    flavorTextJa: '「収束した一撃は、戦場の均衡を永遠に書き換える」— SHD スピアフォール試作兵器記録',
-    flavorTextEn: '"A converged volley rewrites the balance of the battlefield forever." — SHD Spearfall Prototype Dossier',
   },
   {
     id: 'st_elmos_engine',
@@ -45,8 +43,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'chd', value: 15 },
       { stat: 'weapon_handling', value: 20 },
     ],
-    flavorTextJa: '「自然こそがもっとも美しく危険な現象となるときがある」— 匿名',
-    flavorTextEn: '"Sometimes nature is the most beautiful and deadly phenomenon." — Anonymous',
   },
   {
     id: 'lexington',
@@ -60,8 +56,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.0,
     core2Stat: 'dth',
     core2Max: 21,
-    flavorTextJa: '「駄目だ、ラモス。下がって安全を確保しろ」— レキシントン・イベントセンター通信記録',
-    flavorTextEn: '"Negative, Ramos. Hold your position." — Lexington Event Center Comms',
   },
   {
     id: 'famas_2010',
@@ -75,8 +69,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.2,
     core2Stat: 'dth',
     core2Max: 21,
-    flavorTextJa: 'フランス軍採用のブルパップ式アサルトライフル。900 RPMの高連射で近中距離を制圧する。',
-    flavorTextEn: 'A French bullpup assault rifle whose blistering 900 RPM dominates close-to-mid-range firefights.',
   },
   {
     id: 'police_m4',
@@ -90,8 +82,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.0,
     core2Stat: 'dth',
     core2Max: 21,
-    flavorTextJa: '法執行機関向けに最適化されたM4カービン。癖のない反動制御と高い汎用性を誇る。',
-    flavorTextEn: 'An M4 carbine tuned for law enforcement—prized for smooth recoil control and all-around versatility.',
   },
   {
     id: 'kingbreaker',
@@ -106,8 +96,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dth',
     core2Max: 21,
     fixedTalentId: 'perfect_flatline',
-    flavorTextJa: '「支配する王冠は、闇の中から放たれる一撃によって砕け散る」',
-    flavorTextEn: '"A ruling crown shatters beneath a single well-placed volley from the dark."',
   },
   {
     id: 'capacitor',
@@ -128,8 +116,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'chc', value: 10 },
       { stat: 'chd', value: 30 },
     ],
-    flavorTextJa: '「被覆が焼き切れるほどの過電流こそが、すべての戦術機器を覚醒させる」',
-    flavorTextEn: '"An overcurrent hot enough to melt the insulation awakens every piece of tactical tech."',
   },
   {
     id: 'chameleon',
@@ -150,8 +136,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'chc', value: 15 },
       { stat: 'weapon_handling', value: 15 },
     ],
-    flavorTextJa: '「環境に合わせて色を変え、獲物の弱点に合わせて性質を自在に適応させる」',
-    flavorTextEn: '"Shift colors to match the arena and adapt your lethality to every weakness of your prey."',
   },
   {
     id: 'bighorn',
@@ -172,8 +156,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'hsd', value: 30 },
       { stat: 'weapon_handling', value: 15 },
     ],
-    flavorTextJa: '「深く息を吸い、吐き出し、引き金を絞れ。高山に響く一撃が標的を貫く」',
-    flavorTextEn: '"Breathe in, exhale, squeeze the trigger. A single shot echoes across the peaks and pierces clean."',
   },
   {
     id: 'eagle_bearer',
@@ -195,8 +177,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'chd', value: 15 },
       { stat: 'hsd', value: 10 },
     ],
-    flavorTextJa: '「鷲の翼を背負う者は、どれほど深い傷を負っても戦場に立ち続ける」',
-    flavorTextEn: '"He who bears the eagle\'s wings refuses to fall, no matter how deep the wounds."',
   },
   {
     id: 'strega',
@@ -217,8 +197,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'chc', value: 10 },
       { stat: 'chd', value: 15 },
     ],
-    flavorTextJa: '「移送命令の名のもとに刻まれた魔女の印は、次々と標的へ伝播して狩り尽くす」',
-    flavorTextEn: '"The witch\'s mark carved under transfer orders spreads from target to target until none remain."',
   },
   {
     id: 'first_bloom',
@@ -233,8 +211,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dth',
     core2Max: 21,
     fixedTalentId: 'blossom_harvest',
-    flavorTextJa: '「廃墟に最初に咲く一輪のように、静かで鋭い初弾が戦いの幕を開ける」',
-    flavorTextEn: '"Like the first blossom breaking through ruins, one crisp opening shot announces the fight."',
   },
   {
     id: 'caretaker',
@@ -249,8 +225,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dth',
     core2Max: 21,
     fixedTalentId: 'perfect_killer',
-    flavorTextJa: '「管理人は決して手を抜かない。排除した数だけ、その銃口は鋭さを増す」',
-    flavorTextEn: '"The caretaker never cuts corners—every target cleared sharpens the next volley."',
   },
   // Additional Exotic ARs
   {
@@ -272,8 +246,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'chc', value: 15 },
       { stat: 'weapon_handling', value: 10 },
     ],
-    flavorTextJa: '「静寂の裏で敵意を煽り、抜刀の瞬間にすべての視線と怒りを引き受ける」',
-    flavorTextEn: '"Stoke hostility in silence, then draw every eye and every barrel the instant you pull it."',
   },
   {
     id: 'caduceus',
@@ -294,8 +266,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'chc', value: 15 },
       { stat: 'chd', value: 5 },
     ],
-    flavorTextJa: '「カドゥケウスをアスクレピオスと混同するのはアメリカ軍だけでいい」— 無名のLMBオフィサー',
-    flavorTextEn: '"Leave it to the U.S. Army to confuse the Caduceus with the Rod of Asclepius." — Unnamed LMB Officer',
   },
   {
     id: 'ratel',
@@ -316,8 +286,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'chc', value: 15 },
       { stat: 'weapon_handling', value: 10 },
     ],
-    flavorTextJa: '「どれほど手強い相手でも決して怯まない蜜熊の執念。傷つくほどに牙は深く食い込む」',
-    flavorTextEn: '"The fearless tenacity of the honey badger—the deeper the wound, the harder its fangs sink in."',
   },
   // Additional Named ARs
   {
@@ -333,8 +301,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dth',
     core2Max: 21,
     fixedTalentId: 'perfect_ranger',
-    flavorTextJa: '「本好きは多いが、マガジンから得られるもののほうが多い」— ソイヤー軍曹',
-    flavorTextEn: '"A lot of people like books, but you get more out of a magazine." — Sgt. Sawyer',
   },
   {
     id: 'invisible_hand',
@@ -349,8 +315,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dth',
     core2Max: 21,
     fixedTalentId: 'perfect_allegro',
-    flavorTextJa: '「見えざる手が市場を動かすように、加速した連射が戦場の均衡を書き換える」',
-    flavorTextEn: '"Just as an invisible hand moves markets, accelerated fire rewrites the rules of engagement."',
   },
   {
     id: 'glory_daze',
@@ -365,8 +329,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dth',
     core2Max: 21,
     fixedTalentId: 'perfect_nearsighted',
-    flavorTextJa: '「栄光の日々をレーザービームのごとき無反動射撃で駆け抜けろ」',
-    flavorTextEn: '"Blaze through the glory days with laser-beam, near-zero-recoil fire."',
   },
   {
     id: 'gowry',
@@ -381,8 +343,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dth',
     core2Max: 21,
     fixedTalentId: 'perfect_pressure_point',
-    flavorTextJa: '「弱った急所へ追い打ちをかけろ。状態異常の標的に容赦は不要だ」',
-    flavorTextEn: '"Press the advantage on weakened vitals—show zero mercy to status-afflicted targets."',
   },
   {
     id: 'savage_wolverine',
@@ -397,8 +357,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dth',
     core2Max: 21,
     fixedTalentId: 'perfect_close_and_personal',
-    flavorTextJa: '「至近距離で獲物を引き裂く獰猛な狼。7m以内に入ればすべてが終わる」',
-    flavorTextEn: '"A ferocious close-quarters predator. Step within 7 meters and the fight is already over."',
   },
   {
     id: 'shield_splinterer',
@@ -413,8 +371,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dth',
     core2Max: 21,
     fixedTalentId: 'perfect_optimist',
-    flavorTextJa: '「ワシントンD.C.のハンターたちを制した証。弾倉が空に近づくほど一発は重くなる」',
-    flavorTextEn: '"Trophy of conquering Washington D.C.\'s Hunters—every round hits harder as the mag runs low."',
   },
   {
     id: 'steamer',
@@ -429,8 +385,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dth',
     core2Max: 21,
     fixedTalentId: 'perfect_boiling_point',
-    flavorTextJa: '「注意: 表面は高温になります」— 沸点を超えた後半弾倉が全弾クリティカルと化す。',
-    flavorTextEn: '"Caution: Surface may be hot." Past the boiling point, the second half of the mag turns all critical.',
   },
   {
     id: 'test_subject',
@@ -445,8 +399,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dth',
     core2Max: 21,
     fixedTalentId: 'perfect_in_sync',
-    flavorTextJa: '「被験体No.01：銃撃と電子戦デバイスの完全同期テストは期待を上回る成果を記録した」',
-    flavorTextEn: '"Subject No. 01: Full synchronization between gunfire and tactical tech exceeded all projections."',
   },
   {
     id: 'drill',
@@ -461,8 +413,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dth',
     core2Max: 21,
     fixedTalentId: 'perfect_precision_strike',
-    flavorTextJa: '「遠距離から布石を打ち、距離を詰めた瞬間に鋭い一撃で貫く」',
-    flavorTextEn: '"Set the tempo from afar, then drive a piercing blow home the moment you close in."',
   },
   {
     id: 'pyromaniac',
@@ -477,8 +427,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dth',
     core2Max: 21,
     fixedTalentId: 'perfect_ignited',
-    flavorTextJa: '「炎を愛する者に消火器は不要。燃え上がる標的ほど撃ち抜く価値がある」',
-    flavorTextEn: '"No fire extinguisher needed here—the brighter a target burns, the sweeter the takedown."',
   },
   {
     id: 'huntsman',
@@ -493,8 +441,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dth',
     core2Max: 21,
     fixedTalentId: 'perfect_frenzy',
-    flavorTextJa: '「ブルックリンの狩人が携えた狂乱のFAMAS。空からの再装填で連射と火力が暴走する」',
-    flavorTextEn: '"A frenzied FAMAS carried by Brooklyn\'s hunter—reloading from empty sends rate of fire and damage soaring."',
   },
   {
     id: 'burn_out',
@@ -509,8 +455,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dth',
     core2Max: 21,
     fixedTalentId: 'perfect_on_empty',
-    flavorTextJa: '「弾倉を燃やし尽くした直後こそ、最も研ぎ澄まされた射撃が始まる」',
-    flavorTextEn: '"The moment you burn through a full magazine is when your sharpest shooting truly begins."',
   },
   {
     id: 'first_sight',
@@ -524,8 +468,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.8,
     core2Stat: 'dth',
     core2Max: 21,
-    flavorTextJa: '「一目惚れ」── 基礎ヘッドショットダメージ+85%を誇る特別仕様のAK-M（タレント自由）。',
-    flavorTextEn: '"Love at first sight." A special AK-M boasting +85% base Headshot Damage with an open talent slot.',
   },
   {
     id: 'born_great',
@@ -540,8 +482,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dth',
     core2Max: 21,
     fixedTalentId: 'perfect_stabilize',
-    flavorTextJa: '「生まれ持った傑作は、撃ち続けるほどに揺るがぬ精度へ到達する」',
-    flavorTextEn: '"A born masterpiece—the longer you hold the trigger, the steadier its precision becomes."',
   },
   {
     id: 'manic',
@@ -556,8 +496,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dth',
     core2Max: 21,
     fixedTalentId: 'perfect_overflowing',
-    flavorTextJa: '「弾薬が溢れ出す狂気のAK。撃ち尽くすたびに倍増した弾倉が戦場へ蘇る」',
-    flavorTextEn: '"A manic AK overflowing with rounds—empty the mag and watch a doubled load snap right back."',
   },
   {
     id: 'malinois',
@@ -572,8 +510,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dth',
     core2Max: 21,
     fixedTalentId: 'perfect_ranger',
-    flavorTextJa: '「シェパードの誇りを背負う忠実な一挺。距離が開くほどに的確に獲物を仕留める」',
-    flavorTextEn: '"Carrying the pride of a loyal shepherd—striking truer the farther the prey runs."',
   },
   {
     id: 'mechanical_animal',
@@ -588,8 +524,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dth',
     core2Max: 21,
     fixedTalentId: 'future_perfection',
-    flavorTextJa: '「鉄の獣が獲物を狩るたびにSHDテックの演算回路が過負荷へと近づく」',
-    flavorTextEn: '"With every kill claimed by this iron beast, SHD circuits surge closer to overcharge."',
   },
   {
     id: 'lud',
@@ -604,8 +538,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dth',
     core2Max: 21,
     fixedTalentId: 'perfect_streamline',
-    flavorTextJa: '「小細工など捨て去れ。スキルに頼らぬ純粋な銃撃戦こそ最強の火力だ」',
-    flavorTextEn: '"Drop the gimmicks. Pure gunplay without relying on skills delivers the purest firepower."',
   },
   {
     id: 'railsplitter',
@@ -620,8 +552,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dth',
     core2Max: 21,
     fixedTalentId: 'perfect_accurate',
-    flavorTextJa: '「丸太を真っ二つに割る一撃のごとく、900 RPMの全弾を一点へ束ねる」',
-    flavorTextEn: '"Like splitting a log clean down the middle, focusing 900 RPM into one surgical point."',
   },
   // Additional High-End ARs
   {
@@ -636,8 +566,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.0,
     core2Stat: 'dth',
     core2Max: 21,
-    flavorTextJa: '卓越した安定性と素直な反動特性を併せ持つ高性能カービン。中遠距離の精密連射に最適。',
-    flavorTextEn: 'A high-performance carbine pairing exceptional stability with clean recoil for mid-to-long-range accuracy.',
   },
   {
     id: 'honey_badger',
@@ -651,8 +579,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.1,
     core2Stat: 'dth',
     core2Max: 21,
-    flavorTextJa: '一体型サプレッサーを備えた軽量タクティカルAR。高い単発火力と800 RPMを両立。',
-    flavorTextEn: 'A lightweight integrally suppressed tactical AR uniting high per-shot punch with 800 RPM.',
   },
   {
     id: 'fal_sa58',
@@ -666,8 +592,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.1,
     core2Stat: 'dth',
     core2Max: 21,
-    flavorTextJa: '「自由世界の右腕」の異名を持つ高威力バトルライフル。一発の重みとバースト火力に優れる。',
-    flavorTextEn: 'Known as the \'Right Arm of the Free World\'—a hard-hitting battle rifle built for heavy burst damage.',
   },
   {
     id: 'f2000',
@@ -681,8 +605,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.0,
     core2Stat: 'dth',
     core2Max: 21,
-    flavorTextJa: '流線型ボディのベルギー製ブルパップAR。高連射と高基礎ダメージを誇る実力派。',
-    flavorTextEn: 'A sleek Belgian bullpup AR combining blistering fire rate with strong base stopping power.',
   },
   {
     id: 'tactical_mk16',
@@ -696,8 +618,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.2,
     core2Stat: 'dth',
     core2Max: 21,
-    flavorTextJa: '特殊作戦軍向けのモジュラー式アサルトライフル。低連射ゆえの抜群の扱いやすさと高単発火力。',
-    flavorTextEn: 'A modular special-operations assault rifle prized for effortless handling and heavy per-shot damage.',
   },
   {
     id: 'black_market_akm',
@@ -711,8 +631,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.5,
     core2Stat: 'dth',
     core2Max: 21,
-    flavorTextJa: '7.62mm弾がもたらす圧倒的な単発威力。荒々しい反動を制した者に最強の打撃力を与える。',
-    flavorTextEn: '7.62mm stopping power at its rawest—master its kick for unmatched per-bullet impact.',
   },
   {
     id: 'custom_p416_g3',
@@ -726,8 +644,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.0,
     core2Stat: 'dth',
     core2Max: 21,
-    flavorTextJa: 'ショートストロークピストン方式の堅牢なタクティカルAR。取り回しと精度の均衡が美しい。',
-    flavorTextEn: 'A rugged short-stroke piston tactical AR balancing crisp handling with dependable precision.',
   },
   {
     id: 'ctar_21',
@@ -741,8 +657,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.0,
     core2Stat: 'dth',
     core2Max: 21,
-    flavorTextJa: '900 RPMの高速連射と素直な制御性を備えたイスラエル製ブルパップAR。',
-    flavorTextEn: 'An Israeli bullpup AR pairing 900 RPM rapid fire with remarkably smooth controllability.',
   },
   {
     id: 'military_g36',
@@ -756,8 +670,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.0,
     core2Stat: 'dth',
     core2Max: 21,
-    flavorTextJa: 'ポリマー構造による軽量化と信頼性を誇るドイツ製軍用アサルトライフル。',
-    flavorTextEn: 'A lightweight, battle-proven German military assault rifle built around a polymer frame.',
   },
   {
     id: 'acr_e',
@@ -771,8 +683,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.1,
     core2Stat: 'dth',
     core2Max: 21,
-    flavorTextJa: '適応型戦闘ライフルの改良モデル。長時間の交戦でもブレない安定性が強み。',
-    flavorTextEn: 'An upgraded Adaptive Combat Rifle prized for unwavering stability across prolonged firefights.',
   },
   {
     id: 'tkb_408',
@@ -786,8 +696,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.3,
     core2Stat: 'dth',
     core2Max: 21,
-    flavorTextJa: 'リンクレーザーポインター装着可能な異色のブルパップAR。極めて高い基礎ダメージを誇る。',
-    flavorTextEn: 'An unconventional bullpup AR compatible with the Linked Laser Pointer and packing immense base damage.',
   },
   {
     id: 'pdr',
@@ -801,8 +709,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.0,
     core2Stat: 'dth',
     core2Max: 21,
-    flavorTextJa: '個人防衛火器サイズに5.56mm弾の火力を凝縮した超コンパクトAR。',
-    flavorTextEn: 'Ultra-compact personal defense frame condensing full 5.56mm rifle stopping power into close quarters.',
   },
   {
     id: 'sig_556',
@@ -816,8 +722,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.1,
     core2Stat: 'dth',
     core2Max: 21,
-    flavorTextJa: 'スイス精密工業の血統を受け継ぐ高信頼性ライフル。',
-    flavorTextEn: 'A dependable assault rifle inheriting the precision lineage of Swiss firearms engineering.',
   },
   // SMGs
   {
@@ -840,8 +744,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'chd', value: 10 },
       { stat: 'weapon_handling', value: 10 },
     ],
-    flavorTextJa: '「目には目を、歯には歯を。巡り巡ってツケは必ず回ってくる」— アーロン・キーナー',
-    flavorTextEn: '"An eye for an eye, a tooth for a tooth. What goes around always comes around." — Aaron Keener',
   },
   {
     id: 'dark_winter',
@@ -856,8 +758,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'chc',
     core2Max: 21,
     fixedTalentId: 'perfect_killer',
-    flavorTextJa: '「オペレーション・ダークウィンター──都市を凍てつかせる最悪の想定は、現実となった」',
-    flavorTextEn: '"Operation Dark Winter—the worst-case scenario built to freeze a city became reality."',
   },
   {
     id: 'vector_sbr_9mm',
@@ -871,8 +771,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 1.8,
     core2Stat: 'chc',
     core2Max: 21,
-    flavorTextJa: '特殊な反動抑制機構を備えた1200 RPMの超高速サブマシンガン。近接戦の瞬間火力に特化。',
-    flavorTextEn: 'A 1200 RPM recoil-mitigated submachine gun engineered for unmatched close-quarters burst DPS.',
   },
   {
     id: 'lady_death',
@@ -893,8 +791,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'chc', value: 10 },
       { stat: 'chd', value: 10 },
     ],
-    flavorTextJa: '「立ち止まるな。死の女神は、常に前へ駆け続ける者の傍らで微笑む」',
-    flavorTextEn: '"Never stop moving. Lady Death smiles only upon those who keep charging forward."',
   },
   {
     id: 'backfire',
@@ -915,8 +811,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'chc', value: 10 },
       { stat: 'reload_speed', value: 20 },
     ],
-    flavorTextJa: '「出力を限界まで引き上げれば、必ず反動が襲う。耐え抜いた者だけが真価を手にする」',
-    flavorTextEn: '"Push output past the redline and the kickback will bite—endure it to claim its true power."',
   },
   {
     id: 'chatterbox',
@@ -938,8 +832,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'chd', value: 15 },
       { stat: 'weapon_handling', value: 10 },
     ],
-    flavorTextJa: '「おしゃべりな銃口は、敵に囲まれるほど饒舌に弾丸を吐き出し続ける」',
-    flavorTextEn: '"The more enemies crowd around, the faster this chatterbox spits lead."',
   },
   // Additional Exotic SMGs
   {
@@ -961,8 +853,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'chc', value: 15 },
       { stat: 'weapon_handling', value: 15 },
     ],
-    flavorTextJa: '「ウシツツキの共生関係──盾を削りながら敵を撃ち抜き、奪った火力で盾を癒やす」',
-    flavorTextEn: '"A symbiotic bond—draining the shield as you shred targets, then restoring it with stolen fury."',
   },
   {
     id: 'underboss',
@@ -980,8 +870,6 @@ export const WEAPONS: WeaponDefinition[] = [
     exoticTalentNameEn: 'Gangland Hit',
     exoticTalentDescJa: 'Y8S2.3追加・Y8S4強化。撃った敵にマーク付与（パーティ併用で最大4マーク）。マーク敵へ増幅ダメージ+25%（他者マーク1つごとに+5%）。',
     exoticModBonuses: [{ stat: 'chc', value: 15 }],
-    flavorTextJa: '「決して仲間を裏切るな」— トミーガンをベースに組織の掟を刻んだエキゾチックSMG。',
-    flavorTextEn: '"Never betray the family." An exotic SMG carved from a Tommy Gun under syndicate law.',
   },
   // Additional Named SMGs
   {
@@ -997,8 +885,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'chc',
     core2Max: 21,
     fixedTalentId: 'perfect_measured',
-    flavorTextJa: '「狭い部屋での制圧戦──前半の高速連射と後半の重撃が敵を逃さない」',
-    flavorTextEn: '"Room-clearing dominance—rapid opening shots followed by crushing finishing rounds."',
   },
   {
     id: 'interchange',
@@ -1013,8 +899,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'chc',
     core2Max: 21,
     fixedTalentId: 'perfect_back_and_forth',
-    flavorTextJa: '「撃て。切り替えろ。繰り返せ」',
-    flavorTextEn: '"Shoot. Swap. Repeat."',
   },
   {
     id: 'old_glory',
@@ -1029,8 +913,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'chc',
     core2Max: 21,
     fixedTalentId: 'perfect_close_and_personal',
-    flavorTextJa: '「私の名誉を疑うのか？」— ジェファーソン・ダットン少佐',
-    flavorTextEn: '"Are you questioning my honor?" — Major Jefferson Dutton',
   },
   {
     id: 'emelines_guard',
@@ -1045,8 +927,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'chc',
     core2Max: 21,
     fixedTalentId: 'perfect_preservation',
-    flavorTextJa: '「アウトキャストの指導者エミリーン・ショーを守り抜いた護衛用P90」',
-    flavorTextEn: '"The personal guard P90 that protected Outcast leader Emeline Shaw."',
   },
   {
     id: 'cabaret',
@@ -1061,8 +941,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'chc',
     core2Max: 21,
     fixedTalentId: 'perfect_thunder_strike',
-    flavorTextJa: '「華やかな舞台を照らす電撃のショータイム。感電した敵を容赦なく撃ち抜く」',
-    flavorTextEn: '"An electrified showtime under bright lights—shocked targets stand no chance."',
   },
   {
     id: 'grown_great',
@@ -1077,8 +955,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'chc',
     core2Max: 21,
     fixedTalentId: 'perfect_stabilize',
-    flavorTextJa: '「撃つほどに研ぎ澄まされるドラム式トミーガン。古き名銃が精密火器へ昇華した」',
-    flavorTextEn: '"A drum-fed Tommy Gun that sharpens with every shot, elevating a classic into a precision weapon."',
   },
   {
     id: 'clockworks',
@@ -1092,8 +968,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 1.9,
     core2Stat: 'chc',
     core2Max: 21,
-    flavorTextJa: '「時計仕掛けのように正確な3点バーストMP5A2。セントラルパークのECHOから回収された逸品」',
-    flavorTextEn: '"A three-round-burst MP5A2 running like clockwork—recovered from a Central Park ECHO."',
   },
   {
     id: 'cold_relations',
@@ -1108,8 +982,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'chc',
     core2Max: 21,
     fixedTalentId: 'perfect_strained',
-    flavorTextJa: '「冷え切った関係に温もりはいらない。大容量弾倉でクリティカルダメージを極限まで積み上げる」',
-    flavorTextEn: '"No warmth left in broken ties—stack massive Critical Hit Damage across a generous magazine."',
   },
   {
     id: 'the_grudge',
@@ -1124,8 +996,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'chc',
     core2Max: 21,
     fixedTalentId: 'perfect_vindictive',
-    flavorTextJa: '「恨みは部隊全員の力となる。状態異常の敵を仕留めるたびに味方の致命率が跳ね上がる」',
-    flavorTextEn: '"A grudge empowers the whole squad—dropping status-afflicted foes spikes allied crit output."',
   },
   {
     id: 'swap_chain',
@@ -1140,8 +1010,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'chc',
     core2Max: 21,
     fixedTalentId: 'perfect_unwavering',
-    flavorTextJa: '「抜刀の瞬間、武器ハンドリング+400%。神速のリロードと無反動で連続キルを繋ぐ」',
-    flavorTextEn: '"+400% Weapon Handling on swap—lightning reloads and zero recoil chaining kill after kill."',
   },
   {
     id: 'slingshot',
@@ -1155,8 +1023,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 1.9,
     core2Stat: 'chc',
     core2Max: 21,
-    flavorTextJa: '「最適射程60mを誇る異色のサマー限定UMP-45。中遠距離でも減衰せずに撃ち抜く」',
-    flavorTextEn: '"A summer-edition UMP-45 boasting 60m optimal range, hitting full force far beyond SMG norms."',
   },
   {
     id: 'sleigher',
@@ -1171,8 +1037,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'chc',
     core2Max: 21,
     fixedTalentId: 'hidden_rock',
-    flavorTextJa: '「雪合戦で銃を使っちゃいけないなんて誰が言いました？」— ホリデーギフトガイド',
-    flavorTextEn: '"Who said you can\'t use a gun in a snowball fight?" — Holiday Gift Guide',
   },
   {
     id: 'safety_distance',
@@ -1187,8 +1051,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'chc',
     core2Max: 21,
     fixedTalentId: 'perfect_outsider',
-    flavorTextJa: '「安全な距離など存在しない。キル後に倍増した射程でAR顔負けの精密射撃を叩き込む」',
-    flavorTextEn: '"There is no safe distance—post-kill range bonuses turn this SMG into a pocket assault rifle."',
   },
   {
     id: 'purist',
@@ -1203,8 +1065,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'chc',
     core2Max: 21,
     fixedTalentId: 'perfect_streamline',
-    flavorTextJa: '「純粋主義者のためのSMG。スキルに頼らぬ瞬間こそ、銃弾の威力は極限へ達する」',
-    flavorTextEn: '"An SMG for purists—when your skills stay holstered, every bullet hits its absolute peak."',
   },
   {
     id: 'floss',
@@ -1219,8 +1079,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'chc',
     core2Max: 21,
     fixedTalentId: 'perfect_immobilize',
-    flavorTextJa: '「糸で絡め取った獲物に逃げ場はない。動けぬ標的へ全弾を叩き込め」',
-    flavorTextEn: '"Once tangled in the thread, there is no escape—empty the mag into ensnared targets."',
   },
   // Additional High-End SMGs
   {
@@ -1235,8 +1093,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 1.9,
     core2Stat: 'chc',
     core2Max: 21,
-    flavorTextJa: '長い最適射程と高水準のDPSを兼ね備えた次世代サブマシンガン。',
-    flavorTextEn: 'A next-generation submachine gun blending extended optimal range with top-tier sustained DPS.',
   },
   {
     id: 'cmmg_banshee',
@@ -1250,8 +1106,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 1.8,
     core2Stat: 'chc',
     core2Max: 21,
-    flavorTextJa: '900 RPMの軽快な連射と素早いリロードで扱いやすさ抜群のタクティカルSMG。',
-    flavorTextEn: 'A nimble 900 RPM tactical SMG with brisk reloads and effortless handling.',
   },
   {
     id: 'mp5_st',
@@ -1265,8 +1119,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 1.9,
     core2Stat: 'chc',
     core2Max: 21,
-    flavorTextJa: '世界中の対テロ部隊に愛され続ける名銃。安定した集弾性能を誇る。',
-    flavorTextEn: 'A counter-terrorism classic trusted worldwide for steady, predictable groupings.',
   },
   {
     id: 'p90',
@@ -1280,8 +1132,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.1,
     core2Stat: 'chc',
     core2Max: 21,
-    flavorTextJa: '標準50発のトップマウントマガジンを備えた高速PDW。継続射撃力に優れる。',
-    flavorTextEn: 'A high-velocity PDW featuring a standard 50-round top-mounted magazine for sustained CQB fire.',
   },
   {
     id: 'mp7',
@@ -1295,8 +1145,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 1.8,
     core2Stat: 'chc',
     core2Max: 21,
-    flavorTextJa: '950 RPMの高速連射と40発マガジンを併せ持つ近接制圧用PDW。',
-    flavorTextEn: 'A rapid-firing 950 RPM personal defense weapon paired with a 40-round close-quarters magazine.',
   },
   {
     id: 'vector_45_acp',
@@ -1310,8 +1158,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 1.8,
     core2Stat: 'chc',
     core2Max: 21,
-    flavorTextJa: '大口径.45 ACP弾を1200 RPMで吐き出す高瞬間火力モデル。',
-    flavorTextEn: 'Heavy .45 ACP stopping power delivered at a blistering 1200 RPM.',
   },
   {
     id: 'enhanced_aug_a3p',
@@ -1325,8 +1171,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.0,
     core2Stat: 'chc',
     core2Max: 21,
-    flavorTextJa: 'ブルパップ方式による高い単発火力と中距離対応力を持つSMG。',
-    flavorTextEn: 'A bullpup SMG delivering strong per-shot impact and solid mid-range reach.',
   },
   {
     id: 'enhanced_pp19',
@@ -1340,8 +1184,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.1,
     core2Stat: 'chc',
     core2Max: 21,
-    flavorTextJa: '53発ヘリカルマガジンを搭載し、継戦能力に優れた堅牢なSMG。',
-    flavorTextEn: 'A rugged SMG equipped with a 53-round helical magazine built for sustained skirmishes.',
   },
   {
     id: 'tactical_ump45',
@@ -1355,8 +1197,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 1.9,
     core2Stat: 'chc',
     core2Max: 21,
-    flavorTextJa: '低い連射速度と引き換えにクラス最高峰の単発打撃力を持つ.45口径SMG。',
-    flavorTextEn: 'Trades fire rate for class-leading .45 caliber per-shot stopping power.',
   },
   {
     id: 'tommy_gun',
@@ -1370,8 +1210,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.1,
     core2Stat: 'chc',
     core2Max: 21,
-    flavorTextJa: '50発ドラムマガジンを備えた古典的名銃。近距離の制圧射撃で今なお現役。',
-    flavorTextEn: 'A 50-round drum-fed classic that still excels at close-range suppressive fire.',
   },
   // Shotguns
   {
@@ -1393,8 +1231,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'chc', value: 10 },
       { stat: 'weapon_handling', value: 15 },
     ],
-    flavorTextJa: '「法と秩序を取り戻すには、時に最も重い散弾で道を切り拓く必要がある」',
-    flavorTextEn: '"Restoring law and order sometimes demands carving a path with the heaviest buckshot available."',
   },
   {
     id: 'scorpio',
@@ -1412,8 +1248,6 @@ export const WEAPONS: WeaponDefinition[] = [
     exoticTalentNameEn: 'Septic Shock',
     exoticTalentDescJa: '命中数に応じて敵に毒(1)→混乱(3)→ショック(6)→全受ダメ+20%(7)を付与する万能CCショットガン。',
     exoticModBonuses: [{ stat: 'chc', value: 10 }],
-    flavorTextJa: '「ハーグ陸戦条約が禁じる『不必要な苦痛』の定義は、いまだ曖昧なままだ」— DARPA 兵器開発局',
-    flavorTextEn: '"The Hague Convention\'s definition of \'unnecessary suffering\' remains remarkably ambiguous." — DARPA Weapons Division',
   },
   {
     id: 'rock_n_roll',
@@ -1428,8 +1262,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dta',
     core2Max: 12,
     fixedTalentId: 'perfectly_extra',
-    flavorTextJa: '「30発のドラムマガジンが奏でる爆音は、どんな装甲もリズムよく粉砕する」',
-    flavorTextEn: '"The thunder of a 30-round drum magazine shatters any armor in perfect rhythm."',
   },
   {
     id: 'm870_express',
@@ -1443,8 +1275,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 3.0,
     core2Stat: 'dta',
     core2Max: 12,
-    flavorTextJa: '単発火力に全振りした王道ポンプアクション散弾銃。至近距離のワンショット性能は随一。',
-    flavorTextEn: 'A classic pump-action shotgun built for pure single-shot devastation at point-blank range.',
   },
   {
     id: 'lefty',
@@ -1459,8 +1289,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dta',
     core2Max: 12,
     fixedTalentId: 'perfect_sledgehammer',
-    flavorTextJa: '「右手に気を取られた瞬間、左の鉄槌が敵の防壁を打ち砕く」',
-    flavorTextEn: '"While they watch your right hand, the left hammer brings their defenses crashing down."',
   },
   {
     id: 'the_mop',
@@ -1474,8 +1302,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.5,
     core2Stat: 'armor_on_kill_pct',
     core2Max: 10,
-    flavorTextJa: '「戦場の後始末はこれで十分だ。一掃するたび、新たな活力が戻ってくる」',
-    flavorTextEn: '"All you need to clean up the battlefield—every sweep restores your fighting vigor."',
   },
   // Additional Exotic Shotguns
   {
@@ -1498,8 +1324,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'chd', value: 15 },
       { stat: 'weapon_handling', value: 15 },
     ],
-    flavorTextJa: '「逃げることすら許されない。重い散弾の一撃が敵の足を確実に封じる」',
-    flavorTextEn: '"No running allowed—every heavy pellet slows fleeing targets dead in their tracks."',
   },
   {
     id: 'sweet_dreams',
@@ -1521,8 +1345,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'reload_speed', value: 15 },
       { stat: 'weapon_handling', value: 15 },
     ],
-    flavorTextJa: '「甘い夢を見せてやろう──ひと振りの殴打で、敵は二度と目を覚まさない」',
-    flavorTextEn: '"Sweet dreams—one crushing melee strike puts enemies down for good."',
   },
   {
     id: 'lullaby',
@@ -1544,8 +1366,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'reload_speed', value: 15 },
       { stat: 'weapon_handling', value: 15 },
     ],
-    flavorTextJa: '「子守唄を聴かせてやれ。銃床の一撃で安らかな永遠の眠りへ誘う」',
-    flavorTextEn: '"Sing them a lullaby—one swing of the stock sends foes into permanent sleep."',
   },
   {
     id: 'fafnir',
@@ -1566,8 +1386,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'chc', value: 15 },
       { stat: 'weapon_handling', value: 10 },
     ],
-    flavorTextJa: '「俺がしていることは、いいことも悪いことも含め、すべてお前の安全のためだ。いいな?」— ジョー・フェロ',
-    flavorTextEn: '"Everything I\'m doing—good or bad—is to keep you safe. Understand?" — Joe Ferro',
   },
   // Additional Named Shotguns
   {
@@ -1583,8 +1401,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dta',
     core2Max: 12,
     fixedTalentId: 'perfect_preservation',
-    flavorTextJa: '「なるようになる」── 目立たず着実に装甲を修復し続けるSASG-12カスタム。',
-    flavorTextEn: '"Que sera, sera." A custom SASG-12 that quietly and reliably repairs your armor.',
   },
   {
     id: 'enforcer',
@@ -1599,8 +1415,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dta',
     core2Max: 12,
     fixedTalentId: 'perfect_pummel',
-    flavorTextJa: '「2連続キルで瞬時に弾倉が満ち、+40%の破壊力で次の獲物へ襲いかかる」',
-    flavorTextEn: '"Two quick kills refill the magazine instantly and empower the next volley with +40% fury."',
   },
   {
     id: 'cuelebre',
@@ -1615,8 +1429,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dta',
     core2Max: 12,
     fixedTalentId: 'perfect_jazz_hands',
-    flavorTextJa: '「翼持つ大蛇の名を戴く高速装填M870。単発最大火力を途切れなく叩き込む」',
-    flavorTextEn: '"Named after the winged serpent—a rapid-reloading M870 delivering relentless maximum stopping power."',
   },
   {
     id: 'stack_broker',
@@ -1630,8 +1442,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.3,
     core2Stat: 'dta',
     core2Max: 12,
-    flavorTextJa: '「360 RPMの超高速連射仕様ACS-12。ストライカー等のスタック稼ぎに特化した仲買人」',
-    flavorTextEn: '"A hyper-fast 360 RPM ACS-12 custom-tuned to broker Gear Set stacks in record time."',
   },
   {
     id: 'the_send_off',
@@ -1646,8 +1456,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dta',
     core2Max: 12,
     fixedTalentId: 'perfect_distance',
-    flavorTextJa: '「最適射程+100%。見送りの一撃は、敵が安全圏と思い込む距離まで確実に届く」',
-    flavorTextEn: '"+100% Optimal Range—a parting shot that reaches enemies who thought they were safe."',
   },
   {
     id: 'thorn',
@@ -1662,8 +1470,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dta',
     core2Max: 12,
     fixedTalentId: 'perfect_brazen',
-    flavorTextJa: '「鋭い棘が装甲を突き破る。ペレットを叩き込むたび、次弾の威力は跳ね上がる」',
-    flavorTextEn: '"Sharp thorns piercing straight through armor—each pellet landed supercharges the next blast."',
   },
   {
     id: 'tsunami',
@@ -1678,8 +1484,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dta',
     core2Max: 12,
     fixedTalentId: 'perfect_pummel',
-    flavorTextJa: '「押し寄せる大波のごとく、連殺の勢いでマガジンを補充しながら敵陣を呑み込む」',
-    flavorTextEn: '"Like a surging tidal wave, chaining kills refills the magazine as it swallows enemy lines."',
   },
   {
     id: 'boomstick',
@@ -1694,8 +1498,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dta',
     core2Max: 12,
     fixedTalentId: 'perfect_pumped_up',
-    flavorTextJa: '「これが俺のブームスティックだ！ 装填のたびに威力を増す二連装の轟音」',
-    flavorTextEn: '"This is my boomstick!" A roaring double-barrel that grows deadlier after every reload.',
   },
   {
     id: 'like_glue',
@@ -1710,8 +1512,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dta',
     core2Max: 12,
     fixedTalentId: 'perfect_brazen',
-    flavorTextJa: '「一度張り付いたら離れない。連続ヒットで次の散弾を致命打へと増幅するSuper 90」',
-    flavorTextEn: '"Once it sticks, it never lets go—consecutive hits amplify the next blast into a knockout blow."',
   },
   {
     id: 'lockdown',
@@ -1726,8 +1526,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dta',
     core2Max: 12,
     fixedTalentId: 'perfect_immobilize',
-    flavorTextJa: '「完全封鎖──トラップに掛かった標的へ極太の散弾を零距離で撃ち込む」',
-    flavorTextEn: '"Total lockdown—point-blank buckshot delivered straight into ensnared targets."',
   },
   // Additional High-End Shotguns
   {
@@ -1742,8 +1540,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.3,
     core2Stat: 'dta',
     core2Max: 12,
-    flavorTextJa: '300 RPMフルオート射撃が可能なドラム式ショットガン。ギアセットのスタック蓄積に最適。',
-    flavorTextEn: 'A 300 RPM full-auto drum shotgun ideal for rapidly building Gear Set stacks.',
   },
   {
     id: 'super_90',
@@ -1757,8 +1553,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.6,
     core2Stat: 'dta',
     core2Max: 12,
-    flavorTextJa: '連射速度と威力のバランスに優れたイタリア製セミオートショットガン。',
-    flavorTextEn: 'An Italian semi-auto shotgun balancing brisk fire rate with dependable stopping power.',
   },
   {
     id: 'ksg_shotgun',
@@ -1772,8 +1566,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 3.5,
     core2Stat: 'dta',
     core2Max: 12,
-    flavorTextJa: 'デュアルチューブ構造により12発の大容量と高単発火力を両立したブルパップ散弾銃。',
-    flavorTextEn: 'A dual-tube bullpup shotgun pairing 12-shell capacity with heavy per-shot punch.',
   },
   {
     id: 'spas_12',
@@ -1787,8 +1579,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 3.2,
     core2Stat: 'dta',
     core2Max: 12,
-    flavorTextJa: '象徴的なシルエットと圧倒的な破壊力を併せ持つ重散弾銃。',
-    flavorTextEn: 'An unmistakable silhouette delivering bone-rattling close-quarters devastation.',
   },
   {
     id: 'sasg_12',
@@ -1802,8 +1592,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.4,
     core2Stat: 'dta',
     core2Max: 12,
-    flavorTextJa: 'ボックスマガジンによる一括リロードが魅力のセミオート散弾銃。',
-    flavorTextEn: 'A semi-automatic shotgun prized for swift box-magazine reloads.',
   },
   {
     id: 'six12',
@@ -1817,8 +1605,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.5,
     core2Stat: 'dta',
     core2Max: 12,
-    flavorTextJa: '回転式シリンダーを採用した高威力ブルパップショットガン。',
-    flavorTextEn: 'A hard-hitting bullpup shotgun built around a revolving six-shell cylinder.',
   },
   {
     id: 'double_barrel',
@@ -1832,8 +1618,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 1.7,
     core2Stat: 'dta',
     core2Max: 12,
-    flavorTextJa: '2発限定の瞬間最大打撃力。近接戦の切り札として知られる水平二連散弾銃。',
-    flavorTextEn: 'Two shells of maximum point-blank punch—a legendary close-quarters trump card.',
   },
   // LMGs
   {
@@ -1855,8 +1639,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'chc', value: 10 },
       { stat: 'weapon_handling', value: 15 },
     ],
-    flavorTextJa: '「致命的なエラーが発生しました。ターゲットのシステムは応答を停止しています」',
-    flavorTextEn: '"A fatal error has occurred. Target systems are no longer responding."',
   },
   {
     id: 'pestilence',
@@ -1874,8 +1656,6 @@ export const WEAPONS: WeaponDefinition[] = [
     exoticTalentNameEn: 'Plague of the Outcasts',
     exoticTalentDescJa: '命中ごとに武器ダメ基準の継続ダメージを最大50スタック蓄積。倒すと25m以内の敵へ伝播。',
     exoticModBonuses: [{ stat: 'weapon_handling', value: 10 }],
-    flavorTextJa: '「疫病は一人の死で終わらない。周囲のすべてを蝕み尽くすまで広がり続ける」',
-    flavorTextEn: '"The plague never ends with one victim—it spreads until nothing around remains standing."',
   },
   {
     id: 'gr9',
@@ -1889,8 +1669,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 4.3,
     core2Stat: 'dtooc',
     core2Max: 12,
-    flavorTextJa: '200発ベルト給弾の制圧用軽機関銃。極めて素直な弾道で長時間の継続射撃を支える。',
-    flavorTextEn: 'A 200-round belt-fed LMG with remarkably tame recoil built for prolonged suppressive fire.',
   },
   {
     id: 'bullet_king',
@@ -1911,8 +1689,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'chc', value: 5 },
       { stat: 'weapon_handling', value: 15 },
     ],
-    flavorTextJa: '「タイムズスクエアに響き続けた伝説の銃声。王の弾倉が空になることは二度とない」',
-    flavorTextEn: '"The legendary gunfire echoing across Times Square—the King\'s magazine never runs dry."',
   },
   {
     id: 'iron_lung',
@@ -1933,8 +1709,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'chc', value: 15 },
       { stat: 'chd', value: 30 },
     ],
-    flavorTextJa: '「放火魔に酸素を与えれば、戦場は瞬く間に灼熱の炉へと変貌する」',
-    flavorTextEn: '"Feed oxygen to an arsonist and the battlefield turns into a roaring furnace in seconds."',
   },
   // Additional Exotic LMGs
   {
@@ -1957,8 +1731,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'reload_speed', value: 15 },
       { stat: 'rate_of_fire', value: 10 },
     ],
-    flavorTextJa: '「めまいのするような弾幕で頭を上げさせず、部隊全員へ圧倒的な火力支援を届ける」',
-    flavorTextEn: '"A dizzying hail of bullets keeps enemy heads down while boosting the entire squad\'s fire."',
   },
   {
     id: 'pakhan',
@@ -1980,8 +1752,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'chc', value: 15 },
       { stat: 'weapon_handling', value: 15 },
     ],
-    flavorTextJa: '「冬のニューヨークから蘇った暴君。倒せば倒すほど、次の弾倉は止められなくなる」',
-    flavorTextEn: '"A winter tyrant reborn from New York—every kill makes the next magazine even more unstoppable."',
   },
   {
     id: 'big_alejandro',
@@ -1999,8 +1769,6 @@ export const WEAPONS: WeaponDefinition[] = [
     exoticTalentNameEn: 'Cover Shooter',
     exoticTalentDescJa: '10周年記念復刻・Y8S4強化。カバー中に撃った弾1発ごとに武器ダメージ+1%（最大+100%、15秒持続、カバー中キルで更新）。1000 RPMの超連射LMG。',
     exoticModBonuses: [{ stat: 'chc', value: 15 }],
-    flavorTextJa: '「1000 RPMの嵐が再び蘇る。遮蔽物に腰を据えた瞬間、前方のすべてが灰燼と化す」',
-    flavorTextEn: '"The 1000 RPM storm returns. Brace behind cover and reduce everything ahead to ash."',
   },
   // Additional Named LMGs
   {
@@ -2016,8 +1784,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dtooc',
     core2Max: 12,
     fixedTalentId: 'perfect_head_scratcher',
-    flavorTextJa: '「混乱は明確な理解への第一歩」',
-    flavorTextEn: '"Confusion is the first step toward clarity."',
   },
   {
     id: 'carnage',
@@ -2032,8 +1798,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dtooc',
     core2Max: 12,
     fixedTalentId: 'perfect_sadist',
-    flavorTextJa: '「オンゴーイングディレクティブとの最凶コンビ。出血する敵を850 RPMで切り刻む」',
-    flavorTextEn: '"The deadliest partner for Ongoing Directive—shredding bleeding targets at 850 RPM."',
   },
   {
     id: 'gearshift',
@@ -2048,8 +1812,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dtooc',
     core2Max: 12,
     fixedTalentId: 'perfect_measured',
-    flavorTextJa: '「時にはギアを上げていく必要がある！」',
-    flavorTextEn: '"Sometimes you just need to shift into a higher gear!"',
   },
   {
     id: 'good_times',
@@ -2064,8 +1826,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dtooc',
     core2Max: 12,
     fixedTalentId: 'perfect_fast_hands',
-    flavorTextJa: '「重いベルト給弾の弱点をクリティカルで吹き飛ばす。楽しい時間は止まらない」',
-    flavorTextEn: '"Critical hits erase the belt-fed reload penalty—never let the good times stop."',
   },
   {
     id: 'cricket',
@@ -2080,8 +1840,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dtooc',
     core2Max: 12,
     fixedTalentId: 'perfect_precision_strike',
-    flavorTextJa: '「遠方で仕留めて勢いを溜め、近距離へ踏み込んだ瞬間に200発の猛攻を放つ」',
-    flavorTextEn: '"Build momentum from afar, then step in close to unleash a 200-round onslaught."',
   },
   {
     id: 'quiet_roar',
@@ -2096,8 +1854,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dtooc',
     core2Max: 12,
     fixedTalentId: 'perfect_overwhelm',
-    flavorTextJa: '「静かなる咆哮。敵を制圧し続けるほど、200発の弾幕は重厚な破壊力を帯びる」',
-    flavorTextEn: '"A quiet roar—the longer you suppress the enemy, the heavier each 200-round volley hits."',
   },
   {
     id: 'stinger_lmg',
@@ -2112,8 +1868,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dtooc',
     core2Max: 12,
     fixedTalentId: 'swift',
-    flavorTextJa: '「遮蔽物から遮蔽物へ飛び移るたび、鋭い針のごとき火力が解き放たれる」',
-    flavorTextEn: '"Every cover-to-cover sprint unleashes a razor-sharp sting of amplified firepower."',
   },
   {
     id: 'sleipnir',
@@ -2128,8 +1882,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dtooc',
     core2Max: 12,
     fixedTalentId: 'perfect_frenzy',
-    flavorTextJa: '「北欧神話の八本脚の駿馬。空からの装填後、圧倒的連射速度で戦場を疾駆する」',
-    flavorTextEn: '"Odin\'s eight-legged steed—reloading from empty unleashes blistering rate of fire across the field."',
   },
   {
     id: 'tabula_rasa',
@@ -2144,8 +1896,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dtooc',
     core2Max: 12,
     fixedTalentId: 'perfect_steady_handed',
-    flavorTextJa: '「白紙の状態から描き直す精密制圧。75命中で弾倉が尽きることなく自動補充される」',
-    flavorTextEn: '"A clean slate of precision suppression—75 hits refill the belt without ever pausing."',
   },
   {
     id: 'dare',
@@ -2160,8 +1910,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dtooc',
     core2Max: 12,
     fixedTalentId: 'perfect_flatline',
-    flavorTextJa: '「パルスで捉えた敵集団を200発のレーザー弾幕で一掃する」',
-    flavorTextEn: '"Erase pulsed enemy formations beneath a 200-round laser stream."',
   },
   {
     id: 'new_reliable',
@@ -2176,8 +1924,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dtooc',
     core2Max: 12,
     fixedTalentId: 'perfect_optimized',
-    flavorTextJa: '「武器ハンドリング+40%。AR並みの軽快さで扱える最も頼れる新定番RPK-74」',
-    flavorTextEn: '"+40% Weapon Handling—the most dependable RPK-74 on the field, handling like an assault rifle."',
   },
   {
     id: 'big_show',
@@ -2192,8 +1938,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dtooc',
     core2Max: 12,
     fixedTalentId: 'perfect_thunder_strike',
-    flavorTextJa: '「感電した標的を800 RPMの銃撃で吹き飛ばす、戦場一番の派手なショー」',
-    flavorTextEn: '"Blast shocked targets apart at 800 RPM in the flashiest show on the battlefield."',
   },
   {
     id: 'black_friday',
@@ -2208,8 +1952,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dtooc',
     core2Max: 12,
     fixedTalentId: 'perfect_unhinged',
-    flavorTextJa: '「すべてが始まった暗黒の金曜日。暴れる反動を抑え込めば+22%の破壊力を得る」',
-    flavorTextEn: '"Named for the dark day it all began—tame its roar to claim +22% crushing firepower."',
   },
   {
     id: 'bell_ringer',
@@ -2223,8 +1965,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 3.1,
     core2Stat: 'dtooc',
     core2Max: 12,
-    flavorTextJa: '「撃つたびにジングルベルが鳴り響くウィンター特別仕様MG5（タレント自由）」',
-    flavorTextEn: '"A festive winter MG5 chiming jingle bells with every trigger pull, featuring an open talent slot."',
   },
   {
     id: 'headline_grabber',
@@ -2239,8 +1979,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dtooc',
     core2Max: 12,
     fixedTalentId: 'perfect_strained',
-    flavorTextJa: '「自分がニュースになれる時になぜニュースを読んで時間を無駄にするの？」— リード',
-    flavorTextEn: '"Why waste time reading the news when you can be the news?" — Reid',
   },
   {
     id: 'rusty',
@@ -2255,8 +1993,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dtooc',
     core2Max: 12,
     fixedTalentId: 'perfect_pressure_point',
-    flavorTextJa: '「錆びた外装に油断するな。状態異常の敵へ確実に致命打を叩き込む」',
-    flavorTextEn: '"Don\'t let the weathered finish fool you—it punches lethal blows into status-afflicted foes."',
   },
   // Additional High-End LMGs
   {
@@ -2271,8 +2007,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 3.6,
     core2Stat: 'dtooc',
     core2Max: 12,
-    flavorTextJa: '850 RPMの高連射で敵を圧倒するイスラエル製ベルト給弾軽機関銃。',
-    flavorTextEn: 'An Israeli belt-fed light machine gun overwhelming targets at a fierce 850 RPM.',
   },
   {
     id: 'infantry_mg5',
@@ -2286,8 +2020,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 3.1,
     core2Stat: 'dtooc',
     core2Max: 12,
-    flavorTextJa: '高いバーストDPSと素早いリロードを誇る800 RPM軽機関銃。',
-    flavorTextEn: 'An 800 RPM light machine gun combining fierce burst DPS with quick reloads.',
   },
   {
     id: 'm249_b',
@@ -2301,8 +2033,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 4.4,
     core2Stat: 'dtooc',
     core2Max: 12,
-    flavorTextJa: '米軍標準の分隊支援火器。安定した弾道と100発ボックスマガジンで戦線を支える。',
-    flavorTextEn: 'Standard-issue squad automatic weapon anchoring firefights with a steady 100-round box.',
   },
   {
     id: 'military_m60_e4',
@@ -2316,8 +2046,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 4.8,
     core2Stat: 'dtooc',
     core2Max: 12,
-    flavorTextJa: '7.62mm弾の重厚な一発で敵の遮蔽物を粉砕する伝統の汎用機関銃。',
-    flavorTextEn: 'A storied 7.62mm general-purpose machine gun pulverizing cover with heavy rounds.',
   },
   {
     id: 'classic_rpk74',
@@ -2331,8 +2059,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.4,
     core2Stat: 'dtooc',
     core2Max: 12,
-    flavorTextJa: 'AR感覚で高速リロードが可能なマガジン給弾式軽機関銃。',
-    flavorTextEn: 'A magazine-fed light machine gun offering brisk, assault-rifle-speed reloads.',
   },
   {
     id: 'custom_l86_a2',
@@ -2346,8 +2072,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.3,
     core2Stat: 'dtooc',
     core2Max: 12,
-    flavorTextJa: '高い精度と短い装填時間を備えた英国製ブルパップ軽支援火器。',
-    flavorTextEn: 'A British bullpup light support weapon pairing crisp accuracy with swift reloads.',
   },
   {
     id: 'stoner_lamg',
@@ -2361,8 +2085,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 4.1,
     core2Stat: 'dtooc',
     core2Max: 12,
-    flavorTextJa: '標準200発の大容量と驚くほど穏やかな反動制御を誇る軽量機関銃。',
-    flavorTextEn: 'A lightweight machine gun boasting a 200-round capacity and remarkably gentle recoil.',
   },
   {
     id: 'military_mk46',
@@ -2376,8 +2098,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 4.5,
     core2Stat: 'dtooc',
     core2Max: 12,
-    flavorTextJa: '特殊部隊向けに軽量化されたM249の派生モデル。',
-    flavorTextEn: 'A streamlined, special-operations variant of the battle-tested M249.',
   },
   // Rifles
   {
@@ -2392,8 +2112,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.2,
     core2Stat: 'chd',
     core2Max: 34,
-    flavorTextJa: '時代を超えて愛される大口径セミオートライフル。確かな一発の重みで中遠距離を支配する。',
-    flavorTextEn: 'A timeless heavy-caliber semi-auto rifle commanding mid-to-long-range fights with every shot.',
   },
   {
     id: 'diamondback',
@@ -2411,8 +2129,6 @@ export const WEAPONS: WeaponDefinition[] = [
     exoticTalentNameEn: 'Agonizing Bite',
     exoticTalentDescJa: 'マーク敵への命中が確定クリティカル＆20%増幅。5秒間全射撃が確定クリティカル化。',
     exoticModBonuses: [{ stat: 'chd', value: 30 }],
-    flavorTextJa: '「背に菱形の紋様を刻むガラガラヘビは、狙いを定めた獲物を決して逃さない」',
-    flavorTextEn: '"The rattlesnake bearing diamonds on its back never misses the prey it marks."',
   },
   {
     id: 'ravenous',
@@ -2434,8 +2150,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'chd', value: 5 },
       { stat: 'reload_speed', value: 10 },
     ],
-    flavorTextJa: '「オーディンに付き従う二頭の狼『ゲリ』と『フレキ』──貪欲なる双頭はあらゆる防壁を喰らい尽くす」',
-    flavorTextEn: '"Geri and Freki, the twin wolves of Odin—their ravenous bite devours every barrier."',
   },
   {
     id: 'doctor_home',
@@ -2453,8 +2167,6 @@ export const WEAPONS: WeaponDefinition[] = [
     exoticTalentNameEn: 'Doctor Home',
     exoticTalentDescJa: 'Y8S3.2/Y8S4強化。マーク敵を倒すと味方全員へ修復量50%のアーマー修復キットを付与。',
     exoticModBonuses: [{ stat: 'weapon_handling', value: 15 }],
-    flavorTextJa: '「往診の時間だ。標的を片付ければ、仲間たちの傷は自ずと癒える」',
-    flavorTextEn: '"Time for a house call. Drop the target and watch your squad\'s wounds mend on their own."',
   },
   // Additional Exotic Rifles
   {
@@ -2477,8 +2189,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'weapon_handling', value: 10 },
       { stat: 'reload_speed', value: 10 },
     ],
-    flavorTextJa: '「職人の価値は道具で決まる」',
-    flavorTextEn: '"A craftsman is only as good as their tools."',
   },
   {
     id: 'bittersweet',
@@ -2499,8 +2209,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'chc', value: 15 },
       { stat: 'hsd', value: 10 },
     ],
-    flavorTextJa: '「最高のダブルエッジ」── 敵を撃ち抜く痛みを、仲間を癒やす甘美な力へと転換する。',
-    flavorTextEn: '"The finest double edge—turning the sting dealt to enemies into sweet restoration for allies."',
   },
   {
     id: 'vindicator',
@@ -2521,8 +2229,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'chc', value: 15 },
       { stat: 'weapon_handling', value: 15 },
     ],
-    flavorTextJa: '「オルティス戦術AIが導き出す唯一の弱点。指示通りに撃てば圧倒的な破壊力が約束される」',
-    flavorTextEn: '"Ortiz tactical AI isolates the single fatal weakpoint—follow its lead for devastating damage."',
   },
   {
     id: 'merciless',
@@ -2544,8 +2250,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'weapon_handling', value: 15 },
       { stat: 'reload_speed', value: 10 },
     ],
-    flavorTextJa: '「慈悲なき二連撃。雷管を積み上げた先に待つのは、すべてを吹き飛ばす爆炎のみ」',
-    flavorTextEn: '"A merciless binary volley—stack primers until the whole target erupts in flame."',
   },
   {
     id: 'ruthless',
@@ -2567,8 +2271,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'weapon_handling', value: 15 },
       { stat: 'reload_speed', value: 10 },
     ],
-    flavorTextJa: '「無慈悲な装飾を纏った二連雷管ライフル。戦場に容赦という言葉は存在しない」',
-    flavorTextEn: '"An ornate twin-primer rifle built on one rule: show zero mercy on the battlefield."',
   },
   // Additional Named Rifles
   {
@@ -2584,8 +2286,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'chd',
     core2Max: 34,
     fixedTalentId: 'perfect_rifleman',
-    flavorTextJa: '「芸術家の筆のごとく、正確なヘッドショットを重ねるたびに火力は完成へ近づく」',
-    flavorTextEn: '"Like a master\'s brushstroke, every precise headshot brings your firepower closer to perfection."',
   },
   {
     id: 'achilles',
@@ -2600,8 +2300,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'chd',
     core2Max: 34,
     fixedTalentId: 'perfect_soft_spot',
-    flavorTextJa: '「どれほど強固な英雄にも踵の弱点がある。そこを撃ち抜けば15秒間火力が覚醒する」',
-    flavorTextEn: '"Even the mightiest hero has a heel—shatter a weakpoint to awaken 15 seconds of fury."',
   },
   {
     id: 'whisper',
@@ -2616,8 +2314,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'chd',
     core2Max: 34,
     fixedTalentId: 'perfect_behind_you',
-    flavorTextJa: '「背後の囁きに気づいたときにはすでに遅い。死角からの一撃が+25%増幅する」',
-    flavorTextEn: '"By the time you hear the whisper behind you, it\'s already too late—+25% amplified blindside fire."',
   },
   {
     id: 'everlasting_gaze',
@@ -2632,8 +2328,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'chd',
     core2Max: 34,
     fixedTalentId: 'perfect_perpetuation',
-    flavorTextJa: '「永遠の眼差し──ヘッドショット直後に放つ状態異常の威力と持続を+75%引き上げる」',
-    flavorTextEn: '"An everlasting gaze—landing a headshot supercharges your next status effect by +75%."',
   },
   {
     id: 'cooler',
@@ -2648,8 +2342,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'chd',
     core2Max: 34,
     fixedTalentId: 'refreshing',
-    flavorTextJa: '「真夏の戦場に清涼な水流を！ 味方へ撃ち込めば状態異常耐性+50%を届ける水鉄砲」',
-    flavorTextEn: '"Bring a cool splash to summer firefights—drench allies with +50% Hazard Protection."',
   },
   {
     id: 'the_claw',
@@ -2664,8 +2356,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'chd',
     core2Max: 34,
     fixedTalentId: 'perfect_precision_strike',
-    flavorTextJa: '「最初のヒットは無料だよ」— ソルト',
-    flavorTextEn: '"The first hit is always free." — Salt',
   },
   {
     id: 'surge',
@@ -2680,8 +2370,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'chd',
     core2Max: 34,
     fixedTalentId: 'perfect_spike',
-    flavorTextJa: '「急上昇する電圧のように、ヘッドショット一発でスキルダメージを+25%押し上げる」',
-    flavorTextEn: '"Like a sudden voltage spike, a single headshot jolts skill damage up by +25%."',
   },
   {
     id: 'stage_left',
@@ -2696,8 +2384,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'chd',
     core2Max: 34,
     fixedTalentId: 'perfect_sledgehammer',
-    flavorTextJa: '「舞台袖から投げ込む一発のグレネードが、敵の装甲を紙同然へと変える」',
-    flavorTextEn: '"One grenade tossed from stage left turns heavy enemy armor into tissue paper."',
   },
   {
     id: 'teapot',
@@ -2712,8 +2398,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'chd',
     core2Max: 34,
     fixedTalentId: 'perfect_boiling_point',
-    flavorTextJa: '「ミトンの使用を推奨します」── 沸騰した後半マガジンが100%クリティカルへ豹変する。',
-    flavorTextEn: '"Oven mitts recommended." Once boiled, the second half of the magazine turns 100% critical.',
   },
   {
     id: 'trader',
@@ -2728,8 +2412,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'chd',
     core2Max: 34,
     fixedTalentId: 'perfect_back_and_forth',
-    flavorTextJa: '「切り替えろ。撃て。繰り返せ」',
-    flavorTextEn: '"Swap. Shoot. Repeat."',
   },
   {
     id: 'the_virginian',
@@ -2744,8 +2426,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'chd',
     core2Max: 34,
     fixedTalentId: 'perfect_boomerang',
-    flavorTextJa: '「西部開拓の魂を宿す1886レバーアクション。クリティカルで還る弾丸が+50%の重撃となる」',
-    flavorTextEn: '"Frontier spirit forged into an 1886 lever-action—critical hits return rounds with +50% punch."',
   },
   {
     id: 'harmony',
@@ -2760,8 +2440,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'chd',
     core2Max: 34,
     fixedTalentId: 'perfect_in_sync',
-    flavorTextJa: '「銃声とスキルが完全な調和を奏でるとき、双方の出力は+40%へ跳ね上がる」',
-    flavorTextEn: '"When gunfire and skills strike in perfect harmony, both surge +40% higher."',
   },
   {
     id: 'power_spike',
@@ -2776,8 +2454,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'chd',
     core2Max: 34,
     fixedTalentId: 'perfect_technophobia',
-    flavorTextJa: '「Y8S4追加。ブラックタスクの機械兵器とスキルプロキシを一撃で粉砕する1886」',
-    flavorTextEn: '"Built in Y8S4 to shatter Black Tusk robotics and skill proxies in a single 1886 crack."',
   },
   {
     id: 'bakers_dozen',
@@ -2792,8 +2468,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'chd',
     core2Max: 34,
     fixedTalentId: 'perfect_lucky_shot',
-    flavorTextJa: '「パン屋の1ダース（13発）──外した弾はすべて手元へ戻る、安心と信頼のM1A」',
-    flavorTextEn: '"A baker\'s dozen—every missed shot returns straight to the magazine on this trusty M1A."',
   },
   {
     id: 'brain_break',
@@ -2808,8 +2482,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'chd',
     core2Max: 34,
     fixedTalentId: 'perfect_head_scratcher',
-    flavorTextJa: '「説明させてくれ」── 混乱した標的へ+35%の増幅ダメージを叩き込むアーバンMDR。',
-    flavorTextEn: '"Let me explain." An Urban MDR hammering disoriented targets with +35% amplified damage.',
   },
   {
     id: 'lichtenberg',
@@ -2824,8 +2496,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'chd',
     core2Max: 34,
     fixedTalentId: 'run_and_gun',
-    flavorTextJa: '「スピードと威力は雷並み」── 移動とヘッドショットで雷撃を蓄えるクラシックM1A。',
-    flavorTextEn: '"Fast and fierce as lightning." A Classic M1A charging bolts through movement and headshots.',
   },
   // Additional High-End Rifles
   {
@@ -2840,8 +2510,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.5,
     core2Stat: 'chd',
     core2Max: 34,
-    flavorTextJa: 'ヘッドハンター・ディターミネーション運用で無類の単発火力を誇るレバーアクションライフル。',
-    flavorTextEn: 'A hard-hitting lever-action rifle prized for massive single-shot Headhunter and Determined builds.',
   },
   {
     id: 'm1a_cqb',
@@ -2855,8 +2523,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.1,
     core2Stat: 'chd',
     core2Max: 34,
-    flavorTextJa: '近中距離戦向けに短縮化された高速連射M1A。全ライフル屈指のバーストDPSを誇る。',
-    flavorTextEn: 'A shortened, rapid-firing M1A delivering some of the highest burst DPS in the rifle class.',
   },
   {
     id: 'socom_m1a',
@@ -2870,8 +2536,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.1,
     core2Stat: 'chd',
     core2Max: 34,
-    flavorTextJa: 'フルレールと20発マガジンを備えた特殊部隊仕様のタクティカルM1A。',
-    flavorTextEn: 'A railed special-operations tactical M1A outfitted with a 20-round magazine.',
   },
   {
     id: 'urban_mdr',
@@ -2885,8 +2549,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.0,
     core2Stat: 'chd',
     core2Max: 34,
-    flavorTextJa: '高いヘッドショット倍率と俊敏な連射力を備えたブルパップ式セミオートライフル。',
-    flavorTextEn: 'A crisp bullpup semi-auto rifle offering high headshot scaling and snappy fire rate.',
   },
   {
     id: 'sig_716',
@@ -2900,8 +2562,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.1,
     core2Stat: 'chd',
     core2Max: 34,
-    flavorTextJa: '素直なリコイルと高い精度で連続ヘッドショットを狙いやすい7.62mmライフル。',
-    flavorTextEn: 'A 7.62mm rifle with smooth recoil and crisp accuracy for chaining headshots.',
   },
   {
     id: 'military_mk17',
@@ -2915,8 +2575,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.2,
     core2Stat: 'chd',
     core2Max: 34,
-    flavorTextJa: '中長距離の精密制圧に適した大口径SCAR-H系バトルライフル。',
-    flavorTextEn: 'A heavy-caliber SCAR-H battle rifle tailored for disciplined mid-to-long-range precision.',
   },
   {
     id: 'acr_ss',
@@ -2930,8 +2588,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.0,
     core2Stat: 'chd',
     core2Max: 34,
-    flavorTextJa: '420 RPMの軽快な連射と30発マガジンでAR感覚の取り回しを実現するライフル。',
-    flavorTextEn: 'A brisk 420 RPM, 30-round semi-auto rifle that handles nearly like an assault rifle.',
   },
   {
     id: 'lvoa_c',
@@ -2945,8 +2601,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.0,
     core2Stat: 'chd',
     core2Max: 34,
-    flavorTextJa: '低視認作戦用に設計された俊敏なカスタムライフル。',
-    flavorTextEn: 'An agile custom semi-auto rifle built for low-visibility tactical operations.',
   },
   {
     id: 'lightweight_m4',
@@ -2960,8 +2614,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.0,
     core2Stat: 'chd',
     core2Max: 34,
-    flavorTextJa: '軽量化されたレシーバーと360 RPMの連射速度を備えたセミオートM4。',
-    flavorTextEn: 'A streamlined semi-auto M4 pairing a lightened receiver with a lively 360 RPM.',
   },
   {
     id: 'resolute_mk47',
@@ -2975,8 +2627,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.1,
     core2Stat: 'chd',
     core2Max: 34,
-    flavorTextJa: 'AR操作系と7.62×39mm弾の打撃力を融合したハイブリッドライフル。',
-    flavorTextEn: 'A hybrid rifle fusing familiar AR ergonomics with hard-hitting 7.62×39mm punch.',
   },
   {
     id: 'usc_45_acp',
@@ -2990,8 +2640,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.0,
     core2Stat: 'chd',
     core2Max: 34,
-    flavorTextJa: '取り回しに優れた.45口径カービンライフル。',
-    flavorTextEn: 'A nimble .45 caliber carbine rifle built for quick target transitions.',
   },
   {
     id: 'm16a2',
@@ -3005,8 +2653,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.1,
     core2Stat: 'chd',
     core2Max: 34,
-    flavorTextJa: '伝統の3点バースト機構を備えた軍用サービスライフル。',
-    flavorTextEn: 'A traditional military service rifle built around a disciplined three-round burst.',
   },
   {
     id: 'uic15_mod2',
@@ -3020,8 +2666,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.1,
     core2Stat: 'chd',
     core2Max: 34,
-    flavorTextJa: '完全アンビ操作と極めて高い安定性を誇る高精度セミオートライフル。',
-    flavorTextEn: 'An ambidextrous precision semi-auto rifle prized for remarkable shot-to-shot stability.',
   },
   // Marksman Rifles
   {
@@ -3036,8 +2680,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 3.1,
     core2Stat: 'hsd',
     core2Max: 137,
-    flavorTextJa: '「白い死神はスコープすら必要としない。雪原の彼方から静かに標的を仕留める」',
-    flavorTextEn: '"The White Death needs no scope—silently claiming targets from across the snowfield."',
   },
   {
     id: 'sr1',
@@ -3051,8 +2693,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.5,
     core2Stat: 'hsd',
     core2Max: 111,
-    flavorTextJa: '素早いリロードと高い基礎威力を兼ね備えた精密ボルトアクション式マークスマンライフル。',
-    flavorTextEn: 'A precision bolt-action marksman rifle pairing swift reloads with commanding base damage.',
   },
   {
     id: 'nemesis',
@@ -3070,8 +2710,6 @@ export const WEAPONS: WeaponDefinition[] = [
     exoticTalentNameEn: 'Electromagnetic Accelerator',
     exoticTalentDescJa: 'トリガー長押しチャージで単発威力を大幅増幅する最高火力スナイパー。',
     exoticModBonuses: [{ stat: 'hsd', value: 45 }],
-    flavorTextJa: '「監視する者を、誰が監視するのか？」— ブラックタスク特殊部隊 狙撃記録',
-    flavorTextEn: '"Who watches the Watchmen?" — Black Tusk Sniper Dossier',
   },
   {
     id: 'mantis',
@@ -3089,8 +2727,6 @@ export const WEAPONS: WeaponDefinition[] = [
     exoticTalentNameEn: 'In Plain Sight',
     exoticTalentDescJa: '自分を標的にしていない敵へのHS＆弱点ダメ+50%増幅。ヘッドショットキルでデコイCD即リセット。',
     exoticModBonuses: [{ stat: 'hsd', value: 40 }],
-    flavorTextJa: '「蟷螂は気配を消し、獲物が気づかぬ死角から一撃で首を狩る」',
-    flavorTextEn: '"The mantis erases its presence and takes the prey\'s head from an unseen blind spot."',
   },
   // Additional Exotic MMRs
   {
@@ -3113,8 +2749,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'chc', value: 15 },
       { stat: 'weapon_handling', value: 15 },
     ],
-    flavorTextJa: '「下された布告に抗う術はない。連続狙撃の果てに完全なる終止符を打つ」',
-    flavorTextEn: '"None can defy the decree—chained marksman shots bring the engagement to a final end."',
   },
   {
     id: 'sacrum_imperium',
@@ -3135,8 +2769,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'hsd', value: 30 },
       { stat: 'weapon_handling', value: 15 },
     ],
-    flavorTextJa: '「神聖帝国の罠に捕らわれた標的たちは、最初の一人が倒れた瞬間に一斉に炎上する」',
-    flavorTextEn: '"Caught in the Sacred Empire\'s snare, every marked foe erupts in flame when the first falls."',
   },
   {
     id: 'shroud',
@@ -3158,8 +2790,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'reload_speed', value: 20 },
       { stat: 'chd', value: 5 },
     ],
-    flavorTextJa: '「大きければ大きいほど .. 」── 最重要標的を確実に葬るための対ボス狙撃銃。',
-    flavorTextEn: '"The bigger they are..." A dedicated anti-boss sniper rifle built to bury high-value targets.',
   },
   {
     id: 'prima_donna',
@@ -3180,8 +2810,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'hsd', value: 45 },
       { stat: 'weapon_handling', value: 15 },
     ],
-    flavorTextJa: '「我々には敵わない」── 触れさせずに撃ち抜く、攻防一体の気高き主役。',
-    flavorTextEn: '"You can\'t touch us." A regal marksman rifle blending untouchable defense with sharp fire.',
   },
   // Additional Named MMRs
   {
@@ -3197,8 +2825,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'hsd',
     core2Max: 111,
     fixedTalentId: 'perfect_ranger',
-    flavorTextJa: '「距離が開くほどに威力を増す長銃身モデル700。戦場の端から端まで一発で仕留める」',
-    flavorTextEn: '"A long-barreled Model 700 that hits harder with every meter—one shot across the map."',
   },
   {
     id: 'instigator',
@@ -3213,8 +2839,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'hsd',
     core2Max: 111,
     fixedTalentId: 'perfect_soft_spot',
-    flavorTextJa: '「弱点を撃ち抜いた瞬間、+32%の火力ブーストで連鎖破壊の引き金を引く」',
-    flavorTextEn: '"Shatter a weakpoint to ignite a +32% damage surge and trigger a chain of destruction."',
   },
   {
     id: 'commando',
@@ -3229,8 +2853,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'hsd',
     core2Max: 111,
     fixedTalentId: 'perfect_naked',
-    flavorTextJa: '「装甲を剥がした標的に対し、ヘッドショットダメージ+50%で一気に止めを刺すSVD」',
-    flavorTextEn: '"An SVD built to finish armor-broken targets with a +50% Headshot Damage coup de grâce."',
   },
   {
     id: 'scalpel',
@@ -3245,8 +2867,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'hsd',
     core2Max: 111,
     fixedTalentId: 'future_perfection',
-    flavorTextJa: '「外科医のメスのごとく精密な狙撃キルでスキルクラスとオーバーチャージを解放する」',
-    flavorTextEn: '"Surgical marksman kills unlock bonus Skill Tiers and Overcharge with clinical precision."',
   },
   {
     id: 'the_darkness',
@@ -3261,8 +2881,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'hsd',
     core2Max: 111,
     fixedTalentId: 'perfect_eyeless',
-    flavorTextJa: '「光を奪われた標的はただ撃ち抜かれるのを待つしかない」',
-    flavorTextEn: '"Stripped of sight, blinded targets can only wait for the final shot."',
   },
   {
     id: 'designated_hitter',
@@ -3277,8 +2895,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'hsd',
     core2Max: 111,
     fixedTalentId: 'perfect_reformation',
-    flavorTextJa: '「ヘッドショット一発で15秒間スキル修復+80%。ヒーラー必携の支援スナイパー」',
-    flavorTextEn: '"One headshot grants +80% Repair Skills for 15 seconds—a field medic\'s trusted sniper."',
   },
   {
     id: 'handbasket',
@@ -3292,8 +2908,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 3.2,
     core2Stat: 'hsd',
     core2Max: 111,
-    flavorTextJa: '「SVDの外観にボルトアクション級の超高基礎ダメージを宿したイースター限定モデル（タレント自由）」',
-    flavorTextEn: '"An Easter-edition SVD packing bolt-action base damage and an open talent slot."',
   },
   {
     id: 'pinprick',
@@ -3308,8 +2922,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'hsd',
     core2Max: 111,
     fixedTalentId: 'perfect_first_blood',
-    flavorTextJa: '「針の一突きのごとく、装填後の初弾2発がどこへ当たってもヘッドショット判定となる」',
-    flavorTextEn: '"Like a surgical pinprick—the first two shots after reload count as headshots anywhere they land."',
   },
   {
     id: 'brutus',
@@ -3324,8 +2936,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'hsd',
     core2Max: 111,
     fixedTalentId: 'perfect_behind_you',
-    flavorTextJa: '「ブルータス、お前もか──自分を標的にしていない敵の背後から+25%増幅の一撃を放つ」',
-    flavorTextEn: '"Et tu, Brute?" Delivering +25% amplified fire into enemies looking the other way.',
   },
   {
     id: 'relic',
@@ -3340,8 +2950,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'hsd',
     core2Max: 111,
     fixedTalentId: 'perfect_determined',
-    flavorTextJa: '「古の遺物が導く必中の一撃。HSキル後の次弾が確定クリティカルヘッドショットとなる」',
-    flavorTextEn: '"Guided by an ancient relic—each headshot kill guarantees a critical headshot on the next pull."',
   },
   {
     id: 'oh_carol',
@@ -3356,8 +2964,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'hsd',
     core2Max: 137,
     fixedTalentId: 'twinkle_lights',
-    flavorTextJa: '「ヘッドショットダメージ+137%と華やかな花火演出を兼ね備えた冬季限定M44」',
-    flavorTextEn: '"A winter-edition M44 uniting +137% Headshot Damage with celebratory fireworks."',
   },
   {
     id: 'incendiary_mmr',
@@ -3372,8 +2978,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'hsd',
     core2Max: 111,
     fixedTalentId: 'perfect_lucky_shot',
-    flavorTextJa: '「炎の中に何かがある…声だ。私に語り掛けている」— アイリス・サリバン',
-    flavorTextEn: '"There\'s something in the flames... a voice. It\'s speaking to me." — Iris Sullivan',
   },
   // Additional High-End MMRs
   {
@@ -3388,8 +2992,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 3.4,
     core2Stat: 'hsd',
     core2Max: 111,
-    flavorTextJa: '非エキゾチックMMR最高峰の単発基礎ダメージを誇る伝統的ボルトアクション狙撃銃。',
-    flavorTextEn: 'A classic bolt-action sniper boasting the highest non-exotic single-shot base damage.',
   },
   {
     id: 'm700_carbon',
@@ -3403,8 +3005,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.6,
     core2Stat: 'hsd',
     core2Max: 111,
-    flavorTextJa: 'ボックスマガジン一括リロードと全4種MOD対応を両立した万能スナイパー。',
-    flavorTextEn: 'A versatile bolt-action sniper combining box-magazine reloads with full four-slot mod support.',
   },
   {
     id: 'custom_m44',
@@ -3418,8 +3018,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.8,
     core2Stat: 'hsd',
     core2Max: 111,
-    flavorTextJa: '近代化ストックとフルMOD対応を施した高精度ボルトアクション狙撃銃。',
-    flavorTextEn: 'A modernized precision bolt-action rifle equipped with full tactical mod compatibility.',
   },
   {
     id: 'surplus_svd',
@@ -3433,8 +3031,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.6,
     core2Stat: 'hsd',
     core2Max: 111,
-    flavorTextJa: '260 RPMの連射で中遠距離を制圧する東側セミオート狙撃銃の定番。',
-    flavorTextEn: 'An Eastern semi-auto marksman staple suppressing mid-to-long-range lanes at 260 RPM.',
   },
   {
     id: 'g28',
@@ -3448,8 +3044,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.4,
     core2Stat: 'hsd',
     core2Max: 111,
-    flavorTextJa: '高い装弾数と安定した連射精度を兼ね備えたドイツ製指定射手ライフル。',
-    flavorTextEn: 'A German designated marksman rifle combining generous mag capacity with steady follow-up shots.',
   },
   {
     id: 'srs_a1',
@@ -3463,8 +3057,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.5,
     core2Stat: 'hsd',
     core2Max: 111,
-    flavorTextJa: 'ブルパップ設計により優れた取り回しと速い連射間隔を実現した精密狙撃銃。',
-    flavorTextEn: 'A compact bullpup sniper delivering agile handling and crisp bolt cycling.',
   },
   {
     id: 'tactical_308',
@@ -3478,8 +3070,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.4,
     core2Stat: 'hsd',
     core2Max: 111,
-    flavorTextJa: 'ボルトアクション最速クラスの70 RPMを誇る機動力重視のスナイパー。',
-    flavorTextEn: 'A high-mobility bolt-action sniper boasting a class-leading 70 RPM.',
   },
   {
     id: 'socom_mk20_ssr',
@@ -3493,8 +3083,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 2.5,
     core2Stat: 'hsd',
     core2Max: 111,
-    flavorTextJa: '特殊作戦軍の狙撃支援モデル。20発マガジンによる継続的な精密射撃が強み。',
-    flavorTextEn: 'A special-operations sniper support rifle built for sustained 20-round precision fire.',
   },
   // Pistols
   {
@@ -3516,8 +3104,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'chc', value: 10 },
       { stat: 'weapon_handling', value: 15 },
     ],
-    flavorTextJa: '「耳障りな羽音から目を逸らすことはできない。すべての銃口はお前に向けられる」',
-    flavorTextEn: '"Impossible to ignore the whine—every barrel on the field snaps straight toward you."',
   },
   {
     id: 'tdi_kard_custom',
@@ -3531,8 +3117,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 1.5,
     core2Stat: 'skill_tier',
     core2Max: 1,
-    flavorTextJa: '「小さくて扱いやすく、仕事は確実だ」— ジョン・コザック（ゴースト部隊）',
-    flavorTextEn: '"Small, easy to handle, and gets the job done." — John Kozak, Ghost Recon',
   },
   {
     id: 'regulus',
@@ -3550,8 +3134,6 @@ export const WEAPONS: WeaponDefinition[] = [
     exoticTalentNameEn: 'Regicide',
     exoticTalentDescJa: 'ヘッドショットキルで半径5mに武器ダメの400%の爆発＆出血を発生させるレイド産最強リボルバー。',
     exoticModBonuses: [{ stat: 'hsd', value: 20 }],
-    flavorTextJa: '「王殺しの一発。鉄馬の鍛冶場から生まれた大口径リボルバーは、標的ごと周囲を吹き飛ばす」',
-    flavorTextEn: '"The regicide shot. Forged in Iron Horse, this heavy revolver detonates targets and everyone nearby."',
   },
   {
     id: 'busy_little_bee',
@@ -3569,8 +3151,6 @@ export const WEAPONS: WeaponDefinition[] = [
     exoticTalentNameEn: 'Busy Bee',
     exoticTalentDescJa: '異なる敵に命中ごとにスタック（最大10）。他武器へ持ち替えると10秒間、武器ダメージ最大+200%。',
     exoticModBonuses: [{ stat: 'chc', value: 10 }],
-    flavorTextJa: '「働き蜂は休むことなく花から花へ飛び回り、やがて致命的な蜜を持ち帰る」',
-    flavorTextEn: '"The busy bee darts relentlessly from target to target before delivering its lethal sting."',
   },
   {
     id: 'diceros_custom',
@@ -3584,8 +3164,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 1.8,
     core2Stat: 'dtooc',
     core2Max: 10,
-    flavorTextJa: '圧倒的なストッピングパワーを誇る.50口径大型ハンドガン。一発の重みで敵の足を止める。',
-    flavorTextEn: 'A massive .50 caliber handgun with thunderous stopping power that halts chargers cold.',
   },
   // Additional Exotic Pistols
   {
@@ -3607,8 +3185,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'chc', value: 10 },
       { stat: 'chd', value: 10 },
     ],
-    flavorTextJa: '「そのマガジンを捨て、本を読め」── サイドアームへの早撃ちこそ最速の再装填だ。',
-    flavorTextEn: '"Ditch the mag and pick up a book." Drawing your sidearm is the fastest reload in the field.',
   },
   {
     id: 'tempest',
@@ -3629,8 +3205,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'chc', value: 15 },
       { stat: 'weapon_handling', value: 15 },
     ],
-    flavorTextJa: '「セミオート?そんなのは弱点じゃない」── 大盾の後ろから嵐のようなフルオートを浴びせる。',
-    flavorTextEn: '"Semi-auto? That\'s no weakness." Unleashing a full-auto storm from behind a heavy shield.',
   },
   {
     id: 'liberty',
@@ -3653,8 +3227,6 @@ export const WEAPONS: WeaponDefinition[] = [
       { stat: 'weapon_handling', value: 15 },
       { stat: 'rate_of_fire', value: 15 },
     ],
-    flavorTextJa: '「自由か、さもなくば死を──重厚な大口径弾が盾を癒やし、敵の戦線を貫く」',
-    flavorTextEn: '"Give me liberty or give me death—heavy rounds that mend your shield while piercing enemy lines."',
   },
   // Additional Named Pistols (including Sidearm Sawed-off Shotguns)
   {
@@ -3670,8 +3242,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dtooc',
     core2Max: 10,
     fixedTalentId: 'perfect_finisher',
-    flavorTextJa: '「このリボルバーで敵を仕留めて持ち替えれば、15秒間CHC+35%＆CHD+40%が軌道に乗る」',
-    flavorTextEn: '"Claim a kill with this revolver and swap to launch +35% CHC and +40% CHD into orbit."',
   },
   {
     id: 'quickstep',
@@ -3686,8 +3256,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dtooc',
     core2Max: 10,
     fixedTalentId: 'speed_mode',
-    flavorTextJa: '「構えるだけで移動速度+20%。スピードランや戦場移動の切り札となる軽快なM45A1」',
-    flavorTextEn: '"+20% Movement Speed just by drawing it—an agile M45A1 made for speedruns and repositioning."',
   },
   {
     id: 'crooked_strap',
@@ -3702,8 +3270,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dtooc',
     core2Max: 10,
     fixedTalentId: 'perfect_flatline',
-    flavorTextJa: '「闇に骨まで食われてしまったら、銃弾を使うのが情けってものだ」— 歪んだ男',
-    flavorTextEn: '"When the dark\'s eaten you to the bone, a bullet\'s the only mercy left." — The Crooked Man',
   },
   {
     id: 'survivalist_d50',
@@ -3719,8 +3285,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dtooc',
     core2Max: 10,
     fixedTalentId: 'perfect_sadist',
-    flavorTextJa: '「サバイバリスト専用の大口径D50。出血する敵へのダメージが35%増幅する」',
-    flavorTextEn: '"A Survivalist-exclusive .50 caliber D50 amplifying damage against bleeding foes by +35%."',
   },
   {
     id: 'the_harvest',
@@ -3734,8 +3298,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 1.9,
     core2Stat: 'dtooc',
     core2Max: 10,
-    flavorTextJa: '「通常686マグナムを上回る最高峰の基礎ダメージを誇る収穫祭モデル（タレント自由）」',
-    flavorTextEn: '"A harvest-edition revolver surpassing the standard 686 Magnum in raw base damage."',
   },
   {
     id: 'sharpshooter_93r',
@@ -3751,8 +3313,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dtooc',
     core2Max: 10,
     fixedTalentId: 'perfect_unwavering',
-    flavorTextJa: '「シャープシューター専用の3点バースト拳銃。抜刀と同時にハンドリング+400%で敵を薙ぎ払う」',
-    flavorTextEn: '"A Sharpshooter-exclusive burst pistol unleashing +400% Weapon Handling the instant it\'s drawn."',
   },
   {
     id: 'diceros_special',
@@ -3768,8 +3328,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dtooc',
     core2Max: 10,
     fixedTalentId: 'perfect_optimist',
-    flavorTextJa: '「デモリショニスト専用の6連発リボルバー。最後の一発に最大の破壊力を宿す」',
-    flavorTextEn: '"A Demolitionist-exclusive six-shooter packing maximum devastation into its final round."',
   },
   {
     id: 'blackout_hg',
@@ -3784,8 +3342,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dtooc',
     core2Max: 10,
     fixedTalentId: 'perfect_technophobia',
-    flavorTextJa: '「Y8S4追加。敵ドローンやウォーハウンドなどの機械系に対し+50%の増幅ダメージを誇るX-45」',
-    flavorTextEn: '"Introduced in Y8S4—an X-45 dealing +50% amplified damage against drones and Warhounds."',
   },
   {
     id: 'prophet',
@@ -3800,8 +3356,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dtooc',
     core2Max: 10,
     fixedTalentId: 'perfect_determined',
-    flavorTextJa: '「預言者のリボルバー──ヘッドショットキル後の次弾が確定クリティカルヘッドショットとなる」',
-    flavorTextEn: '"The prophet\'s revolver—every headshot kill guarantees a critical headshot on the next shot."',
   },
   {
     id: 'maxim_9',
@@ -3817,8 +3371,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dtooc',
     core2Max: 10,
     fixedTalentId: 'perfect_spike',
-    flavorTextJa: '「テクニシャン専用の消音一体型ピストル。静かなヘッドショットでスキル威力を+25%引き上げる」',
-    flavorTextEn: '"A Technician-exclusive integrally suppressed pistol boosting skill damage by +25% on headshots."',
   },
   {
     id: 'mozambique_special',
@@ -3833,8 +3385,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dtooc',
     core2Max: 10,
     fixedTalentId: 'perfect_breadbasket',
-    flavorTextJa: '「胴体に2発、頭部に1発──モザンビーク・ドリルを体現するM1911カスタム」',
-    flavorTextEn: '"Two to the body, one to the head—a custom M1911 embodying the Mozambique Drill."',
   },
   {
     id: 'lightning_rod',
@@ -3849,8 +3399,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dtooc',
     core2Max: 10,
     fixedTalentId: 'perfect_salvage',
-    flavorTextJa: '「避雷針のごとく撃破の閃光を吸収し、85%の確率でマガジンを瞬時に満たす」',
-    flavorTextEn: '"Channels the flash of every takedown with an 85% chance to refill the magazine instantly."',
   },
   {
     id: 'rabid_d50',
@@ -3865,8 +3413,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dtooc',
     core2Max: 10,
     fixedTalentId: 'foam_at_the_mouth',
-    flavorTextJa: '「致死性と非致死性を同時に持ちうる稀有な武器」',
-    flavorTextEn: '"A rare firearm capable of being lethal and non-lethal at the very same time."',
   },
   {
     id: 'p320_xcompact',
@@ -3882,8 +3428,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dtooc',
     core2Max: 10,
     fixedTalentId: 'perfect_preservation',
-    flavorTextJa: '「ガンナー専用のコンパクト拳銃。キルごとにアーマーを修復し戦線を粘り強く支える」',
-    flavorTextEn: '"A Gunner-exclusive compact sidearm repairing your armor with every kill to hold the line."',
   },
   {
     id: 'backup_boomstick',
@@ -3897,8 +3441,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 1.6,
     core2Stat: 'shotgun_damage',
     core2Max: 17,
-    flavorTextJa: '「サイドアーム枠に装備できる二連ソードオフ。ショットガンダメージ+17%固定の切り札」',
-    flavorTextEn: '"A sawed-off double-barrel for the sidearm slot with a fixed +17% Shotgun Damage trump card."',
   },
   {
     id: 'firestarter_sg',
@@ -3914,8 +3456,6 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Stat: 'dta',
     core2Max: 12,
     fixedTalentId: 'primer_rounds',
-    flavorTextJa: '「ファイアウォール専用のソードオフ。命中した敵の炎上耐性を50%削ぎ落とす」',
-    flavorTextEn: '"A Firewall-exclusive sawed-off stripping 50% Burn Resistance from every target it hits."',
   },
   // Additional High-End Pistols
   {
@@ -3930,8 +3470,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 1.6,
     core2Stat: 'dtooc',
     core2Max: 10,
-    flavorTextJa: '1世紀以上信頼され続ける.45 ACP名拳銃。確かなストッピングパワーを持つ。',
-    flavorTextEn: 'A .45 ACP icon trusted for over a century for dependable close-range stopping power.',
   },
   {
     id: 'kard_45',
@@ -3945,8 +3483,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 1.5,
     core2Stat: 'dtooc',
     core2Max: 10,
-    flavorTextJa: '低反動設計と高威力を兼ね備えた近代的.45口径サイドアーム。',
-    flavorTextEn: 'A modern low-recoil .45 caliber sidearm blending punch with clean handling.',
   },
   {
     id: 'police_686_magnum',
@@ -3960,8 +3496,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 1.9,
     core2Stat: 'dtooc',
     core2Max: 10,
-    flavorTextJa: '大口径リボルバーならではの重厚な一撃。ワンショットピストル運用の定番。',
-    flavorTextEn: 'Heavy magnum revolver stopping power—a staple of one-shot pistol builds.',
   },
   {
     id: 'officers_m9_a1',
@@ -3975,8 +3509,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 1.6,
     core2Stat: 'dtooc',
     core2Max: 10,
-    flavorTextJa: '20発の大容量マガジンと素直な操作性を備えた軍用制式ハンドガン。',
-    flavorTextEn: 'A military service pistol prized for its 20-round magazine and effortless control.',
   },
   {
     id: 'first_wave_pf45',
@@ -3990,8 +3522,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 1.5,
     core2Stat: 'dtooc',
     core2Max: 10,
-    flavorTextJa: '第1波エージェントに支給された高連射・高精度サイドアーム。',
-    flavorTextEn: 'A crisp, rapid-firing sidearm originally issued to First Wave Division agents.',
   },
   {
     id: 'x45_tactical',
@@ -4005,8 +3535,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 1.5,
     core2Stat: 'dtooc',
     core2Max: 10,
-    flavorTextJa: '素早い連射と低リコイルで緊急時の対処に優れるタクティカルピストル。',
-    flavorTextEn: 'A low-recoil, fast-cycling tactical pistol built for rapid emergency defense.',
   },
   {
     id: 'pistol_93r',
@@ -4020,8 +3548,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 1.7,
     core2Stat: 'dtooc',
     core2Max: 10,
-    flavorTextJa: '1100 RPMの3点バースト射撃が可能なマシンピストル。',
-    flavorTextEn: 'A machine pistol unleashing blistering 1100 RPM three-round bursts.',
   },
   {
     id: 'sawed_off_double_barrel',
@@ -4035,8 +3561,6 @@ export const WEAPONS: WeaponDefinition[] = [
     reloadTime: 1.6,
     core2Stat: 'dta',
     core2Max: 12,
-    flavorTextJa: '銃身を短く切り詰めたサイドアーム枠の二連散弾銃。',
-    flavorTextEn: 'A chopped-down double-barrel shotgun tucked right into the sidearm holster.',
   },
 ];
 

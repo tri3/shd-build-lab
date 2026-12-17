@@ -39,10 +39,19 @@ export type StatKey =
   | 'armor_regen_flat'
   | 'armor_regen_pct'
   | 'armor_on_kill_pct'
+  | 'armor_on_kill_flat'
   | 'health_flat'
   | 'health_pct'
   | 'explosive_res'
   | 'hazard_prot'
+  | 'bleed_res'
+  | 'blind_deaf_res'
+  | 'burn_res'
+  | 'disorient_res'
+  | 'disrupt_res'
+  | 'ensnare_res'
+  | 'pulse_res'
+  | 'shock_res'
   | 'pfe'
   | 'incoming_repairs'
   | 'skill_tier'
@@ -66,8 +75,6 @@ export interface BrandDefinition {
   nameEn: string;
   defaultCore: CoreAttributeType;
   bonuses: [StatBonus, StatBonus, StatBonus];
-  flavorTextJa?: string;
-  flavorTextEn?: string;
 }
 
 export interface GearSetDefinition {
@@ -84,8 +91,6 @@ export interface GearSetDefinition {
   chestTalentDescJa: string;
   backpackTalentNameJa: string;
   backpackTalentDescJa: string;
-  flavorTextJa?: string;
-  flavorTextEn?: string;
 }
 
 export interface NamedGearDefinition {
@@ -99,8 +104,6 @@ export interface NamedGearDefinition {
   fixedTalentId?: string;
   extraModSlot?: boolean;
   noteJa?: string;
-  flavorTextJa?: string;
-  flavorTextEn?: string;
 }
 
 export interface ExoticGearDefinition {
@@ -116,8 +119,6 @@ export interface ExoticGearDefinition {
   talentNameEn: string;
   talentDescJa: string;
   passiveBonuses?: StatBonus[];
-  flavorTextJa?: string;
-  flavorTextEn?: string;
 }
 
 export interface GearTalentDefinition {
@@ -149,8 +150,6 @@ export interface WeaponDefinition {
   exoticTalentNameEn?: string;
   exoticTalentDescJa?: string;
   exoticModBonuses?: StatBonus[];
-  flavorTextJa?: string;
-  flavorTextEn?: string;
 }
 
 export interface WeaponTalentDefinition {
@@ -341,14 +340,20 @@ export interface CombatSimulationConfig {
   spotterActive: boolean;
 }
 
+export type PresetCategory = 'red' | 'blue' | 'yellow' | 'fun';
+
 export interface DivisionBuild {
   id: string;
   name: string;
   nameEn?: string;
   description: string;
   descriptionEn?: string;
+  playstyle?: string;
+  playstyleEn?: string;
   author: string;
   updatedAt: string;
+  presetCategory?: PresetCategory;
+  presetTags?: string[];
   specializationId: string;
   grenadeId?: string;
   weapons: Record<WeaponSlot, EquippedWeapon>;

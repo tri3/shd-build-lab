@@ -30,3 +30,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local game-derived icon assets (excluded for public repositories / Web Public Mode)
+/public/icons/

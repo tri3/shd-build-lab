@@ -4,7 +4,7 @@ import { NextResponse } from 'next/server';
 
 export const runtime = 'nodejs';
 
-const CATEGORIES = ['logo', 'specs', 'brands', 'gearsets', 'exotics', 'skills', 'weapons', 'slots', 'augments'];
+const CATEGORIES = ['logo', 'specs', 'brands', 'gearsets', 'exotics', 'skills', 'weapons', 'slots', 'augments', 'talents', 'weapon_talents'];
 const VALID_EXT = new Set(['.png', '.webp', '.svg', '.jpg', '.jpeg']);
 
 export async function GET() {

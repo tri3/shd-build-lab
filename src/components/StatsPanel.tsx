@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Activity,
   AlertTriangle,
@@ -32,7 +32,9 @@ interface Props {
   ogUrl: string;
   onChangeSim: (next: CombatSimulationConfig) => void;
   onUpdateMeta: (
-    patch: Partial<Pick<DivisionBuild, 'description' | 'descriptionEn' | 'author'>>
+    patch: Partial<
+      Pick<DivisionBuild, 'description' | 'descriptionEn' | 'playstyle' | 'playstyleEn' | 'author'>
+    >
   ) => void;
 }
 
@@ -48,6 +50,27 @@ export default function StatsPanel({
 }: Props) {
   const { isEn, t, pick } = useLanguage();
   const [tab, setTab] = useState<TabKey>('dps');
+  const descRef = useRef<HTMLTextAreaElement | null>(null);
+  const playstyleRef = useRef<HTMLTextAreaElement | null>(null);
+
+  const descriptionText = isEn && build.descriptionEn ? build.descriptionEn : build.description;
+  const playstyleText = isEn ? build.playstyleEn ?? build.playstyle ?? '' : build.playstyle ?? '';
+
+  useEffect(() => {
+    if (tab !== 'share') return;
+    const fitAll = () => {
+      const fitHeight = (el: HTMLTextAreaElement | null, minPx: number) => {
+        if (!el) return;
+        el.style.height = 'auto';
+        el.style.height = `${Math.max(minPx, el.scrollHeight + 4)}px`;
+      };
+      fitHeight(descRef.current, 140);
+      fitHeight(playstyleRef.current, 180);
+    };
+    fitAll();
+    window.addEventListener('resize', fitAll);
+    return () => window.removeEventListener('resize', fitAll);
+  }, [tab, descriptionText, playstyleText]);
 
   const strikerSet = calc.activeGearSets.find((g) => g.setId === 'striker' && g.has4pc);
   const hbSet = calc.activeGearSets.find((g) => g.setId === 'heartbreaker' && g.has4pc);
@@ -76,7 +99,17 @@ export default function StatsPanel({
     { key: 'rate_of_fire' },
   ];
 
-  const defenseRows: { label: string; value: string }[] = [
+  const sr = calc.statusResistances;
+  const extraStatusRows: { label: string; value: number; modBonus: number }[] = [
+    { label: t('炎上耐性', 'Burn Resistance'), value: sr.burnRes, modBonus: calc.stats.burn_res },
+    { label: t('ショック耐性', 'Shock Resistance'), value: sr.shockRes, modBonus: calc.stats.shock_res },
+    { label: t('混乱耐性', 'Disorient Resistance'), value: sr.disorientRes, modBonus: calc.stats.disorient_res },
+    { label: t('視覚奪取耐性', 'Blind/Deaf Resistance'), value: sr.blindDeafRes, modBonus: calc.stats.blind_deaf_res },
+    { label: t('トラップ耐性', 'Ensnare Resistance'), value: sr.ensnareRes, modBonus: calc.stats.ensnare_res },
+    { label: t('パルス耐性', 'Pulse Resistance'), value: sr.pulseRes, modBonus: calc.stats.pulse_res },
+  ].filter((r) => r.modBonus > 0);
+
+  const defenseRows: { label: string; value: string; immune?: boolean; subNote?: string }[] = [
     { label: t('トータルアーマー', 'Total Armor'), value: calc.totalArmor.toLocaleString() },
     { label: t('トータルHP', 'Total Health'), value: calc.totalHealth.toLocaleString() },
     { label: t('アーマー自動回復 / 秒', 'Armor Regeneration /s'), value: `${calc.armorRegenPerSec.toLocaleString()}/s` },
@@ -84,7 +117,44 @@ export default function StatsPanel({
       label: t('キル時アーマー回復', 'Armor on Kill'),
       value: `${calc.stats.armor_on_kill_pct.toFixed(0)}% (${calc.armorOnKillAmount.toLocaleString()})`,
     },
-    { label: t('状態異常耐性', 'Hazard Protection'), value: `${calc.stats.hazard_prot.toFixed(1)}%` },
+    {
+      label: t('状態異常耐性 (合計)', 'Hazard Protection (Total)'),
+      value: `${sr.hazardProt.toFixed(1)}%`,
+      immune: sr.hazardProt >= 100,
+    },
+    {
+      label: t('電波妨害耐性', 'Disrupt Resistance'),
+      value: `${sr.disruptRes.toFixed(1)}%`,
+      immune: sr.disruptRes >= 100,
+      subNote:
+        sr.disruptModBonus > 0
+          ? t(
+              `状態異常 ${sr.hazardProt.toFixed(0)}% + MOD ${sr.disruptModBonus.toFixed(0)}%`,
+              `HazPro ${sr.hazardProt.toFixed(0)}% + Mod ${sr.disruptModBonus.toFixed(0)}%`
+            )
+          : undefined,
+    },
+    {
+      label: t('出血耐性', 'Bleed Resistance'),
+      value: `${sr.bleedRes.toFixed(1)}%`,
+      immune: sr.bleedRes >= 100,
+      subNote:
+        sr.bleedModBonus > 0
+          ? t(
+              `状態異常 ${sr.hazardProt.toFixed(0)}% + MOD ${sr.bleedModBonus.toFixed(0)}%`,
+              `HazPro ${sr.hazardProt.toFixed(0)}% + Mod ${sr.bleedModBonus.toFixed(0)}%`
+            )
+          : undefined,
+    },
+    ...extraStatusRows.map((r) => ({
+      label: r.label,
+      value: `${r.value.toFixed(1)}%`,
+      immune: r.value >= 100,
+      subNote: t(
+        `状態異常 ${sr.hazardProt.toFixed(0)}% + MOD ${r.modBonus.toFixed(0)}%`,
+        `HazPro ${sr.hazardProt.toFixed(0)}% + Mod ${r.modBonus.toFixed(0)}%`
+      ),
+    })),
     { label: t('爆薬耐性', 'Explosive Resistance'), value: `${calc.stats.explosive_res.toFixed(1)}%` },
     { label: t('エリート防御 (PFE)', 'Protection from Elites'), value: `${calc.stats.pfe.toFixed(1)}%` },
     { label: t('回復量増加', 'Incoming Repairs'), value: `${calc.stats.incoming_repairs.toFixed(1)}%` },
@@ -748,11 +818,68 @@ export default function StatsPanel({
               </div>
               <div className="divide-y divide-slate-800/70 text-xs">
                 {defenseRows.map((row) => (
-                  <div key={row.label} className="flex items-center justify-between py-1.5">
-                    <span className="text-slate-300">{row.label}</span>
-                    <span className="font-mono-num font-semibold text-white">{row.value}</span>
+                  <div key={row.label} className="flex items-center justify-between gap-2 py-1.5">
+                    <div className="min-w-0">
+                      <span className="text-slate-300">{row.label}</span>
+                      {row.subNote && (
+                        <span className="ml-1.5 text-[10px] text-slate-500">({row.subNote})</span>
+                      )}
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      {row.immune && (
+                        <span className="rounded border border-emerald-500/45 bg-emerald-500/15 px-1.5 py-0.2 text-[9.5px] font-bold text-emerald-300">
+                          {t('完全無効', 'IMMUNE')}
+                        </span>
+                      )}
+                      <span className="font-mono-num font-semibold text-white">{row.value}</span>
+                    </div>
                   </div>
                 ))}
+              </div>
+
+              {/* Hazard Protection Total Breakdown */}
+              <div className="mt-2.5 rounded-md border border-sky-500/20 bg-slate-900/75 p-2.5">
+                <div className="mb-1.5 flex items-center justify-between text-[11px] font-bold text-sky-300">
+                  <span>{t('状態異常耐性 合計内訳', 'Hazard Protection Breakdown')}</span>
+                  <span className="font-mono-num text-white">
+                    {t(`計 ${sr.hazardProt.toFixed(1)}%`, `Total ${sr.hazardProt.toFixed(1)}%`)}
+                  </span>
+                </div>
+                {sr.hazardBreakdown.length > 0 ? (
+                  <div className="space-y-1 text-[10.5px]">
+                    {sr.hazardBreakdown.map((item, i) => (
+                      <div
+                        key={`${item.sourceEn}-${i}`}
+                        className="flex items-center justify-between text-slate-300"
+                      >
+                        <span className="truncate pr-2">{pick(item.sourceJa, item.sourceEn)}</span>
+                        <span className="font-mono-num shrink-0 font-semibold text-sky-200">
+                          +{item.value.toFixed(1)}%
+                        </span>
+                      </div>
+                    ))}
+                    {sr.disruptModBonus > 0 && (
+                      <div className="flex items-center justify-between border-t border-slate-800 pt-1 text-cyan-300">
+                        <span>{t('+ 電波妨害耐性MOD', '+ Disrupt Resistance Mods')}</span>
+                        <span className="font-mono-num shrink-0 font-semibold">
+                          +{sr.disruptModBonus.toFixed(1)}% → {sr.disruptRes.toFixed(1)}%
+                        </span>
+                      </div>
+                    )}
+                    {sr.bleedModBonus > 0 && (
+                      <div className="flex items-center justify-between border-t border-slate-800 pt-1 text-rose-300">
+                        <span>{t('+ 出血耐性MOD', '+ Bleed Resistance Mods')}</span>
+                        <span className="font-mono-num shrink-0 font-semibold">
+                          +{sr.bleedModBonus.toFixed(1)}% → {sr.bleedRes.toFixed(1)}%
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <div className="text-[10.5px] text-slate-500">
+                    {t('状態異常耐性ボーナスなし (0%)', 'No Hazard Protection bonuses (0%)')}
+                  </div>
+                )}
               </div>
             </div>
 
@@ -788,11 +915,12 @@ export default function StatsPanel({
                 className="w-full rounded border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white focus:border-[#ff6b00] focus:outline-none"
               />
               <label className="block pt-1 text-xs font-bold text-slate-300">
-                {t('ビルド解説・運用メモ', 'Build Notes & Playstyle')}
+                {t('ビルド解説・運用メモ', 'Build Overview & Notes')}
               </label>
               <textarea
-                rows={10}
-                value={isEn && build.descriptionEn ? build.descriptionEn : build.description}
+                ref={descRef}
+                rows={6}
+                value={descriptionText}
                 onChange={(e) =>
                   onUpdateMeta(
                     isEn
@@ -801,10 +929,31 @@ export default function StatsPanel({
                   )
                 }
                 placeholder={t(
-                  '立ち回り・入れ替え候補・おすすめのコンテンツなどを記入...',
-                  'Write rotation tips, swap options, recommended content...'
+                  'ビルド構成の意図・入れ替え候補・おすすめのコンテンツなどを記入...',
+                  'Write build overview, swap options, recommended content...'
                 )}
-                className="min-h-[240px] w-full resize-y rounded border border-slate-700 bg-slate-950 p-3 text-xs leading-relaxed text-slate-200 focus:border-[#ff6b00] focus:outline-none"
+                className="min-h-[140px] w-full resize-none overflow-hidden rounded border border-slate-700 bg-slate-950 p-3 text-xs leading-relaxed text-slate-200 focus:border-[#ff6b00] focus:outline-none"
+              />
+
+              <label className="block pt-1.5 text-xs font-bold text-orange-300">
+                {t('ビルドでの立ち回り', 'Combat Playstyle & Rotation')}
+              </label>
+              <textarea
+                ref={playstyleRef}
+                rows={8}
+                value={playstyleText}
+                onChange={(e) =>
+                  onUpdateMeta(
+                    isEn
+                      ? { playstyleEn: e.target.value }
+                      : { playstyle: e.target.value }
+                  )
+                }
+                placeholder={t(
+                  '開幕の動き・バフ維持の手順・スキル回し・立ち位置や注意点などを記入...',
+                  'Write opener, buff upkeep, skill rotation, positioning tips...'
+                )}
+                className="min-h-[180px] w-full resize-none overflow-hidden rounded border border-orange-500/35 bg-slate-950 p-3 text-xs leading-relaxed text-slate-200 focus:border-[#ff6b00] focus:outline-none"
               />
             </div>
 
