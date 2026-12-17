@@ -3,11 +3,14 @@
 import React, { useMemo, useState } from 'react';
 import {
   BookOpen,
+  Bug,
   ChevronDown,
+  ExternalLink,
   FileText,
   HelpCircle,
   Image as ImageIcon,
   KeyRound,
+  MessageSquarePlus,
   Search,
   ShieldCheck,
   Sliders,
@@ -17,12 +20,18 @@ import {
   Youtube,
 } from 'lucide-react';
 import { FAQ_CATEGORIES, FAQ_ITEMS, FaqCategory } from '@/data/faqHelp';
+import {
+  buildGithubBugReportUrl,
+  buildGithubFeatureRequestUrl,
+  GOOGLE_FEEDBACK_FORM_URL,
+} from '@/lib/feedback';
 import { useLanguage } from '@/lib/i18n';
 
 type GuideSection = 'qa' | 'quickstart' | 'text' | 'screenshot' | 'youtube' | 'editor' | 'settings';
 
 interface Props {
   onClose: () => void;
+  bugReportUrl?: string;
   onOpenUnified?: () => void;
   onOpenYoutubeTray?: () => void;
   onOpenTalentBuilder?: () => void;
@@ -30,6 +39,7 @@ interface Props {
 
 export default function UserGuideModal({
   onClose,
+  bugReportUrl,
   onOpenUnified,
   onOpenYoutubeTray,
   onOpenTalentBuilder,
@@ -655,17 +665,51 @@ export default function UserGuideModal({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between border-t border-slate-800 bg-slate-950/90 px-5 py-3">
-          <span className="text-[11px] text-slate-500">
-            {t(
-              'ヒント：各取り込みタブ内の「？」ボタンからも、そのタブ専用の解説をいつでも確認できます。',
-              'Tip: Click the "?" button inside any import tab for context-specific help.'
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-slate-950/90 px-5 py-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href={bugReportUrl || buildGithubBugReportUrl({})}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-rose-500/45 bg-rose-500/12 px-2.5 py-1.5 text-[11px] font-bold text-rose-200 transition hover:border-rose-400 hover:bg-rose-500/20 hover:text-white"
+            >
+              <Bug className="h-3.5 w-3.5 shrink-0 text-rose-400" />
+              <span>{t('不具合報告 (GitHub)', 'Report Bug (GitHub)')}</span>
+              <ExternalLink className="h-3 w-3 shrink-0 opacity-70" />
+            </a>
+            <a
+              href={buildGithubFeatureRequestUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-1.5 text-[11px] font-bold text-amber-200 transition hover:border-amber-400 hover:bg-amber-500/20 hover:text-white"
+            >
+              <MessageSquarePlus className="h-3.5 w-3.5 shrink-0 text-amber-300" />
+              <span>{t('データ修正・要望', 'Data Fix / Request')}</span>
+              <ExternalLink className="h-3 w-3 shrink-0 opacity-70" />
+            </a>
+            {GOOGLE_FEEDBACK_FORM_URL ? (
+              <a
+                href={GOOGLE_FEEDBACK_FORM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-emerald-500/45 bg-emerald-500/12 px-2.5 py-1.5 text-[11px] font-bold text-emerald-200 transition hover:border-emerald-400 hover:bg-emerald-500/20 hover:text-white"
+              >
+                <span>{t('匿名フォーム (アカウント不要)', 'Anonymous Form (No Login)')}</span>
+                <ExternalLink className="h-3 w-3 shrink-0 opacity-70" />
+              </a>
+            ) : (
+              <span
+                className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-800 bg-slate-900/60 px-2.5 py-1.5 text-[10.5px] text-slate-500"
+                title="NEXT_PUBLIC_FEEDBACK_FORM_URL を設定するとGoogleフォームリンクが有効になります"
+              >
+                {t('匿名Googleフォーム（準備中）', 'Anonymous Google Form (Not Configured)')}
+              </span>
             )}
-          </span>
+          </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg bg-slate-800 px-4 py-1.5 text-xs font-bold text-white transition hover:bg-slate-700"
+            className="shrink-0 rounded-lg bg-slate-800 px-4 py-1.5 text-xs font-bold text-white transition hover:bg-slate-700"
           >
             {t('閉じる', 'Close')}
           </button>

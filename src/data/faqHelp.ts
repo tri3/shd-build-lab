@@ -194,4 +194,13 @@ export const FAQ_ITEMS: FaqItem[] = [
     aEn: 'Yes. The app includes the `darkreader-lock` meta tag and client-side editor mounting so Dark Reader will not cause React hydration errors or broken SVG styling.',
     tags: ['Dark Reader', '拡張機能', 'エラー', 'コンソール', 'darkreader', 'error'],
   },
+  {
+    id: 'faq-bug-report',
+    category: 'troubleshoot',
+    qJa: '不具合・計算ミス・装備名の誤りを見つけた場合はどこから報告できますか？',
+    qEn: 'Where can I report bugs, stat errors, or request new features?',
+    aJa: 'ページ最下部のフッターまたはこのヘルプ画面下部の「不具合報告 (GitHub)」「データ修正・要望」ボタンから報告できます。「不具合報告」を押すと現在開いているビルドの共有URLが自動入力された状態でフォームが開きます。匿名Googleフォームが設定されている場合はアカウント不要でも報告可能です。',
+    aEn: 'Use the "Report Bug (GitHub)" or "Data Fix / Request" buttons in the page footer or at the bottom of this modal. "Report Bug" automatically attaches your current build share URL. If an anonymous Google Form is configured, you can also submit without a GitHub account.',
+    tags: ['不具合', 'バグ', '報告', '要望', '修正', 'bug', 'report', 'feedback', 'issue'],
+  },
 ];

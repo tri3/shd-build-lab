@@ -1,0 +1,28 @@
+name: "✨ 装備データ修正・機能要望 / Data Fix & Feature Request"
+description: "固有名詞・数値の修正、新装備・プリセット追加、機能リクエスト / Request item data fixes or new features"
+title: "[Request] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "種別 / Type"
+      options:
+        - "固有名詞・翻訳の修正 / Item Name or Translation Fix"
+        - "ステータス・タレント数値の修正 / Stat or Talent Value Fix"
+        - "新装備・新プリセットの追加要望 / New Item or Preset Request"
+        - "新機能・UI改善の要望 / Feature or UI Improvement"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "詳細内容 / Details"
+      placeholder: "修正箇所の正式名称・正しい数値・追加したい機能などをご記入ください。"
+    validations:
+      required: true
+  - type: input
+    id: reference
+    attributes:
+      label: "参考URL・パッチノート等（任意） / Reference"
+      placeholder: "https://..."

@@ -1,0 +1,53 @@
+name: "🐛 不具合報告 / Bug Report"
+description: "表示崩れ・計算ミス・取り込みエラーなどの不具合を報告します / Report a bug or calculation issue"
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        不具合のご報告ありがとうございます！分かる範囲で構いませんので、以下の項目をご記入ください。
+  - type: dropdown
+    id: category
+    attributes:
+      label: "不具合の箇所 / Area"
+      options:
+        - "装備・武器エディタ / Gear & Weapon Editor"
+        - "DPS・ステータス・耐性計算 / DPS & Stat Calculation"
+        - "テンプレート・プリセット / Templates & Presets"
+        - "総合取り込み（スクショ・テキスト・音声・YouTube） / Unified Import"
+        - "色覚設定読み取り / Colorblind Mode Reading"
+        - "URL共有・OGP画像・保存 / Share URL & OGP"
+        - "その他・UI表示 / Other UI"
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: "発生した不具合の内容 / What happened?"
+      placeholder: "例：〇〇装備に△△MODを装着したとき、耐性が正しく計算されない"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "再現手順 / Steps to reproduce"
+      placeholder: |
+        1. 〇〇プリセットを読み込む
+        2. △△を開く
+        3. ××をクリックする
+  - type: input
+    id: build_url
+    attributes:
+      label: "ビルド共有URL（任意・あると再現が早くなります） / Build Share URL"
+      placeholder: "https://..."
+  - type: input
+    id: environment
+    attributes:
+      label: "使用環境（OS・ブラウザ・色覚設定など） / Environment"
+      placeholder: "例：Windows 11 / Chrome / 色覚設定：2型"
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: "スクリーンショット・コンソールエラー（任意） / Screenshots or logs"
+      description: "画像をここにドラッグ＆ドロップして添付できます。"
