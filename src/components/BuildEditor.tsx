@@ -54,6 +54,7 @@ import {
   getGearDisplayName,
 } from '@/lib/calculator';
 import {
+  APP_VERSION,
   buildGithubBugReportUrl,
   buildGithubFeatureRequestUrl,
   GOOGLE_FEEDBACK_FORM_URL,
@@ -2287,7 +2288,7 @@ export default function BuildEditor({ initialBuild }: Props) {
         <footer className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-4 text-[11px] text-slate-400">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-tactical font-bold tracking-wider text-slate-500 uppercase">
-              SHD BUILD LAB // Y8S4 SPEARFALL
+              SHD BUILD LAB {APP_VERSION} // Y8S4 SPEARFALL
             </span>
             <span className="hidden text-slate-700 sm:inline">•</span>
             <span>
