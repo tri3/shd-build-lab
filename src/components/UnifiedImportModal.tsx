@@ -23,6 +23,12 @@ import { WEAPONS } from '@/data/weapons';
 import { getGearDisplayName } from '@/lib/calculator';
 import { mergeMultimodalBuild } from '@/lib/core/multimodalMerger';
 import { useLanguage } from '@/lib/i18n';
+import {
+  ensureMoonshinePipeline,
+  isMoonshineLoaded,
+  MoonshineMicSession,
+  MoonshineProgressEvent,
+} from '@/lib/asr/moonshineBrowserAsr';
 import { parseTextLocally } from '@/lib/importers/textBuildParser';
 import {
   analyzeDetailScreenshot,
@@ -44,6 +50,7 @@ const API_KEY_STORAGE = 'shd_division2_gemini_api_key_v1';
 
 type ImportTab = 'text' | 'youtube' | 'screenshot';
 type SpeechLang = 'ja-JP' | 'en-US';
+type VoiceEngine = 'browser' | 'moonshine';
 type ScreenMode = 'auto' | 'overview' | 'detail';
 
 interface BrowserSpeechRecognition {
@@ -84,9 +91,14 @@ export default function UnifiedImportModal({
   // Text & Voice tab state
   const [textInput, setTextInput] = useState('');
   const [speechLang, setSpeechLang] = useState<SpeechLang>(lang === 'en' ? 'en-US' : 'ja-JP');
+  const [voiceEngine, setVoiceEngine] = useState<VoiceEngine>('browser');
   const [isRecording, setIsRecording] = useState(false);
+  const [isTranscribing, setIsTranscribing] = useState(false);
+  const [moonshineStatus, setMoonshineStatus] = useState<MoonshineProgressEvent | null>(null);
   const [speechError, setSpeechError] = useState<string | null>(null);
   const recognitionRef = useRef<BrowserSpeechRecognition | null>(null);
+  const moonshineSessionRef = useRef<MoonshineMicSession | null>(null);
+  const moonshineTargetRef = useRef<'text' | 'screenshot' | 'youtube'>('text');
 
   // YouTube tab state
   const [youtubeUrl, setYoutubeUrl] = useState('');
@@ -130,6 +142,7 @@ export default function UnifiedImportModal({
       } catch {
         // Ignore
       }
+      moonshineSessionRef.current?.abort();
     };
   }, []);
 
@@ -154,8 +167,97 @@ export default function UnifiedImportModal({
     }
   };
 
-  const toggleVoiceInput = (target: 'text' | 'screenshot' | 'youtube') => {
+  const appendTranscriptToTarget = (
+    target: 'text' | 'screenshot' | 'youtube',
+    transcript: string
+  ) => {
+    const cleaned = transcript.trim();
+    if (!cleaned) return;
+    if (target === 'text') {
+      setTextInput((prev) => (prev ? `${prev} ${cleaned}` : cleaned));
+      setResult(null);
+    } else if (target === 'screenshot') {
+      setScreenshotNotes((prev) => (prev ? `${prev} ${cleaned}` : cleaned));
+    } else {
+      setYoutubeNotes((prev) => (prev ? `${prev} ${cleaned}` : cleaned));
+    }
+  };
+
+  const toggleVoiceInput = async (target: 'text' | 'screenshot' | 'youtube') => {
     setSpeechError(null);
+
+    if (voiceEngine === 'moonshine') {
+      if (isTranscribing) return;
+      if (isRecording) {
+        setIsRecording(false);
+        setIsTranscribing(true);
+        const session = moonshineSessionRef.current;
+        const activeTarget = moonshineTargetRef.current;
+        moonshineSessionRef.current = null;
+        try {
+          if (session) {
+            const transcript = await session.stopAndTranscribe((ev) => setMoonshineStatus(ev));
+            if (transcript) {
+              appendTranscriptToTarget(activeTarget, transcript);
+            } else {
+              setSpeechError(
+                t(
+                  '音声が検出できませんでした。マイクに近づいてもう一度お試しください。',
+                  'No speech detected. Please speak closer to the mic and try again.'
+                )
+              );
+            }
+          }
+          setMoonshineStatus({
+            phase: 'ready',
+            progress: 100,
+            messageJa: 'Moonshine Tiny (JA) 準備完了',
+            messageEn: 'Moonshine Tiny (JA) ready',
+          });
+        } catch (err) {
+          setSpeechError(
+            err instanceof Error
+              ? err.message
+              : t('Moonshine 音声認識に失敗しました', 'Moonshine transcription failed')
+          );
+          setMoonshineStatus(null);
+        } finally {
+          setIsTranscribing(false);
+        }
+        return;
+      }
+
+      // Start Moonshine recording (and warm up model download in parallel)
+      const session = new MoonshineMicSession();
+      moonshineSessionRef.current = session;
+      moonshineTargetRef.current = target;
+      try {
+        await session.start();
+        setIsRecording(true);
+        if (!isMoonshineLoaded()) {
+          void ensureMoonshinePipeline((ev) => setMoonshineStatus(ev)).catch(() => {
+            // Will be surfaced on stopAndTranscribe if download fails
+          });
+        } else {
+          setMoonshineStatus({
+            phase: 'recording',
+            progress: 100,
+            messageJa: 'Moonshine Tiny (JA) で録音中... 話し終えたら「録音停止」を押してください',
+            messageEn: 'Recording for Moonshine Tiny (JA)... Click Stop when done',
+          });
+        }
+      } catch (err) {
+        moonshineSessionRef.current = null;
+        setIsRecording(false);
+        setSpeechError(
+          err instanceof Error
+            ? err.message
+            : t('マイクの起動に失敗しました。権限を確認してください。', 'Failed to start microphone.')
+        );
+      }
+      return;
+    }
+
     if (isRecording) {
       try {
         recognitionRef.current?.stop();
@@ -196,14 +298,7 @@ export default function UnifiedImportModal({
       }
       if (chunks.length === 0) return;
       const latest = chunks[chunks.length - 1];
-      if (target === 'text') {
-        setTextInput((prev) => (prev ? `${prev} ${latest}` : latest));
-        setResult(null);
-      } else if (target === 'screenshot') {
-        setScreenshotNotes((prev) => (prev ? `${prev} ${latest}` : latest));
-      } else {
-        setYoutubeNotes((prev) => (prev ? `${prev} ${latest}` : latest));
-      }
+      appendTranscriptToTarget(target, latest);
     };
 
     rec.onerror = (ev) => {
@@ -609,41 +704,122 @@ export default function UnifiedImportModal({
                     </div>
                   </>
                 )}
-                <div className="flex items-center gap-2">
-                  <div className="flex items-center rounded-lg border border-slate-700 bg-slate-900 p-0.5 text-[11px] font-bold">
+                <div className="flex flex-wrap items-center gap-2">
+                  <div
+                    className="flex items-center rounded-lg border border-slate-700 bg-slate-900 p-0.5 text-[11px] font-bold"
+                    title={t(
+                      '音声認識エンジンを切り替え（標準マイク / Moonshine Tiny JA ブラウザ内AI）',
+                      'Switch voice recognition engine (Browser Web Speech / Moonshine Tiny JA In-Browser AI)'
+                    )}
+                  >
                     <button
                       type="button"
-                      onClick={() => setSpeechLang('ja-JP')}
-                      className={`rounded px-2 py-0.5 ${
-                        speechLang === 'ja-JP' ? 'bg-[#ff6b00] text-white' : 'text-slate-400'
+                      disabled={isRecording || isTranscribing}
+                      onClick={() => {
+                        setVoiceEngine('browser');
+                        setSpeechError(null);
+                      }}
+                      className={`rounded px-2 py-0.5 transition disabled:opacity-50 ${
+                        voiceEngine === 'browser' ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-slate-200'
                       }`}
                     >
-                      ja-JP
+                      {t('標準マイク', 'Browser')}
                     </button>
                     <button
                       type="button"
-                      onClick={() => setSpeechLang('en-US')}
-                      className={`rounded px-2 py-0.5 ${
-                        speechLang === 'en-US' ? 'bg-[#ff6b00] text-white' : 'text-slate-400'
+                      disabled={isRecording || isTranscribing}
+                      onClick={() => {
+                        setVoiceEngine('moonshine');
+                        setSpeechError(null);
+                      }}
+                      className={`rounded px-2 py-0.5 transition disabled:opacity-50 ${
+                        voiceEngine === 'moonshine'
+                          ? 'bg-cyan-600 text-white'
+                          : 'text-slate-400 hover:text-cyan-200'
                       }`}
                     >
-                      en-US
+                      {t('✨ Moonshine AI (JA)', '✨ Moonshine AI (JA)')}
                     </button>
                   </div>
+
+                  {voiceEngine === 'browser' && (
+                    <div className="flex items-center rounded-lg border border-slate-700 bg-slate-900 p-0.5 text-[11px] font-bold">
+                      <button
+                        type="button"
+                        onClick={() => setSpeechLang('ja-JP')}
+                        className={`rounded px-2 py-0.5 ${
+                          speechLang === 'ja-JP' ? 'bg-[#ff6b00] text-white' : 'text-slate-400'
+                        }`}
+                      >
+                        ja-JP
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSpeechLang('en-US')}
+                        className={`rounded px-2 py-0.5 ${
+                          speechLang === 'en-US' ? 'bg-[#ff6b00] text-white' : 'text-slate-400'
+                        }`}
+                      >
+                        en-US
+                      </button>
+                    </div>
+                  )}
+
                   <button
                     type="button"
-                    onClick={() => toggleVoiceInput('text')}
-                    className={`flex items-center gap-1.5 rounded-lg border px-3 py-1 text-xs font-bold transition ${
+                    disabled={isTranscribing}
+                    onClick={() => void toggleVoiceInput('text')}
+                    className={`flex items-center gap-1.5 rounded-lg border px-3 py-1 text-xs font-bold transition disabled:cursor-wait disabled:opacity-70 ${
                       isRecording
                         ? 'animate-pulse border-red-500 bg-red-500/20 text-red-200'
+                        : voiceEngine === 'moonshine'
+                        ? 'border-cyan-500/60 bg-cyan-500/15 text-cyan-100 hover:border-cyan-400'
                         : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-[#ff6b00]'
                     }`}
                   >
-                    {isRecording ? <MicOff className="h-3.5 w-3.5" /> : <Mic className="h-3.5 w-3.5 text-[#ff6b00]" />}
-                    {isRecording ? t('録音停止', 'Stop Mic') : t('音声入力', 'Voice Input')}
+                    {isTranscribing ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin text-cyan-300" />
+                    ) : isRecording ? (
+                      <MicOff className="h-3.5 w-3.5" />
+                    ) : (
+                      <Mic className="h-3.5 w-3.5 text-[#ff6b00]" />
+                    )}
+                    {isTranscribing
+                      ? t('文字起こし中...', 'Transcribing...')
+                      : isRecording
+                      ? t('録音停止', 'Stop Mic')
+                      : t('音声入力', 'Voice Input')}
                   </button>
                 </div>
               </div>
+
+              {voiceEngine === 'moonshine' && (
+                <div className="rounded-lg border border-cyan-500/35 bg-cyan-950/20 px-3 py-2 text-[11px] text-cyan-100">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-bold text-cyan-300">
+                      {moonshineStatus
+                        ? pick(moonshineStatus.messageJa, moonshineStatus.messageEn)
+                        : t(
+                            'Moonshine Tiny (JA) ブラウザ内AIモード（完全無料・APIキー不要・初回のみ約40MBキャッシュ）',
+                            'Moonshine Tiny (JA) In-Browser AI (Free, no API key, ~40MB cached on first use)'
+                          )}
+                    </span>
+                    {typeof moonshineStatus?.progress === 'number' && moonshineStatus.phase === 'loading' && (
+                      <span className="font-mono-num text-[10px] font-bold text-cyan-200">
+                        {moonshineStatus.progress}%
+                      </span>
+                    )}
+                  </div>
+                  {typeof moonshineStatus?.progress === 'number' && moonshineStatus.phase === 'loading' && (
+                    <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+                      <div
+                        className="h-full bg-cyan-400 transition-all duration-200"
+                        style={{ width: `${moonshineStatus.progress}%` }}
+                      />
+                    </div>
+                  )}
+                </div>
+              )}
 
               <textarea
                 rows={10}
@@ -924,22 +1100,41 @@ export default function UnifiedImportModal({
                   <div className="flex items-center gap-1.5">
                     <button
                       type="button"
-                      onClick={() => setSpeechLang((l) => (l === 'ja-JP' ? 'en-US' : 'ja-JP'))}
-                      className="rounded border border-slate-700 bg-slate-900 px-2 py-0.5 text-[11px] font-bold text-slate-300"
+                      disabled={isRecording || isTranscribing}
+                      onClick={() =>
+                        setVoiceEngine((v) => (v === 'browser' ? 'moonshine' : 'browser'))
+                      }
+                      className={`rounded border px-2 py-0.5 text-[11px] font-bold transition disabled:opacity-50 ${
+                        voiceEngine === 'moonshine'
+                          ? 'border-cyan-500/60 bg-cyan-500/20 text-cyan-200'
+                          : 'border-slate-700 bg-slate-900 text-slate-300'
+                      }`}
+                      title={t('音声認識エンジンを切替', 'Switch voice engine')}
                     >
-                      {speechLang}
+                      {voiceEngine === 'moonshine' ? '✨ Moonshine AI' : speechLang}
                     </button>
                     <button
                       type="button"
-                      onClick={() => toggleVoiceInput('screenshot')}
-                      className={`flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-bold ${
+                      disabled={isTranscribing}
+                      onClick={() => void toggleVoiceInput('screenshot')}
+                      className={`flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-bold disabled:opacity-70 ${
                         isRecording
                           ? 'animate-pulse border-red-500 bg-red-500/20 text-red-200'
                           : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-[#ff6b00]'
                       }`}
                     >
-                      {isRecording ? <MicOff className="h-3.5 w-3.5" /> : <Mic className="h-3.5 w-3.5 text-[#ff6b00]" />}
-                      {isRecording ? t('停止', 'Stop') : t('音声補足', 'Voice Note')}
+                      {isTranscribing ? (
+                        <Loader2 className="h-3.5 w-3.5 animate-spin text-cyan-300" />
+                      ) : isRecording ? (
+                        <MicOff className="h-3.5 w-3.5" />
+                      ) : (
+                        <Mic className="h-3.5 w-3.5 text-[#ff6b00]" />
+                      )}
+                      {isTranscribing
+                        ? t('解析中...', 'Working...')
+                        : isRecording
+                        ? t('停止', 'Stop')
+                        : t('音声補足', 'Voice Note')}
                     </button>
                   </div>
                 </div>
