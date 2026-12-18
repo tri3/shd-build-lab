@@ -55,40 +55,52 @@ function dataUrlToInlinePart(dataUrl: string): { inline_data: { mime_type: strin
 }
 
 async function callGeminiVisionJson<T>(apiKey: string, parts: Record<string, unknown>[]): Promise<T> {
-  const models = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-flash-latest'];
+  const models = [
+    'gemini-flash-latest',
+    'gemini-flash-lite-latest',
+    'gemini-3.5-flash-lite',
+    'gemini-3.8-flash',
+  ];
   let lastErr: Error = new Error('Gemini Vision call failed');
 
   for (const model of models) {
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
       apiKey
     )}`;
-    try {
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts }],
-          generationConfig: { responseMimeType: 'application/json', temperature: 0.1 },
-        }),
-        signal: AbortSignal.timeout(45000),
-      });
-      if (!res.ok) {
-        const errText = await res.text().catch(() => '');
-        lastErr = new Error(`Gemini ${model} (${res.status}): ${errText.slice(0, 180)}`);
-        continue;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts }],
+            generationConfig: { responseMimeType: 'application/json', temperature: 0.1 },
+          }),
+          signal: AbortSignal.timeout(45000),
+        });
+        if (!res.ok) {
+          const errText = await res.text().catch(() => '');
+          lastErr = new Error(`Gemini ${model} (${res.status}): ${errText.slice(0, 180)}`);
+          if (res.status === 503 && attempt === 0) {
+            await new Promise((r) => setTimeout(r, 1500));
+            continue;
+          }
+          break;
+        }
+        const data = (await res.json()) as {
+          candidates?: { content?: { parts?: { text?: string }[] } }[];
+        };
+        const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!text) {
+          lastErr = new Error(`Gemini ${model} returned empty output`);
+          break;
+        }
+        const cleaned = text.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim();
+        return JSON.parse(cleaned) as T;
+      } catch (e) {
+        lastErr = e instanceof Error ? e : new Error(String(e));
+        break;
       }
-      const data = (await res.json()) as {
-        candidates?: { content?: { parts?: { text?: string }[] } }[];
-      };
-      const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (!text) {
-        lastErr = new Error(`Gemini ${model} returned empty output`);
-        continue;
-      }
-      const cleaned = text.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim();
-      return JSON.parse(cleaned) as T;
-    } catch (e) {
-      lastErr = e instanceof Error ? e : new Error(String(e));
     }
   }
   throw lastErr;
