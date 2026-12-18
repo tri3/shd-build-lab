@@ -36,3 +36,6 @@ next-env.d.ts
 
 # local project MCP config (keep tokens/auth private)
 /.agents/mcp_config.json
+
+# local dev short-link cache
+/.shd-local-shares/

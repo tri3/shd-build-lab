@@ -133,6 +133,7 @@ export default function BuildEditor({ initialBuild }: Props) {
   const [showYoutubeModal, setShowYoutubeModal] = useState(false);
   const [showImportHelp, setShowImportHelp] = useState(false);
   const [showUserGuideModal, setShowUserGuideModal] = useState(false);
+  const [isSharingUrl, setIsSharingUrl] = useState(false);
   const presetSelectRef = useRef<HTMLSelectElement | null>(null);
   const lastPresetWheelRef = useRef<number>(0);
   const activeBuildIdRef = useRef<string>(build.id);
@@ -424,14 +425,54 @@ export default function BuildEditor({ initialBuild }: Props) {
   };
 
   const handleCopyShareUrl = async () => {
-    const encoded = encodeBuildToParam(build);
-    const url = `${window.location.origin}${window.location.pathname}?b=${encoded}`;
-    window.history.replaceState(null, '', `?b=${encoded}`);
+    if (isSharingUrl) return;
+    setIsSharingUrl(true);
     try {
-      await navigator.clipboard.writeText(url);
-      showToast(t('共有URLをクリップボードにコピーしました', 'Share URL copied to clipboard'));
-    } catch {
-      showToast(t('アドレスバーのURLを更新しました', 'Address bar URL updated'));
+      const encoded = encodeBuildToParam(build);
+      const origin = window.location.origin;
+      let finalPath = `/?b=${encoded}`;
+      let isShortened = encoded.startsWith('p.');
+
+      if (!encoded.startsWith('p.')) {
+        try {
+          const res = await fetch('/api/share', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ param: encoded }),
+            signal: AbortSignal.timeout(4000),
+          });
+          if (res.ok) {
+            const data = (await res.json()) as { shortPath?: string | null };
+            if (data.shortPath) {
+              finalPath = data.shortPath;
+              isShortened = true;
+            }
+          }
+        } catch {
+          // Graceful fallback to compressed `?b=z2.` URL
+        }
+      }
+
+      const url = `${origin}${finalPath}`;
+      window.history.replaceState(null, '', finalPath);
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast(
+          isShortened
+            ? t(
+                `短縮共有URLをコピーしました (${url})`,
+                `Short share URL copied (${url})`
+              )
+            : t(
+                `圧縮共有URLをコピーしました (${url.length}文字)`,
+                `Compressed share URL copied (${url.length} chars)`
+              )
+        );
+      } catch {
+        showToast(t('アドレスバーのURLを更新しました', 'Address bar URL updated'));
+      }
+    } finally {
+      setIsSharingUrl(false);
     }
   };
 
@@ -829,10 +870,11 @@ export default function BuildEditor({ initialBuild }: Props) {
 
             <button
               onClick={handleCopyShareUrl}
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#ff6b00] px-3 py-1.5 text-xs font-bold text-white shadow-[0_0_16px_rgba(255,107,0,0.28)] transition hover:bg-[#ff8528]"
+              disabled={isSharingUrl}
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#ff6b00] px-3 py-1.5 text-xs font-bold text-white shadow-[0_0_16px_rgba(255,107,0,0.28)] transition hover:bg-[#ff8528] disabled:cursor-wait disabled:opacity-70"
             >
               <Link2 className="h-3.5 w-3.5 shrink-0" />
-              <span>{t('URL共有', 'Share URL')}</span>
+              <span>{isSharingUrl ? t('発行中...', 'Creating...') : t('URL共有', 'Share URL')}</span>
             </button>
 
             <span className="hidden h-4 w-px bg-slate-800 sm:inline-block" aria-hidden="true" />
