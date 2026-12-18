@@ -7,6 +7,14 @@ const SHORT_ID_PATTERN = /^[A-Za-z0-9_-]{6,16}$/;
 const BLOB_PREFIX = 'shares/';
 const LOCAL_STORE_DIR = path.join(process.cwd(), '.shd-local-shares');
 
+type BlobAccess = 'private' | 'public';
+
+function getBlobAccessOrder(): BlobAccess[] {
+  return process.env.BLOB_ACCESS === 'public'
+    ? ['public', 'private']
+    : ['private', 'public'];
+}
+
 function hasVercelBlobConfig(): boolean {
   return Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
 }
@@ -41,17 +49,20 @@ export async function saveShortShare(encodedParam: string): Promise<SaveShortSha
   const id = computeShortShareId(encodedParam);
 
   if (hasVercelBlobConfig()) {
-    try {
-      await put(`${BLOB_PREFIX}${id}.txt`, encodedParam, {
-        access: 'public',
-        addRandomSuffix: false,
-        allowOverwrite: true,
-        contentType: 'text/plain; charset=utf-8',
-      });
-      return { ok: true, id, mode: 'blob' };
-    } catch {
-      return { ok: false, reason: 'storage_error' };
+    for (const access of getBlobAccessOrder()) {
+      try {
+        await put(`${BLOB_PREFIX}${id}.txt`, encodedParam, {
+          access,
+          addRandomSuffix: false,
+          allowOverwrite: true,
+          contentType: 'text/plain; charset=utf-8',
+        });
+        return { ok: true, id, mode: 'blob' };
+      } catch {
+        // Retry with alternate access mode (private <-> public) if store access differs
+      }
     }
+    return { ok: false, reason: 'storage_error' };
   }
 
   if (allowLocalFileFallback()) {
@@ -71,14 +82,18 @@ export async function loadShortShare(id: string): Promise<string | null> {
   if (!isValidShortId(id)) return null;
 
   if (hasVercelBlobConfig()) {
-    try {
-      const result = await get(`${BLOB_PREFIX}${id}.txt`, { access: 'public' });
-      if (!result || result.statusCode !== 200 || !result.stream) return null;
-      const text = await new Response(result.stream).text();
-      return text.trim() || null;
-    } catch {
-      return null;
+    for (const access of getBlobAccessOrder()) {
+      try {
+        const result = await get(`${BLOB_PREFIX}${id}.txt`, { access });
+        if (result && result.statusCode === 200 && result.stream) {
+          const text = await new Response(result.stream).text();
+          return text.trim() || null;
+        }
+      } catch {
+        // Retry with alternate access mode (private <-> public) if store access differs
+      }
     }
+    return null;
   }
 
   if (allowLocalFileFallback()) {
