@@ -8,6 +8,9 @@ import {
   ChevronUp,
   GripVertical,
   Layers,
+  PanelBottom,
+  PanelRight,
+  PanelTop,
   Plus,
   X,
   Youtube,
@@ -93,6 +96,7 @@ export default function YoutubeImportTray({
 }: Props) {
   const { t, pick } = useLanguage();
   const [collapsed, setCollapsed] = useState(false);
+  const [dockMode, setDockMode] = useState<'right' | 'bottom' | 'inline'>('right');
 
   const importedBuild = result.build;
   const spec = SPECIALIZATIONS.find((s) => s.id === importedBuild.specializationId);
@@ -113,37 +117,113 @@ export default function YoutubeImportTray({
     onDragStartPart(payload);
   };
 
+  const isRightDock = dockMode === 'right';
+  const isBottomDock = dockMode === 'bottom';
+
+  const containerClass = isRightDock
+    ? `fixed right-3 top-[68px] z-40 flex w-[min(365px,calc(100vw-24px))] flex-col overflow-hidden rounded-xl border border-cyan-400/60 bg-gradient-to-br from-[#0d1626]/95 via-[#0b101a]/95 to-[#16101c]/95 shadow-[0_12px_40px_rgba(0,0,0,0.65),0_0_24px_rgba(34,211,238,0.18)] backdrop-blur-md ${
+        collapsed ? '' : 'max-h-[calc(100vh-84px)]'
+      }`
+    : isBottomDock
+    ? `fixed inset-x-3 bottom-3 z-40 mx-auto flex max-w-[1280px] flex-col overflow-hidden rounded-xl border border-cyan-400/60 bg-gradient-to-br from-[#0d1626]/95 via-[#0b101a]/95 to-[#16101c]/95 shadow-[0_-8px_36px_rgba(0,0,0,0.65),0_0_24px_rgba(34,211,238,0.18)] backdrop-blur-md ${
+        collapsed ? '' : 'max-h-[44vh]'
+      }`
+    : 'overflow-hidden rounded-xl border border-cyan-500/50 bg-gradient-to-br from-[#0e1726]/95 via-[#0c111b]/95 to-[#16111c]/95 shadow-[0_0_24px_rgba(34,211,238,0.12)]';
+
+  const bodyClass = isRightDock || isBottomDock
+    ? 'flex-1 space-y-3 overflow-y-auto p-3'
+    : 'space-y-3 p-3.5';
+
+  const weaponsGridClass = isRightDock
+    ? 'grid grid-cols-1 gap-1.5'
+    : 'grid grid-cols-1 gap-2 sm:grid-cols-3';
+
+  const gearGridClass = isRightDock
+    ? 'grid grid-cols-1 gap-1.5'
+    : 'grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3';
+
   return (
-    <section className="overflow-hidden rounded-xl border border-cyan-500/50 bg-gradient-to-br from-[#0e1726]/95 via-[#0c111b]/95 to-[#16111c]/95 shadow-[0_0_24px_rgba(34,211,238,0.12)]">
+    <section className={containerClass}>
       {/* Tray Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-cyan-500/25 bg-slate-950/70 px-4 py-2.5">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-red-500/45 bg-red-500/15 text-red-400">
-            <Youtube className="h-4 w-4" />
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-cyan-500/25 bg-slate-950/80 px-3 py-2">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
+          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-red-500/45 bg-red-500/15 text-red-400">
+            <Youtube className="h-3.5 w-3.5" />
           </div>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="font-tactical text-[10px] font-bold tracking-widest text-cyan-300 uppercase">
-                YOUTUBE IMPORT TRAY // DRAG &amp; DROP
+                IMPORT TRAY // D&amp;D
               </span>
               <span className="rounded bg-cyan-500/20 px-1.5 py-0.5 text-[10px] font-bold text-cyan-200">
-                {t('下の装備カードへドラッグ＆ドロップ', 'Drag & Drop onto Loadout Cards Below')}
+                {isRightDock
+                  ? t('左の装備へドラッグ', 'Drag onto Loadout')
+                  : t('装備カードへドラッグ＆ドロップ', 'Drag & Drop onto Loadout')}
               </span>
             </div>
-            <div className="truncate text-xs font-bold text-white">
+            <div className="truncate text-xs font-bold text-white" title={result.video.title}>
               {result.video.title}
             </div>
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-1">
+          {/* Dock position switcher */}
+          <div
+            className="flex items-center rounded-md border border-slate-700/90 bg-slate-900/90 p-0.5"
+            title={t('トレイの配置を切り替え（右追従 / 下追従 / 上部固定）', 'Switch tray dock position (Right / Bottom / Top)')}
+          >
+            <button
+              type="button"
+              onClick={() => {
+                setDockMode('right');
+                setCollapsed(false);
+              }}
+              className={`rounded p-1 transition ${
+                isRightDock ? 'bg-cyan-500/25 text-cyan-200' : 'text-slate-400 hover:text-white'
+              }`}
+              title={t('右端に追従表示（おすすめ）', 'Float on Right (Follows Scroll)')}
+              aria-label={t('右端に追従表示', 'Dock Right')}
+            >
+              <PanelRight className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setDockMode('bottom');
+                setCollapsed(false);
+              }}
+              className={`rounded p-1 transition ${
+                isBottomDock ? 'bg-cyan-500/25 text-cyan-200' : 'text-slate-400 hover:text-white'
+              }`}
+              title={t('画面下に追従表示', 'Float on Bottom (Follows Scroll)')}
+              aria-label={t('画面下に追従表示', 'Dock Bottom')}
+            >
+              <PanelBottom className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setDockMode('inline');
+                setCollapsed(false);
+              }}
+              className={`rounded p-1 transition ${
+                dockMode === 'inline' ? 'bg-cyan-500/25 text-cyan-200' : 'text-slate-400 hover:text-white'
+              }`}
+              title={t('一覧の上部に固定表示', 'Inline at Top')}
+              aria-label={t('一覧の上部に固定表示', 'Dock Top Inline')}
+            >
+              <PanelTop className="h-3.5 w-3.5" />
+            </button>
+          </div>
+
           <button
             type="button"
             onClick={onApplyAll}
-            className="flex items-center gap-1 rounded-md bg-[#ff6b00] px-2.5 py-1.5 text-[11px] font-bold text-white transition hover:bg-[#ff8528]"
+            className="flex items-center gap-1 rounded-md bg-[#ff6b00] px-2 py-1.5 text-[11px] font-bold text-white transition hover:bg-[#ff8528]"
           >
             <Layers className="h-3.5 w-3.5" />
-            {t('すべて一括反映', 'Apply All')}
+            {t('一括反映', 'Apply All')}
           </button>
           <button
             type="button"
@@ -167,11 +247,11 @@ export default function YoutubeImportTray({
       </div>
 
       {!collapsed && (
-        <div className="space-y-3 p-3.5">
+        <div className={bodyClass}>
           <p className="text-[11px] text-slate-400">
             {t(
-              '各カードをつかんで下の武器・防具・スキル一覧へドロップすると個別に組み込めます（ブランド／ギアセットは別部位へも流用ドロップ可）。右上の + で即反映もできます。',
-              'Drag any card below onto a Weapon, Gear, or Skill slot (Brands & Gear Sets can be dropped onto any slot). Click + to apply directly.'
+              'スクロールしても追従します。カードをつかんで装備枠へドロップ、または右上の + で即反映できます（ブランド／ギアセットは別部位へも流用可）。',
+              'Follows your scroll. Drag any card onto a slot or click + to apply directly (Brands & Gear Sets can be dropped onto any slot).'
             )}
           </p>
 
@@ -303,7 +383,7 @@ export default function YoutubeImportTray({
             <div className="font-tactical text-[10px] font-bold tracking-wider text-slate-400 uppercase">
               {t('武器パーツ（ドラッグして下の武器枠へドロップ）', 'WEAPONS (Drag onto Weapon Slots)')}
             </div>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            <div className={weaponsGridClass}>
               {(['primary', 'secondary', 'sidearm'] as WeaponSlot[]).map((wSlot) => {
                 const eq = importedBuild.weapons[wSlot];
                 const wDef = eq.weaponId ? WEAPONS.find((w) => w.id === eq.weaponId) : undefined;
@@ -425,7 +505,7 @@ export default function YoutubeImportTray({
             <div className="font-tactical text-[10px] font-bold tracking-wider text-slate-400 uppercase">
               {t('防具パーツ（ドラッグして下の防具6部位へドロップ）', 'GEAR PIECES (Drag onto Gear Slots)')}
             </div>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            <div className={gearGridClass}>
               {GEAR_SLOTS_ORDER.map((gSlot) => {
                 const g = importedBuild.gear[gSlot];
                 const disp = getGearDisplayName(g);
