@@ -114,6 +114,12 @@ export interface ExoticGearDefinition {
   defaultCore: CoreAttributeType;
   allThreeCores?: boolean;
   isNinjaBike?: boolean;
+  /** Cannot equip gear mods (e.g. Investor mask) */
+  noModSlot?: boolean;
+  /** Core attribute type can be freely chosen (e.g. Investor) */
+  customCore?: boolean;
+  /** Minor attributes can be freely chosen (e.g. Investor 3 minor attributes) */
+  customAttributes?: boolean;
   fixedAttributes: StatBonus[];
   talentNameJa: string;
   talentNameEn: string;

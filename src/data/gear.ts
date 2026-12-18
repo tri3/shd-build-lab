@@ -1873,9 +1873,13 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     nameEn: 'Investor',
     slot: 'mask',
     defaultCore: 'weapon_damage',
+    noModSlot: true,
+    customCore: true,
+    customAttributes: true,
     fixedAttributes: [
       { stat: 'chc', value: 6 },
       { stat: 'chd', value: 12 },
+      { stat: 'hsd', value: 10 },
     ],
     talentNameJa: 'スロット',
     talentNameEn: 'Slot',

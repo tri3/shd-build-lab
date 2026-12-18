@@ -71,8 +71,17 @@ export default function GearEditorModal({ gear, exoticBlockedBy, onChange, onClo
     gear.rarity === 'brand' ? BRANDS.find((b) => b.id === gear.itemId) : undefined;
   void selectedBrand;
 
-  const expectedModCount =
-    (slotMeta.hasModSlot ? 1 : 0) + (selectedNamed?.extraModSlot ? 1 : 0);
+  const expectedModCount = selectedExotic?.noModSlot
+    ? 0
+    : (slotMeta.hasModSlot ? 1 : 0) + (selectedNamed?.extraModSlot ? 1 : 0);
+
+  const displayedAttributes =
+    selectedExotic?.customAttributes && gear.attributes.length < selectedExotic.fixedAttributes.length
+      ? [
+          ...gear.attributes,
+          ...selectedExotic.fixedAttributes.slice(gear.attributes.length),
+        ]
+      : gear.attributes;
 
   const handleRaritySwitch = (nextRarity: GearRarity) => {
     setActiveTab(nextRarity);
@@ -168,7 +177,7 @@ export default function GearEditorModal({ gear, exoticBlockedBy, onChange, onClo
         customTalentNameJa: undefined,
         core: { type: def.defaultCore, value: CORE_META[def.defaultCore].max },
         attributes: [...def.fixedAttributes],
-        mods: slotMeta.hasModSlot ? [{ stat: 'chd', value: 12 }] : [],
+        mods: slotMeta.hasModSlot && !def.noModSlot ? [{ stat: 'chd', value: 12 }] : [],
         talentId: null,
         prototype: undefined,
       });
@@ -257,7 +266,10 @@ export default function GearEditorModal({ gear, exoticBlockedBy, onChange, onClo
       customTalentNameJa: undefined,
       core: { type: def.defaultCore, value: CORE_META[def.defaultCore].max },
       attributes: [...def.fixedAttributes],
-      mods: slotMeta.hasModSlot ? [gear.mods[0] ?? { stat: 'chd', value: 12 }] : [],
+      mods:
+        slotMeta.hasModSlot && !def.noModSlot
+          ? [gear.mods[0] ?? { stat: 'chd', value: 12 }]
+          : [],
       talentId: null,
     });
   };
@@ -270,10 +282,14 @@ export default function GearEditorModal({ gear, exoticBlockedBy, onChange, onClo
   };
 
   const updateAttr = (idx: number, stat: StatKey, value?: number) => {
-    const next = [...gear.attributes];
+    const next = [...displayedAttributes];
     const maxVal = STAT_META[stat].gearMinorMax ?? 10;
     next[idx] = { stat, value: value ?? maxVal };
-    onChange({ ...gear, attributes: next });
+    onChange({
+      ...gear,
+      attributes: next,
+      mods: selectedExotic?.noModSlot ? [] : gear.mods,
+    });
   };
 
   const updateMod = (idx: number, stat: StatKey | 'none', value?: number) => {
@@ -660,7 +676,7 @@ export default function GearEditorModal({ gear, exoticBlockedBy, onChange, onClo
                   ).map((c) => {
                     const Icon = c.icon;
                     const active = gear.core.type === c.key;
-                    const disabled = gear.rarity === 'exotic';
+                    const disabled = gear.rarity === 'exotic' && !selectedExotic?.customCore;
                     return (
                       <button
                         key={c.key}
@@ -717,8 +733,10 @@ export default function GearEditorModal({ gear, exoticBlockedBy, onChange, onClo
                             `プロトタイプ補正適用中：スキルクラス +${PROTOTYPE_SKILL_TIER_VALUE}（通常 +1 → +${PROTOTYPE_SKILL_TIER_VALUE}）`,
                             `Prototype Boost Active: +${PROTOTYPE_SKILL_TIER_VALUE} Skill Tier (+1 → +${PROTOTYPE_SKILL_TIER_VALUE})`
                           )
-                        : gear.rarity === 'exotic'
+                        : gear.rarity === 'exotic' && !selectedExotic?.customCore
                         ? t('スキルクラス +1（エキゾチック固定）', '+1 Skill Tier (Fixed Exotic)')
+                        : gear.rarity === 'exotic'
+                        ? t('スキルクラス +1（任意選択コア）', '+1 Skill Tier (Custom Core)')
                         : t(
                             `スキルクラス +1（プロトタイプ化で +${PROTOTYPE_SKILL_TIER_VALUE} に強化）`,
                             `+1 Skill Tier (Upgrades to +${PROTOTYPE_SKILL_TIER_VALUE} when Prototyped)`
@@ -740,16 +758,27 @@ export default function GearEditorModal({ gear, exoticBlockedBy, onChange, onClo
           </div>
 
           {/* Minor Attributes */}
-          {gear.attributes.length > 0 && (
+          {displayedAttributes.length > 0 && (
             <div className="rounded-lg border border-slate-800 bg-slate-950/60 p-4">
-              <div className="mb-2.5 text-xs font-bold tracking-wider text-slate-300 uppercase">
-                {t('サブ特性 (Attributes)', 'Minor Attributes')}
+              <div className="mb-2.5 flex items-center justify-between gap-2">
+                <div className="text-xs font-bold tracking-wider text-slate-300 uppercase">
+                  {t('サブ特性 (Attributes)', 'Minor Attributes')}
+                </div>
+                {selectedExotic?.customAttributes && (
+                  <span className="rounded bg-orange-500/20 px-1.5 py-0.5 text-[10px] font-bold text-orange-200">
+                    {t(
+                      `任意指定 (${displayedAttributes.length}枠)`,
+                      `Customizable (${displayedAttributes.length} slots)`
+                    )}
+                  </span>
+                )}
               </div>
               <div className="space-y-2.5">
-                {gear.attributes.map((attr, idx) => {
+                {displayedAttributes.map((attr, idx) => {
                   const isLockedNamedFixed =
                     gear.rarity === 'named' && idx === 0 && Boolean(selectedNamed?.fixedAttribute);
-                  const isLockedExotic = gear.rarity === 'exotic';
+                  const isLockedExotic =
+                    gear.rarity === 'exotic' && !selectedExotic?.customAttributes;
                   const locked = isLockedNamedFixed || isLockedExotic;
                   const meta = STAT_META[attr.stat];
                   const maxVal = isLockedNamedFixed
@@ -808,6 +837,15 @@ export default function GearEditorModal({ gear, exoticBlockedBy, onChange, onClo
           )}
 
           {/* Mod Slots */}
+          {selectedExotic?.noModSlot && (
+            <div className="rounded-lg border border-orange-500/30 bg-orange-950/15 px-4 py-3 text-xs text-orange-200/90">
+              <span className="font-bold">{t('装備MODスロットなし：', 'No Gear Mod Slot: ')}</span>
+              {t(
+                'インベスターはMODを装着できない代わりに、コア特性1枠＋サブ特性3枠を自由に指定できます。',
+                'Investor cannot equip a Gear Mod; instead you can freely choose 1 Core Attribute and 3 Minor Attributes.'
+              )}
+            </div>
+          )}
           {expectedModCount > 0 && (
             <div className="rounded-lg border border-slate-800 bg-slate-950/60 p-4">
               <div className="mb-2.5 text-xs font-bold tracking-wider text-slate-300 uppercase">

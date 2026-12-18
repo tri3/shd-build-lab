@@ -371,9 +371,11 @@ export function calculateBuild(
       }
     }
 
-    // Gear mods
-    for (const mod of g.mods) {
-      if (mod) addStat(mod.stat, mod.value);
+    // Gear mods (skip for Exotics without a mod slot such as Investor)
+    if (!exoticDef?.noModSlot) {
+      for (const mod of g.mods) {
+        if (mod) addStat(mod.stat, mod.value);
+      }
     }
 
     // Gear Prototype (non-exotic only)
