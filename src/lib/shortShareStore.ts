@@ -9,14 +9,45 @@ const LOCAL_STORE_DIR = path.join(process.cwd(), '.shd-local-shares');
 
 type BlobAccess = 'private' | 'public';
 
+interface ResolvedBlobCredentials {
+  token?: string;
+  storeId?: string;
+}
+
 function getBlobAccessOrder(): BlobAccess[] {
   return process.env.BLOB_ACCESS === 'public'
     ? ['public', 'private']
     : ['private', 'public'];
 }
 
-function hasVercelBlobConfig(): boolean {
-  return Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
+/**
+ * Resolves Vercel Blob credentials from standard env vars (`BLOB_READ_WRITE_TOKEN`,
+ * `BLOB_STORE_ID`) or any custom-prefixed Vercel Blob env vars (`*_READ_WRITE_TOKEN`
+ * starting with `vercel_blob_rw_`, or `*_STORE_ID` starting with `store_`).
+ */
+function resolveBlobCredentials(): ResolvedBlobCredentials | null {
+  const stdToken = process.env.BLOB_READ_WRITE_TOKEN?.trim();
+  const stdStoreId = process.env.BLOB_STORE_ID?.trim();
+  if (stdToken || stdStoreId) {
+    return { token: stdToken || undefined, storeId: stdStoreId || undefined };
+  }
+
+  let token: string | undefined;
+  let storeId: string | undefined;
+  for (const [key, rawVal] of Object.entries(process.env)) {
+    const val = rawVal?.trim();
+    if (!val) continue;
+    if (!token && key.endsWith('_READ_WRITE_TOKEN') && val.startsWith('vercel_blob_rw_')) {
+      token = val;
+    }
+    if (!storeId && key.endsWith('_STORE_ID') && val.startsWith('store_')) {
+      storeId = val;
+    }
+  }
+  if (token || storeId) {
+    return { token, storeId };
+  }
+  return null;
 }
 
 function allowLocalFileFallback(): boolean {
@@ -47,8 +78,10 @@ export type SaveShortShareResult =
 
 export async function saveShortShare(encodedParam: string): Promise<SaveShortShareResult> {
   const id = computeShortShareId(encodedParam);
+  const creds = resolveBlobCredentials();
 
-  if (hasVercelBlobConfig()) {
+  if (creds) {
+    let lastError: unknown;
     for (const access of getBlobAccessOrder()) {
       try {
         await put(`${BLOB_PREFIX}${id}.txt`, encodedParam, {
@@ -56,12 +89,14 @@ export async function saveShortShare(encodedParam: string): Promise<SaveShortSha
           addRandomSuffix: false,
           allowOverwrite: true,
           contentType: 'text/plain; charset=utf-8',
+          ...(creds.token ? { token: creds.token } : {}),
         });
         return { ok: true, id, mode: 'blob' };
-      } catch {
-        // Retry with alternate access mode (private <-> public) if store access differs
+      } catch (err) {
+        lastError = err;
       }
     }
+    console.error('[shortShareStore] Vercel Blob put failed:', lastError);
     return { ok: false, reason: 'storage_error' };
   }
 
@@ -80,11 +115,15 @@ export async function saveShortShare(encodedParam: string): Promise<SaveShortSha
 
 export async function loadShortShare(id: string): Promise<string | null> {
   if (!isValidShortId(id)) return null;
+  const creds = resolveBlobCredentials();
 
-  if (hasVercelBlobConfig()) {
+  if (creds) {
     for (const access of getBlobAccessOrder()) {
       try {
-        const result = await get(`${BLOB_PREFIX}${id}.txt`, { access });
+        const result = await get(`${BLOB_PREFIX}${id}.txt`, {
+          access,
+          ...(creds.token ? { token: creds.token } : {}),
+        });
         if (result && result.statusCode === 200 && result.stream) {
           const text = await new Response(result.stream).text();
           return text.trim() || null;
