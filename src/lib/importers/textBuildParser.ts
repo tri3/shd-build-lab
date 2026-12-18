@@ -893,28 +893,42 @@ User text:
 ${params.text.slice(0, 4000)}`;
 
   try {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
-      effectiveKey
-    )}`;
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { responseMimeType: 'application/json', temperature: 0.1 },
-      }),
-      signal: AbortSignal.timeout(25000),
-    });
+    const models = ['gemini-3.8-flash', 'gemini-2.5-flash'];
+    let rawJson: string | undefined;
+    let lastStatus = 0;
 
-    if (!res.ok) {
-      throw new Error(`Gemini API HTTP ${res.status}`);
+    for (const model of models) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
+        effectiveKey
+      )}`;
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { responseMimeType: 'application/json', temperature: 0.1 },
+        }),
+        signal: AbortSignal.timeout(25000),
+      });
+
+      if (!res.ok) {
+        lastStatus = res.status;
+        continue;
+      }
+
+      const data = (await res.json()) as {
+        candidates?: { content?: { parts?: { text?: string }[] } }[];
+      };
+      const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (text) {
+        rawJson = text;
+        break;
+      }
     }
 
-    const data = (await res.json()) as {
-      candidates?: { content?: { parts?: { text?: string }[] } }[];
-    };
-    const rawJson = data.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!rawJson) throw new Error('Empty Gemini response');
+    if (!rawJson) {
+      throw new Error(lastStatus ? `Gemini API HTTP ${lastStatus}` : 'Empty Gemini response');
+    }
 
     const cleaned = rawJson.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim();
     const aiDraft = JSON.parse(cleaned) as RawNormalizedBuildDraft;
