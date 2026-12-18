@@ -289,6 +289,13 @@ export default function GearEditorModal({ gear, exoticBlockedBy, onChange, onClo
 
   const updateAttr = (idx: number, stat: StatKey, value?: number) => {
     const next = [...displayedAttributes];
+    // Prevent selecting a duplicate minor attribute already used in another slot on this piece
+    if (
+      next[idx]?.stat !== stat &&
+      next.some((a, i) => i !== idx && a.stat === stat)
+    ) {
+      return;
+    }
     const maxVal = STAT_META[stat].gearMinorMax ?? 10;
     next[idx] = { stat, value: value ?? maxVal };
     onChange({
@@ -809,11 +816,17 @@ export default function GearEditorModal({ gear, exoticBlockedBy, onChange, onClo
                           onChange={(e) => updateAttr(idx, e.target.value as StatKey)}
                           className="flex-1 rounded border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-white focus:border-[#ff6b00] focus:outline-none"
                         >
-                          {availableMinorStatKeys.map((k) => (
-                            <option key={k} value={k}>
-                              {pick(STAT_META[k].nameJa, STAT_META[k].nameEn)} [Max {formatStatValue(k, STAT_META[k].gearMinorMax ?? 0)}]
-                            </option>
-                          ))}
+                          {availableMinorStatKeys.map((k) => {
+                            const usedInOtherSlot = displayedAttributes.some(
+                              (a, i) => i !== idx && a.stat === k
+                            );
+                            return (
+                              <option key={k} value={k} disabled={usedInOtherSlot}>
+                                {pick(STAT_META[k].nameJa, STAT_META[k].nameEn)} [Max {formatStatValue(k, STAT_META[k].gearMinorMax ?? 0)}]
+                                {usedInOtherSlot ? t(' (選択済み)', ' (Selected)') : ''}
+                              </option>
+                            );
+                          })}
                         </select>
                       )}
 
