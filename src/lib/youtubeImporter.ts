@@ -1749,7 +1749,7 @@ async function callGeminiApi(
   }
   parts.push({ text: prompt });
 
-  const models = ['gemini-3.8-flash', 'gemini-2.5-flash'];
+  const models = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-flash-latest'];
   let lastErr: Error = new Error('Gemini API call failed');
 
   for (const model of models) {

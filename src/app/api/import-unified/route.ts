@@ -55,7 +55,7 @@ function dataUrlToInlinePart(dataUrl: string): { inline_data: { mime_type: strin
 }
 
 async function callGeminiVisionJson<T>(apiKey: string, parts: Record<string, unknown>[]): Promise<T> {
-  const models = ['gemini-3.8-flash', 'gemini-2.5-flash'];
+  const models = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-flash-latest'];
   let lastErr: Error = new Error('Gemini Vision call failed');
 
   for (const model of models) {
