@@ -1,10 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { decodeBuildFromParam } from '@/lib/share';
-import { saveShortShare } from '@/lib/shortShareStore';
+import { getBlobConfigStatus, saveShortShare } from '@/lib/shortShareStore';
 
 export const runtime = 'nodejs';
 
 const MAX_PARAM_LENGTH = 16_384;
+
+export async function GET() {
+  return NextResponse.json(getBlobConfigStatus());
+}
 
 export async function POST(request: NextRequest) {
   try {

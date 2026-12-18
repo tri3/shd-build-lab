@@ -76,6 +76,19 @@ export type SaveShortShareResult =
   | { ok: true; id: string; mode: 'blob' | 'local' }
   | { ok: false; reason: 'storage_not_configured' | 'storage_error' };
 
+export function getBlobConfigStatus(): {
+  blobConfigured: boolean;
+  hasToken: boolean;
+  hasStoreId: boolean;
+} {
+  const creds = resolveBlobCredentials();
+  return {
+    blobConfigured: Boolean(creds),
+    hasToken: Boolean(creds?.token),
+    hasStoreId: Boolean(creds?.storeId),
+  };
+}
+
 export async function saveShortShare(encodedParam: string): Promise<SaveShortShareResult> {
   const id = computeShortShareId(encodedParam);
   const creds = resolveBlobCredentials();
@@ -90,6 +103,7 @@ export async function saveShortShare(encodedParam: string): Promise<SaveShortSha
           allowOverwrite: true,
           contentType: 'text/plain; charset=utf-8',
           ...(creds.token ? { token: creds.token } : {}),
+          ...(creds.storeId ? { storeId: creds.storeId } : {}),
         });
         return { ok: true, id, mode: 'blob' };
       } catch (err) {
@@ -123,6 +137,7 @@ export async function loadShortShare(id: string): Promise<string | null> {
         const result = await get(`${BLOB_PREFIX}${id}.txt`, {
           access,
           ...(creds.token ? { token: creds.token } : {}),
+          ...(creds.storeId ? { storeId: creds.storeId } : {}),
         });
         if (result && result.statusCode === 200 && result.stream) {
           const text = await new Response(result.stream).text();
