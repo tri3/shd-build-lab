@@ -120,6 +120,8 @@ export interface ExoticGearDefinition {
   customCore?: boolean;
   /** Minor attributes can be freely chosen (e.g. Investor 3 minor attributes) */
   customAttributes?: boolean;
+  /** Minor attribute stat keys that cannot roll on this exotic (e.g. Investor excludes HSD, Health, Repair Skills) */
+  excludedMinorStats?: StatKey[];
   fixedAttributes: StatBonus[];
   talentNameJa: string;
   talentNameEn: string;

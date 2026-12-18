@@ -1876,10 +1876,11 @@ export const EXOTIC_GEARS: ExoticGearDefinition[] = [
     noModSlot: true,
     customCore: true,
     customAttributes: true,
+    excludedMinorStats: ['hsd', 'health_flat', 'skill_repair'],
     fixedAttributes: [
       { stat: 'chc', value: 6 },
       { stat: 'chd', value: 12 },
-      { stat: 'hsd', value: 10 },
+      { stat: 'weapon_handling', value: 8 },
     ],
     talentNameJa: 'スロット',
     talentNameEn: 'Slot',

@@ -75,6 +75,12 @@ export default function GearEditorModal({ gear, exoticBlockedBy, onChange, onClo
     ? 0
     : (slotMeta.hasModSlot ? 1 : 0) + (selectedNamed?.extraModSlot ? 1 : 0);
 
+  const availableMinorStatKeys = useMemo(() => {
+    const excluded = selectedExotic?.excludedMinorStats;
+    if (!excluded || excluded.length === 0) return GEAR_MINOR_STAT_KEYS;
+    return GEAR_MINOR_STAT_KEYS.filter((k) => !excluded.includes(k));
+  }, [selectedExotic]);
+
   const displayedAttributes =
     selectedExotic?.customAttributes && gear.attributes.length < selectedExotic.fixedAttributes.length
       ? [
@@ -803,7 +809,7 @@ export default function GearEditorModal({ gear, exoticBlockedBy, onChange, onClo
                           onChange={(e) => updateAttr(idx, e.target.value as StatKey)}
                           className="flex-1 rounded border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-white focus:border-[#ff6b00] focus:outline-none"
                         >
-                          {GEAR_MINOR_STAT_KEYS.map((k) => (
+                          {availableMinorStatKeys.map((k) => (
                             <option key={k} value={k}>
                               {pick(STAT_META[k].nameJa, STAT_META[k].nameEn)} [Max {formatStatValue(k, STAT_META[k].gearMinorMax ?? 0)}]
                             </option>
@@ -841,8 +847,8 @@ export default function GearEditorModal({ gear, exoticBlockedBy, onChange, onClo
             <div className="rounded-lg border border-orange-500/30 bg-orange-950/15 px-4 py-3 text-xs text-orange-200/90">
               <span className="font-bold">{t('装備MODスロットなし：', 'No Gear Mod Slot: ')}</span>
               {t(
-                'インベスターはMODを装着できない代わりに、コア特性1枠＋サブ特性3枠を自由に指定できます。',
-                'Investor cannot equip a Gear Mod; instead you can freely choose 1 Core Attribute and 3 Minor Attributes.'
+                'インベスターはMODを装着できない代わりに、コア特性1枠＋サブ特性3枠を自由に指定できます（※ヘッドショットダメージ・HP・スキル修復は付与不可）。',
+                'Investor cannot equip a Gear Mod; instead you can freely choose 1 Core Attribute and 3 Minor Attributes (Headshot Damage, Health, and Repair Skills cannot roll).'
               )}
             </div>
           )}
