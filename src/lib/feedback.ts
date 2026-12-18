@@ -6,7 +6,7 @@
  * (e.g. `https://docs.google.com/forms/d/e/.../viewform`) to enable the anonymous
  * no-account-required Google Form button automatically.
  */
-export const APP_VERSION = 'v1.0.0';
+export const APP_VERSION = 'v1.1.0';
 export const GITHUB_REPO_URL = 'https://github.com/tri3/shd-build-lab';
 export const GITHUB_ISSUES_URL = `${GITHUB_REPO_URL}/issues`;
 export const DEFAULT_GOOGLE_FEEDBACK_FORM_URL =
