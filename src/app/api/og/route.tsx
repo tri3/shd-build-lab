@@ -57,7 +57,11 @@ export async function GET(request: NextRequest) {
   const rawName = (searchParams.get('name') || 'SHD Tactical Build').trim();
   const name = truncateByVisualUnits(rawName, 86);
   const spec = (searchParams.get('spec') || 'ガンナー').trim();
-  const weapon = (searchParams.get('weapon') || 'セント・エルモズエンジン').trim();
+  const hasWeaponParam = searchParams.has('weapon');
+  const rawWeapon = hasWeaponParam
+    ? (searchParams.get('weapon') || '').trim()
+    : 'セント・エルモズエンジン';
+  const weapon = rawWeapon || '未装備';
   const red = searchParams.get('r') || '6';
   const blue = searchParams.get('b') || '0';
   const yellow = searchParams.get('y') || '0';
