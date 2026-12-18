@@ -81,13 +81,27 @@ export default function GearEditorModal({ gear, exoticBlockedBy, onChange, onClo
     return GEAR_MINOR_STAT_KEYS.filter((k) => !excluded.includes(k));
   }, [selectedExotic]);
 
-  const displayedAttributes =
-    selectedExotic?.customAttributes && gear.attributes.length < selectedExotic.fixedAttributes.length
-      ? [
-          ...gear.attributes,
-          ...selectedExotic.fixedAttributes.slice(gear.attributes.length),
-        ]
-      : gear.attributes;
+  const displayedAttributes = useMemo(() => {
+    if (
+      selectedExotic?.customAttributes &&
+      gear.attributes.length < selectedExotic.fixedAttributes.length
+    ) {
+      const next = [...gear.attributes];
+      const used = new Set(next.map((a) => a.stat));
+      const candidates = [
+        ...selectedExotic.fixedAttributes.map((a) => a.stat),
+        ...availableMinorStatKeys,
+      ];
+      for (const stat of candidates) {
+        if (next.length >= selectedExotic.fixedAttributes.length) break;
+        if (used.has(stat)) continue;
+        used.add(stat);
+        next.push({ stat, value: STAT_META[stat].gearMinorMax ?? 10 });
+      }
+      return next;
+    }
+    return gear.attributes;
+  }, [selectedExotic, gear.attributes, availableMinorStatKeys]);
 
   const handleRaritySwitch = (nextRarity: GearRarity) => {
     setActiveTab(nextRarity);
@@ -289,11 +303,8 @@ export default function GearEditorModal({ gear, exoticBlockedBy, onChange, onClo
 
   const updateAttr = (idx: number, stat: StatKey, value?: number) => {
     const next = [...displayedAttributes];
-    // Prevent selecting a duplicate minor attribute already used in another slot on this piece
-    if (
-      next[idx]?.stat !== stat &&
-      next.some((a, i) => i !== idx && a.stat === stat)
-    ) {
+    // Prevent duplicate minor attributes on the same gear piece (in-game rule)
+    if (next.some((a, i) => i !== idx && a.stat === stat)) {
       return;
     }
     const maxVal = STAT_META[stat].gearMinorMax ?? 10;
@@ -793,6 +804,9 @@ export default function GearEditorModal({ gear, exoticBlockedBy, onChange, onClo
                   const isLockedExotic =
                     gear.rarity === 'exotic' && !selectedExotic?.customAttributes;
                   const locked = isLockedNamedFixed || isLockedExotic;
+                  const usedByOtherSlots = new Set(
+                    displayedAttributes.filter((_, i) => i !== idx).map((a) => a.stat)
+                  );
                   const meta = STAT_META[attr.stat];
                   const maxVal = isLockedNamedFixed
                     ? selectedNamed!.fixedAttribute!.value
@@ -817,13 +831,11 @@ export default function GearEditorModal({ gear, exoticBlockedBy, onChange, onClo
                           className="flex-1 rounded border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-white focus:border-[#ff6b00] focus:outline-none"
                         >
                           {availableMinorStatKeys.map((k) => {
-                            const usedInOtherSlot = displayedAttributes.some(
-                              (a, i) => i !== idx && a.stat === k
-                            );
+                            const isDuplicate = usedByOtherSlots.has(k);
                             return (
-                              <option key={k} value={k} disabled={usedInOtherSlot}>
+                              <option key={k} value={k} disabled={isDuplicate}>
                                 {pick(STAT_META[k].nameJa, STAT_META[k].nameEn)} [Max {formatStatValue(k, STAT_META[k].gearMinorMax ?? 0)}]
-                                {usedInOtherSlot ? t(' (選択済み)', ' (Selected)') : ''}
+                                {isDuplicate ? t('（他枠で選択済）', ' (Selected)') : ''}
                               </option>
                             );
                           })}
