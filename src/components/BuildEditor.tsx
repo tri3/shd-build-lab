@@ -4,19 +4,16 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Ban,
   BookOpen,
-  Bug,
   Check,
   ChevronDown,
   Clock,
   Crosshair,
-  ExternalLink,
   Eye,
   FolderOpen,
   Globe,
   HelpCircle,
   LayoutGrid,
   Link2,
-  MessageSquarePlus,
   Monitor,
   RotateCcw,
   Save,
@@ -29,7 +26,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { BRANDS, EXOTIC_GEARS, GEAR_SETS, GEAR_TALENTS, NAMED_GEARS } from '@/data/gear';
-import { MAX_SHD_WATCH, PRESET_BUILDS, PRESET_CATEGORY_META, PRESET_CATEGORY_ORDER } from '@/data/presets';
+import { PRESET_BUILDS, PRESET_CATEGORY_META, PRESET_CATEGORY_ORDER } from '@/data/presets';
 import {
   createDefaultPrototype,
   getAugmentValue,
@@ -49,16 +46,16 @@ import {
 } from '@/data/stats';
 import { WEAPON_TALENTS, WEAPONS } from '@/data/weapons';
 import {
+  buildOgImageUrl,
+  createEmptyBuild,
+  mergeConfirmedUnifiedBuild,
+} from '@/lib/buildHelpers';
+import {
   calculateBuild,
   DEFAULT_SIM_CONFIG,
   getGearDisplayName,
 } from '@/lib/calculator';
-import {
-  APP_VERSION,
-  buildGithubBugReportUrl,
-  buildGithubFeatureRequestUrl,
-  GOOGLE_FEEDBACK_FORM_URL,
-} from '@/lib/feedback';
+import { buildGithubBugReportUrl } from '@/lib/feedback';
 import {
   deleteBuildFromStorage,
   encodeBuildToParam,
@@ -109,6 +106,7 @@ import UnifiedImportModal from './UnifiedImportModal';
 import UserGuideModal from './UserGuideModal';
 import YoutubeImportModal from './YoutubeImportModal';
 import YoutubeImportTray, { YT_DRAG_MIME, YoutubeDragPayload } from './YoutubeImportTray';
+import BuildEditorFooter from './BuildEditorFooter';
 
 interface Props {
   initialBuild: DivisionBuild;
@@ -314,33 +312,10 @@ export default function BuildEditor({ initialBuild }: Props) {
     return GRENADES.find((g) => g.id === id) || GRENADES[0];
   }, [build.grenadeId, build.specializationId]);
 
-  const ogUrl = useMemo(() => {
-    const primaryDef = WEAPONS.find((w) => w.id === build.weapons.primary.weaponId);
-    const primaryWeapon =
-      build.weapons.primary.customNameJa ||
-      (primaryDef ? (isEn ? primaryDef.nameEn : primaryDef.nameJa) : '');
-    const buildTitle = isEn && build.nameEn ? build.nameEn : build.name;
-    const params = new URLSearchParams({
-      name: buildTitle.slice(0, 48),
-      spec: isEn ? spec.nameEn : spec.nameJa,
-      weapon: primaryWeapon,
-      r: String(calc.cores.red),
-      b: String(calc.cores.blue),
-      y: String(calc.cores.yellow),
-      proto: String(calc.prototypeCount),
-      armor: String(calc.totalArmor),
-      chc: String(calc.effectiveChc),
-      chd: String(Math.round(calc.stats.chd)),
-      dps: String(calc.dps.burstDps),
-      sets: [
-        ...calc.activeGearSets.map((g) => `${isEn ? g.nameEn : g.nameJa}×${g.effectiveCount}`),
-        ...calc.activeBrands.map((b) => `${isEn ? b.nameEn : b.nameJa}×${b.effectiveCount}`),
-      ]
-        .slice(0, 4)
-        .join(' / '),
-    });
-    return `/api/og?${params.toString()}`;
-  }, [isEn, build.name, build.nameEn, build.weapons.primary.weaponId, build.weapons.primary.customNameJa, spec.nameJa, spec.nameEn, calc]);
+  const ogUrl = useMemo(
+    () => buildOgImageUrl({ build, calc, spec, isEn }),
+    [build, calc, spec, isEn]
+  );
 
   const bugReportUrl = useMemo(() => {
     const buildTitle = isEn && build.nameEn ? build.nameEn : build.name;
@@ -355,55 +330,7 @@ export default function BuildEditor({ initialBuild }: Props) {
   }, [build, isEn]);
 
   const handleNewEmptyBuild = () => {
-    const emptyWeapon = (slot: WeaponSlot): EquippedWeapon => ({
-      slot,
-      weaponId: '',
-      core1Value: 0,
-      core2Value: 0,
-      attribute3: { stat: 'dtooc', value: 0 },
-      talentId: null,
-      mods: { optics: null, underbarrel: null, magazine: null, muzzle: null },
-      expertise: 0,
-    });
-    const emptyGear = (slot: GearSlot): EquippedGear => ({
-      slot,
-      rarity: 'brand',
-      itemId: '',
-      core: { type: 'weapon_damage', value: 0 },
-      attributes: [],
-      mods: [],
-      talentId: null,
-      expertise: 0,
-    });
-    const blankBuild: DivisionBuild = {
-      id: `custom-${Date.now()}`,
-      name: '新規ビルド',
-      nameEn: 'New Build',
-      description: '',
-      descriptionEn: '',
-      playstyle: '',
-      playstyleEn: '',
-      author: build.author || 'Agent',
-      updatedAt: new Date().toISOString().slice(0, 10),
-      specializationId: 'gunner',
-      grenadeId: 'concussion',
-      weapons: {
-        primary: emptyWeapon('primary'),
-        secondary: emptyWeapon('secondary'),
-        sidearm: emptyWeapon('sidearm'),
-      },
-      gear: {
-        mask: emptyGear('mask'),
-        backpack: emptyGear('backpack'),
-        chest: emptyGear('chest'),
-        gloves: emptyGear('gloves'),
-        holster: emptyGear('holster'),
-        kneepads: emptyGear('kneepads'),
-      },
-      skills: ['', ''],
-      shdWatch: { ...MAX_SHD_WATCH },
-    };
-    setBuild(blankBuild);
+    setBuild(createEmptyBuild(build.author));
     setImportSlotMeta({});
     setYoutubeTrayResult(null);
     setTrayAppliedKeys(new Set());
@@ -2327,61 +2254,10 @@ export default function BuildEditor({ initialBuild }: Props) {
         </div>
 
         {/* Footer: Feedback & Bug Report Links */}
-        <footer className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-4 text-[11px] text-slate-400">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-tactical font-bold tracking-wider text-slate-500 uppercase">
-              SHD BUILD LAB {APP_VERSION} // Y8S4 SPEARFALL
-            </span>
-            <span className="hidden text-slate-700 sm:inline">•</span>
-            <span>
-              {t(
-                '不具合・数値誤り・ご要望は以下からお気軽にご連絡ください',
-                'Found a bug, wrong stat, or feature idea? Let us know:'
-              )}
-            </span>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <a
-              href={bugReportUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-rose-500/40 bg-rose-500/10 px-2.5 py-1 font-bold text-rose-200 transition hover:border-rose-400 hover:bg-rose-500/20 hover:text-white"
-            >
-              <Bug className="h-3 w-3 shrink-0 text-rose-400" />
-              <span>{t('不具合報告 (GitHub)', 'Report Bug')}</span>
-              <ExternalLink className="h-3 w-3 shrink-0 opacity-70" />
-            </a>
-            <a
-              href={buildGithubFeatureRequestUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-amber-500/35 bg-amber-500/10 px-2.5 py-1 font-bold text-amber-200 transition hover:border-amber-400 hover:bg-amber-500/20 hover:text-white"
-            >
-              <MessageSquarePlus className="h-3 w-3 shrink-0 text-amber-300" />
-              <span>{t('データ修正・要望', 'Request / Fix')}</span>
-              <ExternalLink className="h-3 w-3 shrink-0 opacity-70" />
-            </a>
-            {GOOGLE_FEEDBACK_FORM_URL && (
-              <a
-                href={GOOGLE_FEEDBACK_FORM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 font-bold text-emerald-200 transition hover:border-emerald-400 hover:bg-emerald-500/20 hover:text-white"
-              >
-                <span>{t('匿名Googleフォーム', 'Anonymous Form')}</span>
-                <ExternalLink className="h-3 w-3 shrink-0 opacity-70" />
-              </a>
-            )}
-            <button
-              type="button"
-              onClick={() => setShowUserGuideModal(true)}
-              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-slate-700 bg-slate-900 px-2.5 py-1 font-bold text-slate-300 transition hover:border-cyan-400 hover:text-cyan-200"
-            >
-              <BookOpen className="h-3 w-3 shrink-0" />
-              <span>{t('Q&A ヘルプ', 'Q&A Help')}</span>
-            </button>
-          </div>
-        </footer>
+        <BuildEditorFooter
+          bugReportUrl={bugReportUrl}
+          onOpenGuide={() => setShowUserGuideModal(true)}
+        />
       </main>
 
       {/* Modals */}
@@ -2590,26 +2466,7 @@ export default function BuildEditor({ initialBuild }: Props) {
               setBuild(structuredClone(res.build));
               setImportSlotMeta(res.slotMeta);
             } else {
-              setBuild((prev) => {
-                const next = structuredClone(prev);
-                for (const s of GEAR_SLOTS_ORDER) {
-                  if (res.slotMeta[s]?.confirmed) {
-                    next.gear[s] = structuredClone(res.build.gear[s]);
-                  }
-                }
-                for (const ws of ['primary', 'secondary', 'sidearm'] as const) {
-                  if (res.slotMeta[ws]?.confirmed) {
-                    next.weapons[ws] = structuredClone(res.build.weapons[ws]);
-                  }
-                }
-                if (res.slotMeta.specialization?.confirmed) {
-                  next.specializationId = res.build.specializationId;
-                  next.grenadeId = res.build.grenadeId;
-                }
-                if (res.slotMeta.skill0?.confirmed) next.skills[0] = res.build.skills[0];
-                if (res.slotMeta.skill1?.confirmed) next.skills[1] = res.build.skills[1];
-                return next;
-              });
+              setBuild((prev) => mergeConfirmedUnifiedBuild(prev, res));
               setImportSlotMeta((prev) => ({ ...prev, ...res.slotMeta }));
             }
             const unconfCount = res.unconfirmedSlots.length;

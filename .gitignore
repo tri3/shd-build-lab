@@ -39,3 +39,8 @@ next-env.d.ts
 
 # local dev short-link cache
 /.shd-local-shares/
+
+# local Windows launcher scripts
+/start-dev-local.cmd
+/start-dev-local.vbs
+/stop-dev-local.vbs

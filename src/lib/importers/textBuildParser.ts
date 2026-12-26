@@ -1,6 +1,7 @@
 import { BRANDS, EXOTIC_GEARS, GEAR_SETS, GEAR_TALENTS, NAMED_GEARS } from '@/data/gear';
 import { GEAR_SLOT_META, GEAR_SLOTS_ORDER, STAT_META } from '@/data/stats';
 import { WEAPONS } from '@/data/weapons';
+import { callGeminiJson } from '@/lib/ai/geminiClient';
 import {
   BILINGUAL_DICTIONARY,
   compactLookupKey,
@@ -893,45 +894,11 @@ User text:
 ${params.text.slice(0, 4000)}`;
 
   try {
-    const models = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-flash-latest'];
-    let rawJson: string | undefined;
-    let lastStatus = 0;
-
-    for (const model of models) {
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
-        effectiveKey
-      )}`;
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { responseMimeType: 'application/json', temperature: 0.1 },
-        }),
-        signal: AbortSignal.timeout(25000),
-      });
-
-      if (!res.ok) {
-        lastStatus = res.status;
-        continue;
-      }
-
-      const data = (await res.json()) as {
-        candidates?: { content?: { parts?: { text?: string }[] } }[];
-      };
-      const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (text) {
-        rawJson = text;
-        break;
-      }
-    }
-
-    if (!rawJson) {
-      throw new Error(lastStatus ? `Gemini API HTTP ${lastStatus}` : 'Empty Gemini response');
-    }
-
-    const cleaned = rawJson.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim();
-    const aiDraft = JSON.parse(cleaned) as RawNormalizedBuildDraft;
+    const aiDraft = await callGeminiJson<RawNormalizedBuildDraft>({
+      apiKey: effectiveKey,
+      parts: [{ text: prompt }],
+      timeoutMs: 25000,
+    });
 
     // Normalize every AI-extracted slot through bilingualDictionary + buildNormalizer
     // Merge with local draft so local exact hits are never lost
