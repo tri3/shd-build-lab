@@ -858,4 +858,177 @@ export const EXPANDED_PRESET_BUILDS: DivisionBuild[] = [
     skills: ['riot_foam', 'reviver_hive'],
     shdWatch: { ...FULL_WATCH },
   },
+
+  // =========================================================================
+  // Y8S4 SPEARFALL META ADDITIONS (+4 Builds -> 36 Total: 9 per category)
+  // =========================================================================
+  {
+    id: 'preset-red-investor-crit-6r',
+    presetCategory: 'red',
+    presetTags: ['Y8S4', '赤6', 'インベスター', '高クリダメ', 'Striker', 'Investor'],
+    name: '[Y8S4 赤6] インベスター × ストライカー × グルーポ 高クリダメDPS',
+    nameEn: '[Y8S4 6R] Investor × Striker × Grupo Instant High-CHD DPS',
+    description:
+      '装備MOD枠の代わりに3つのサブ特性を持つエキゾチックマスク「インベスター」を赤6ストライカーに組み込んだY8S4最新火力構成。メメントのようなスタック溜め不要で開幕から高クリダメ＆武器ハンドリングを両立。',
+    descriptionEn:
+      'Y8S4 all-red Striker DPS leveraging the Investor exotic mask (no mod slot, 3 customizable minor attributes). Delivers huge upfront CHD and weapon handling from the first bullet without needing kill stacks.',
+    playstyle:
+      '1. 開幕はロックンロールでストライカースタックを一気に溜め、レキシントン（キラー）へ切替。\n2. インベスターのサブ3枠（クリ率・クリダメ・武器ハンドリング）とグルーポ（オブリテレイト）で即座に高クリダメ帯へ到達。\n3. バンシーパルスで強敵を足止めしつつ、遮蔽物からピークして高速殲滅する。',
+    playstyleEn:
+      '1. Build Striker stacks immediately with Rock n Roll, then swap to Lexington (Killer).\n2. Investor 3 minor rolls (CHC / CHD / Weapon Handling) + Grupo Obliterate deliver instant high-CHD burst without ramp-up.\n3. Disrupt rushers with Banshee Pulse and melt priority targets from cover.',
+    author: 'Y8S4 Spearfall Meta',
+    updatedAt: '2026-12-28',
+    specializationId: 'gunner',
+    grenadeId: 'foam_grenade',
+    weapons: {
+      primary: wp('primary', 'lexington', 21, 'killer', AR_CHD_MODS, { stat: 'dtooc', value: 10 }, 20),
+      secondary: wp('secondary', 'rock_n_roll', 12, 'perfectly_extra', NO_MODS, { stat: 'dtooc', value: 10 }, 15),
+      sidearm: wp('sidearm', 'tdi_kard_custom', 10, 'in_sync', NO_MODS, { stat: 'dtooc', value: 10 }, 10),
+    },
+    gear: {
+      mask: gr(
+        'mask',
+        'exotic',
+        'investor',
+        'weapon_damage',
+        [
+          { stat: 'chc', value: 6 },
+          { stat: 'chd', value: 12 },
+          { stat: 'weapon_handling', value: 8 },
+        ],
+        []
+      ),
+      backpack: gr('backpack', 'gearset', 'striker', 'weapon_damage', [{ stat: 'chd', value: 12 }], [{ stat: 'chd', value: 12 }]),
+      chest: gr('chest', 'brand', 'grupo', 'weapon_damage', [{ stat: 'chc', value: 6 }, { stat: 'chd', value: 12 }], [{ stat: 'chd', value: 12 }], { talentId: 'obliterate' }),
+      gloves: gr('gloves', 'gearset', 'striker', 'weapon_damage', [{ stat: 'chc', value: 6 }], []),
+      holster: gr('holster', 'gearset', 'striker', 'weapon_damage', [{ stat: 'chd', value: 12 }], []),
+      kneepads: gr('kneepads', 'gearset', 'striker', 'weapon_damage', [{ stat: 'chc', value: 6 }], []),
+    },
+    skills: ['banshee_pulse', 'reviver_hive'],
+    shdWatch: { ...FULL_WATCH },
+  },
+  {
+    id: 'preset-blue-investor-vampire-regen',
+    presetCategory: 'blue',
+    presetTags: ['Y8S4', '青6', 'インベスター', 'リジェネ', 'Vampire Tank', 'Caduceus'],
+    name: '[Y8S4 不死身] インベスター × ギラ3 × パリセイド2 ヴァンパイアリジェネタンク',
+    nameEn: '[Y8S4 Vampire] Investor × Gila 3pc × Palisade 2pc Infinite Regen Tank',
+    description:
+      'Y8S4で話題のインベスター青特化「ヴァンパイア」不死身タンク。インベスター＋ギラガード3部位＋パリセイド2部位＋クラッチ＋カドゥケウスで、常時超高速リジェネとクリティカル吸血回復を重ねて正面から撃ち合える。',
+    descriptionEn:
+      'Y8S4 "Vampire" all-blue regen tank built around Investor Mask, 3pc Gila Guard, 2pc Palisade, Clutch, and Caduceus—stacking massive passive armor regeneration with crit-based sustain.',
+    playstyle:
+      '1. ストライカーシールドとディフェンダードローンを展開し、最前線で敵のヘイトを引き受ける。\n2. カドゥケウスでクリティカルを当て続け、常時アーマー回復＋クラッチ＋パリセイドのキル時アーマー回復でHP/アーマーを維持。\n3. 緊急時はアンブレイカブルが自動発動するため、ソロ・レジェンダリーでも安定して押し切れる。',
+    playstyleEn:
+      '1. Deploy Striker Shield and Defender Drone to hold frontline aggro.\n2. Land continuous crits with Caduceus to stack passive armor regen, Clutch sustain, and Palisade Armor on Kill.\n3. Unbreakable provides an automatic safety net during heavy focus fire.',
+    author: 'Y8S4 Spearfall Meta',
+    updatedAt: '2026-12-28',
+    specializationId: 'firewall',
+    grenadeId: 'cluster_grenade',
+    weapons: {
+      primary: wp('primary', 'caduceus', 21, null, NO_MODS, { stat: 'dtooc', value: 10 }, 20),
+      secondary: wp('secondary', 'rock_n_roll', 12, 'perfectly_extra', NO_MODS, { stat: 'dtooc', value: 10 }, 15),
+      sidearm: wp('sidearm', 'tdi_kard_custom', 10, 'in_sync', NO_MODS, { stat: 'dtooc', value: 10 }, 10),
+    },
+    gear: {
+      mask: gr(
+        'mask',
+        'exotic',
+        'investor',
+        'armor',
+        [
+          { stat: 'armor_regen_flat', value: 4925 },
+          { stat: 'chc', value: 6 },
+          { stat: 'chd', value: 12 },
+        ],
+        []
+      ),
+      backpack: gr('backpack', 'brand', 'palisade', 'armor', [{ stat: 'armor_regen_flat', value: 4925 }, { stat: 'chc', value: 6 }], [{ stat: 'pfe', value: 13 }], { talentId: 'clutch' }),
+      chest: gr('chest', 'brand', 'gila', 'armor', [{ stat: 'armor_regen_flat', value: 4925 }, { stat: 'chc', value: 6 }], [{ stat: 'pfe', value: 13 }], { talentId: 'unbreakable' }),
+      gloves: gr('gloves', 'brand', 'gila', 'armor', [{ stat: 'armor_regen_flat', value: 4925 }, { stat: 'chd', value: 12 }], []),
+      holster: gr('holster', 'brand', 'gila', 'armor', [{ stat: 'armor_regen_flat', value: 4925 }, { stat: 'chd', value: 12 }], []),
+      kneepads: gr('kneepads', 'brand', 'palisade', 'armor', [{ stat: 'armor_regen_flat', value: 4925 }, { stat: 'chc', value: 6 }], []),
+    },
+    skills: ['striker_shield', 'defender_drone'],
+    shdWatch: { ...FULL_WATCH },
+  },
+  {
+    id: 'preset-yellow-investor-efficiency-hybrid',
+    presetCategory: 'yellow',
+    presetTags: ['Y8S4', '黄6', 'インベスター', 'スキル効率', 'Capacitor', 'Empress'],
+    name: '[Y8S4 黄6] インベスター × エンプレス3 × ハナU2 スキル効率特化ハイブリッド',
+    nameEn: '[Y8S4 6Y] Investor × Empress 3pc × Hana-U 2pc Skill Efficiency Hybrid',
+    description:
+      'インベスターの黄コア仕様とエンプレス3部位（スキル効率+10%）を組み合わせたスキル効率特化ハイブリッド。テクニシャン（+1）＋黄コア5でスキルクラス6を無駄なく達成しつつ、膝を赤コアにしてキャパシターの銃撃火力も底上げ。',
+    descriptionEn:
+      'Skill Efficiency hybrid pairing Investor Mask with 3pc Empress (+10% Skill Efficiency) and Force Multiplier. Uses Technician (+1) + 5 Yellow cores for exact Skill Tier 6 while slotting 1 Red core to boost Capacitor gun damage.',
+    playstyle:
+      '1. アサルトタレットを高所に設置し、ストライカードローンを展開してキネティックモメンタムを最大化。\n2. キャパシターで敵を撃ち続けてスタック40＆パーフェクトコンバインドアームズ（+30%スキルダメ）を常時維持。\n3. 高いスキル効率によりダメージ・ヘイスト・持続時間・スキルHPがすべて底上げされ、ソロでも安定周回できる。',
+    playstyleEn:
+      '1. Place Assault Turret on high ground and launch Striker Drone to cap Kinetic Momentum.\n2. Keep firing Capacitor to maintain 40 stacks and Perfect Combined Arms (+30% Skill Damage).\n3. Stacked Skill Efficiency boosts damage, haste, duration, and skill health simultaneously.',
+    author: 'Y8S4 Spearfall Meta',
+    updatedAt: '2026-12-28',
+    specializationId: 'technician',
+    grenadeId: 'emp_grenade',
+    weapons: {
+      primary: wp('primary', 'capacitor', 21, null, NO_MODS, { stat: 'dta', value: 12 }, 20),
+      secondary: wp('secondary', 'lexington', 21, 'in_sync', AR_CRIT_MODS, { stat: 'dtooc', value: 10 }, 15),
+      sidearm: wp('sidearm', 'tdi_kard_custom', 10, 'in_sync', NO_MODS, { stat: 'dtooc', value: 10 }, 10),
+    },
+    gear: {
+      mask: gr(
+        'mask',
+        'exotic',
+        'investor',
+        'skill_tier',
+        [
+          { stat: 'skill_damage', value: 10 },
+          { stat: 'skill_haste', value: 12 },
+          { stat: 'chc', value: 6 },
+        ],
+        []
+      ),
+      backpack: gr('backpack', 'named', 'hana_u', 'skill_tier', [{ stat: 'skill_damage', value: 10 }, { stat: 'skill_haste', value: 12 }], [{ stat: 'skill_haste', value: 12 }], { namedId: 'force_multiplier', talentId: 'perfect_combined_arms' }),
+      chest: gr('chest', 'brand', 'empress', 'skill_tier', [{ stat: 'skill_damage', value: 10 }, { stat: 'skill_haste', value: 12 }], [{ stat: 'skill_haste', value: 12 }], { talentId: 'kinetic_momentum' }),
+      gloves: gr('gloves', 'brand', 'empress', 'skill_tier', [{ stat: 'skill_damage', value: 10 }, { stat: 'chc', value: 6 }], []),
+      holster: gr('holster', 'brand', 'empress', 'skill_tier', [{ stat: 'skill_damage', value: 10 }, { stat: 'chd', value: 12 }], []),
+      kneepads: gr('kneepads', 'brand', 'hana_u', 'weapon_damage', [{ stat: 'skill_damage', value: 10 }, { stat: 'chd', value: 12 }], []),
+    },
+    skills: ['assault_turret', 'striker_drone'],
+    shdWatch: { ...FULL_WATCH },
+  },
+  {
+    id: 'preset-fun-sheriff-pfe-breacher',
+    presetCategory: 'fun',
+    presetTags: ['Y8S4', '1芸', 'シェリフ', 'PFE', 'レジェンダリーソロ', 'Sheriff'],
+    name: '[1芸：Y8S4ソロ最強格] シェリフ × PFE青ストライカー 近接突撃ブリーチャー',
+    nameEn: '[One-Trick: Y8S4 Solo Breacher] Sheriff Exotic SG × PFE Blue Striker',
+    description:
+      'Y8S4のオープンワールド・レジェンダリー（ホワイトタスク）攻略で注目されるエキゾチックSG「シェリフ」軸のPFE突撃ビルド。パリセイド2部位＋PFE MOD×3（39%）＋青4ストライカーでエリート群へ正面突撃してなぎ倒す。',
+    descriptionEn:
+      'Y8S4 Legendary Open World solo breacher built around the Sheriff exotic shotgun. Combines 2pc Palisade, 3× PFE mods (39% PFE), and 4-blue Striker to charge straight through White Tusk elites.',
+    playstyle:
+      '1. ストライカーシールドを構えて敵エリートへ接近し、シェリフの散弾でストライカースタックを高速チャージ。\n2. PFE 39%＋青4コアの硬さとパリセイドのキル時アーマー回復10%で、正面から撃ち合いながら連戦を維持。\n3. 中距離の敵やドローンはサブのレキシントン（フラットライン）で確実に処理する。',
+    playstyleEn:
+      '1. Push into elites with Striker Shield raised and rapidly build Striker stacks with Sheriff shotgun pellets.\n2. Sustain through consecutive skirmishes with 39% PFE, 4 Blue cores, and Palisade +10% Armor on Kill.\n3. Swap to Lexington (Flatline) to clear mid-range targets and drones.',
+    author: 'Y8S4 Spearfall Meta',
+    updatedAt: '2026-12-28',
+    specializationId: 'firewall',
+    grenadeId: 'cluster_grenade',
+    weapons: {
+      primary: wp('primary', 'sheriff', 12, null, NO_MODS, { stat: 'dtooc', value: 10 }, 20),
+      secondary: wp('secondary', 'lexington', 21, 'flatline', AR_CRIT_MODS, { stat: 'dtooc', value: 10 }, 15),
+      sidearm: wp('sidearm', 'tdi_kard_custom', 10, 'in_sync', NO_MODS, { stat: 'dtooc', value: 10 }, 10),
+    },
+    gear: {
+      mask: gr('mask', 'brand', 'palisade', 'armor', [{ stat: 'chc', value: 6 }, { stat: 'chd', value: 12 }], [{ stat: 'pfe', value: 13 }]),
+      backpack: gr('backpack', 'gearset', 'striker', 'armor', [{ stat: 'chc', value: 6 }], [{ stat: 'pfe', value: 13 }]),
+      chest: gr('chest', 'brand', 'palisade', 'armor', [{ stat: 'chc', value: 6 }, { stat: 'chd', value: 12 }], [{ stat: 'pfe', value: 13 }], { talentId: 'obliterate' }),
+      gloves: gr('gloves', 'gearset', 'striker', 'armor', [{ stat: 'chd', value: 12 }], []),
+      holster: gr('holster', 'gearset', 'striker', 'weapon_damage', [{ stat: 'chc', value: 6 }], []),
+      kneepads: gr('kneepads', 'gearset', 'striker', 'weapon_damage', [{ stat: 'chd', value: 12 }], []),
+    },
+    skills: ['striker_shield', 'reviver_hive'],
+    shdWatch: { ...FULL_WATCH },
+  },
 ];

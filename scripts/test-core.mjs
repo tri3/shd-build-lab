@@ -72,8 +72,8 @@ function normalizeForCompare(obj) {
   );
 }
 
-// 1. All 32 presets integrity & game rules
-assert.equal(PRESET_BUILDS.length, 32, 'Expected 32 presets');
+// 1. All 36 presets integrity & game rules
+assert.equal(PRESET_BUILDS.length, 36, 'Expected 36 presets');
 const ids = new Set();
 const catCounts = { red: 0, blue: 0, yellow: 0, fun: 0 };
 
@@ -92,9 +92,18 @@ for (const preset of PRESET_BUILDS) {
   for (const g of Object.values(preset.gear)) {
     assert.notEqual(g.talentId, 'headhunter', `Nerfed headhunter used in ${preset.id}`);
     assert.notEqual(g.namedId, 'chainkiller', `Nerfed chainkiller used in ${preset.id}`);
+    if (g.rarity === 'exotic' && g.itemId === 'investor') {
+      assert.equal(g.mods.length, 0, `Investor must have 0 mods in ${preset.id}`);
+      assert.equal(g.attributes.length, 3, `Investor must have 3 minor attributes in ${preset.id}`);
+      const statSet = new Set(g.attributes.map((a) => a.stat));
+      assert.equal(statSet.size, 3, `Investor minor attributes must be unique in ${preset.id}`);
+      for (const banned of ['hsd', 'health_flat', 'skill_repair']) {
+        assert.ok(!statSet.has(banned), `Investor cannot have ${banned} in ${preset.id}`);
+      }
+    }
   }
 }
-assert.deepStrictEqual(catCounts, { red: 8, blue: 8, yellow: 8, fun: 8 });
+assert.deepStrictEqual(catCounts, { red: 9, blue: 9, yellow: 9, fun: 9 });
 
 const antiHunter = PRESET_BUILDS.find((p) => p.id === 'preset-blue-anti-hunter-guardian');
 assert.ok(antiHunter, 'Missing anti-hunter preset');
@@ -105,7 +114,7 @@ assert.ok(disruptDps, 'Missing disrupt DPS preset');
 const disruptCalc = calculateBuild(disruptDps);
 assert.equal(disruptCalc.statusResistances.hazardProt, 80);
 assert.equal(disruptCalc.statusResistances.disruptRes, 100);
-console.log('[1/4] 32 presets + skill tier + resistance rules: OK');
+console.log('[1/5] 36 presets + skill tier + Investor + resistance rules: OK');
 
 // 2. All 17 Gear Mods + Investor exotic mask rules
 assert.equal(GEAR_MOD_STAT_KEYS.length, 17, 'Expected all 17 gear mods');

@@ -36,10 +36,10 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'faq-templates',
     category: 'basics',
-    qJa: '赤・青・黄・1芸のテンプレート（全32件）はどこから選べますか？',
-    qEn: 'Where can I browse the 32 Red / Blue / Yellow / One-Trick templates?',
-    aJa: 'ヘッダー3段目の「テンプレ集 (32)」ボタンをクリックすると、カテゴリ別タブ（赤・青・黄・1芸）とキーワード検索付きのテンプレート一覧が開きます。横のプルダウンからもカテゴリ別に選択でき、プルダウン上でマウスホイールを回すと順番に切り替えられます。',
-    aEn: 'Click "Templates (32)" in Header Row 3 to open the categorized browser with Red, Blue, Yellow, and One-Trick tabs plus keyword search. You can also pick from the grouped dropdown next to it or scroll your mouse wheel over the dropdown.',
+    qJa: '赤・青・黄・1芸のテンプレート（全36件）はどこから選べますか？',
+    qEn: 'Where can I browse the 36 Red / Blue / Yellow / One-Trick templates?',
+    aJa: 'ヘッダーの「テンプレ集 (36)」ボタンをクリックすると、カテゴリ別タブ（赤・青・黄・1芸）とキーワード検索付きのテンプレート一覧が開きます。横のプルダウンからもカテゴリ別に選択でき、プルダウン上でマウスホイールを回すと順番に切り替えられます。',
+    aEn: 'Click "Templates (36)" in the header to open the categorized browser with Red, Blue, Yellow, and One-Trick tabs plus keyword search. You can also pick from the grouped dropdown next to it or scroll your mouse wheel over the dropdown.',
     tags: ['テンプレ', 'プリセット', '赤', '青', '黄', '1芸', 'template', 'preset'],
   },
   {
@@ -161,8 +161,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: 'api',
     qJa: 'Gemini APIキーがなくても使えますか？',
     qEn: 'Can I use the app without a Gemini API key?',
-    aJa: 'はい、APIキーなしでも利用できます。ビルド編集・全32テンプレ・DPS試算・URL共有・テキスト/音声のローカル辞書解析・スクショのローカルPNG照合・YouTube字幕/概要欄のローカル解析はすべて無料＆APIキー不要で動作します。APIキーを設定すると、スクショの曖昧枠補完・詳細画面OCR・YouTube映像直接解析が有効になります。',
-    aEn: 'Yes! Build editing, all 32 templates, DPS sim, URL sharing, local text/voice dictionary parsing, local PNG screenshot matching, and local YouTube metadata parsing all work with zero API key. Adding a Gemini API key unlocks Vision fallback, detail screen OCR, and direct YouTube video analysis.',
+    aJa: 'はい、APIキーなしでも利用できます。ビルド編集・全36テンプレ・DPS試算・URL共有・テキスト/音声のローカル辞書解析・スクショのローカルPNG照合・YouTube字幕/概要欄のローカル解析はすべて無料＆APIキー不要で動作します。APIキーを設定すると、スクショの曖昧枠補完・詳細画面OCR・YouTube映像直接解析が有効になります。',
+    aEn: 'Yes! Build editing, all 36 templates, DPS sim, URL sharing, local text/voice dictionary parsing, local PNG screenshot matching, and local YouTube metadata parsing all work with zero API key. Adding a Gemini API key unlocks Vision fallback, detail screen OCR, and direct YouTube video analysis.',
     tags: ['APIキー', 'Gemini', '無料', '不要', 'api key', 'free'],
   },
   {
