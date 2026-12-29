@@ -100,7 +100,7 @@ export const EXPANDED_PRESET_BUILDS: DivisionBuild[] = [
     specializationId: 'gunner',
     grenadeId: 'riot_foam_grenade',
     weapons: {
-      primary: wp('primary', 'lexington', 21, 'strained', AR_CHD_MODS, { stat: 'dtooc', value: 10 }, 20, {
+      primary: wp('primary', 'lexington', 21, 'strained', AR_CRIT_MODS, { stat: 'dtooc', value: 10 }, 20, {
         enabled: true,
         augmentId: 'echo',
         augmentLevel: 10,
@@ -245,7 +245,7 @@ export const EXPANDED_PRESET_BUILDS: DivisionBuild[] = [
     specializationId: 'gunner',
     grenadeId: 'riot_foam_grenade',
     weapons: {
-      primary: wp('primary', 'famas_2010', 21, 'fast_hands', AR_CRIT_MODS, { stat: 'dtooc', value: 10 }, 20, {
+      primary: wp('primary', 'famas_2010', 21, 'fast_hands', AR_CHD_MODS, { stat: 'dtooc', value: 10 }, 20, {
         enabled: true,
         augmentId: 'paradox',
         augmentLevel: 10,
@@ -850,9 +850,9 @@ export const EXPANDED_PRESET_BUILDS: DivisionBuild[] = [
     gear: {
       mask: gr('mask', 'gearset', 'ongoing', 'weapon_damage', [{ stat: 'chc', value: 6 }], [{ stat: 'chd', value: 12 }]),
       backpack: gr('backpack', 'named', 'golan', 'weapon_damage', [{ stat: 'chc', value: 6 }, { stat: 'chd', value: 12 }], [{ stat: 'chd', value: 12 }], { namedId: 'anarchists_cookbook', talentId: 'perfect_wicked' }),
-      chest: gr('chest', 'gearset', 'ongoing', 'weapon_damage', [{ stat: 'chd', value: 12 }], [{ stat: 'chd', value: 12 }]),
+      chest: gr('chest', 'gearset', 'ongoing', 'weapon_damage', [{ stat: 'chc', value: 6 }], [{ stat: 'chd', value: 12 }]),
       gloves: gr('gloves', 'named', 'petrov', 'weapon_damage', [{ stat: 'dta', value: 8 }, { stat: 'chd', value: 12 }], [], { namedId: 'contractors_gloves' }),
-      holster: gr('holster', 'gearset', 'ongoing', 'weapon_damage', [{ stat: 'chd', value: 12 }], []),
+      holster: gr('holster', 'gearset', 'ongoing', 'weapon_damage', [{ stat: 'chc', value: 6 }], []),
       kneepads: gr('kneepads', 'gearset', 'ongoing', 'weapon_damage', [{ stat: 'chc', value: 6 }], []),
     },
     skills: ['riot_foam', 'reviver_hive'],
@@ -866,22 +866,22 @@ export const EXPANDED_PRESET_BUILDS: DivisionBuild[] = [
     id: 'preset-red-investor-crit-6r',
     presetCategory: 'red',
     presetTags: ['Y8S4', '赤6', 'インベスター', '高クリダメ', 'Striker', 'Investor'],
-    name: '[Y8S4 赤6] インベスター × ストライカー × グルーポ 高クリダメDPS',
-    nameEn: '[Y8S4 6R] Investor × Striker × Grupo Instant High-CHD DPS',
+    name: '[Y8S4 赤6] インベスター × ストライカー × チェスカ 高クリダメDPS',
+    nameEn: '[Y8S4 6R] Investor × Striker × Česká Instant High-CHD DPS',
     description:
-      '装備MOD枠の代わりに3つのサブ特性を持つエキゾチックマスク「インベスター」を赤6ストライカーに組み込んだY8S4最新火力構成。メメントのようなスタック溜め不要で開幕から高クリダメ＆武器ハンドリングを両立。',
+      '装備MOD枠の代わりに3つのサブ特性を持つエキゾチックマスク「インベスター」を赤6ストライカーに組み込んだY8S4最新火力構成。チェスカでクリ率52%を確保しつつ、スタック溜め不要で開幕から高クリダメ＆武器ハンドリングを両立。',
     descriptionEn:
-      'Y8S4 all-red Striker DPS leveraging the Investor exotic mask (no mod slot, 3 customizable minor attributes). Delivers huge upfront CHD and weapon handling from the first bullet without needing kill stacks.',
+      'Y8S4 all-red Striker DPS leveraging the Investor exotic mask (no mod slot, 3 customizable minor attributes) and Česká Obliterate chest for 52% CHC plus huge upfront CHD and weapon handling without kill stacks.',
     playstyle:
-      '1. 開幕はロックンロールでストライカースタックを一気に溜め、レキシントン（キラー）へ切替。\n2. インベスターのサブ3枠（クリ率・クリダメ・武器ハンドリング）とグルーポ（オブリテレイト）で即座に高クリダメ帯へ到達。\n3. バンシーパルスで強敵を足止めしつつ、遮蔽物からピークして高速殲滅する。',
+      '1. 開幕はロックンロールでストライカースタックを一気に溜め、レキシントン（キラー）へ切替。\n2. インベスターのサブ3枠（クリ率・クリダメ・武器ハンドリング）とチェスカ（オブリテレイト）で即座に高クリ率・高クリダメ帯へ到達。\n3. バンシーパルスで強敵を足止めしつつ、遮蔽物からピークして高速殲滅する。',
     playstyleEn:
-      '1. Build Striker stacks immediately with Rock n Roll, then swap to Lexington (Killer).\n2. Investor 3 minor rolls (CHC / CHD / Weapon Handling) + Grupo Obliterate deliver instant high-CHD burst without ramp-up.\n3. Disrupt rushers with Banshee Pulse and melt priority targets from cover.',
+      '1. Build Striker stacks immediately with Rock n Roll, then swap to Lexington (Killer).\n2. Investor 3 minor rolls (CHC / CHD / Weapon Handling) + Česká Obliterate deliver 52% CHC and instant high-CHD burst.\n3. Disrupt rushers with Banshee Pulse and melt priority targets from cover.',
     author: 'Y8S4 Spearfall Meta',
     updatedAt: '2026-12-28',
     specializationId: 'gunner',
     grenadeId: 'foam_grenade',
     weapons: {
-      primary: wp('primary', 'lexington', 21, 'killer', AR_CHD_MODS, { stat: 'dtooc', value: 10 }, 20),
+      primary: wp('primary', 'lexington', 21, 'killer', AR_CRIT_MODS, { stat: 'dtooc', value: 10 }, 20),
       secondary: wp('secondary', 'rock_n_roll', 12, 'perfectly_extra', NO_MODS, { stat: 'dtooc', value: 10 }, 15),
       sidearm: wp('sidearm', 'tdi_kard_custom', 10, 'in_sync', NO_MODS, { stat: 'dtooc', value: 10 }, 10),
     },
@@ -899,7 +899,7 @@ export const EXPANDED_PRESET_BUILDS: DivisionBuild[] = [
         []
       ),
       backpack: gr('backpack', 'gearset', 'striker', 'weapon_damage', [{ stat: 'chd', value: 12 }], [{ stat: 'chd', value: 12 }]),
-      chest: gr('chest', 'brand', 'grupo', 'weapon_damage', [{ stat: 'chc', value: 6 }, { stat: 'chd', value: 12 }], [{ stat: 'chd', value: 12 }], { talentId: 'obliterate' }),
+      chest: gr('chest', 'brand', 'ceska', 'weapon_damage', [{ stat: 'chc', value: 6 }, { stat: 'chd', value: 12 }], [{ stat: 'chd', value: 12 }], { talentId: 'obliterate' }),
       gloves: gr('gloves', 'gearset', 'striker', 'weapon_damage', [{ stat: 'chc', value: 6 }], []),
       holster: gr('holster', 'gearset', 'striker', 'weapon_damage', [{ stat: 'chd', value: 12 }], []),
       kneepads: gr('kneepads', 'gearset', 'striker', 'weapon_damage', [{ stat: 'chc', value: 6 }], []),
@@ -1004,13 +1004,13 @@ export const EXPANDED_PRESET_BUILDS: DivisionBuild[] = [
     name: '[1芸：Y8S4ソロ最強格] シェリフ × PFE青ストライカー 近接突撃ブリーチャー',
     nameEn: '[One-Trick: Y8S4 Solo Breacher] Sheriff Exotic SG × PFE Blue Striker',
     description:
-      'Y8S4のオープンワールド・レジェンダリー（ホワイトタスク）攻略で注目されるエキゾチックSG「シェリフ」軸のPFE突撃ビルド。パリセイド2部位＋PFE MOD×3（39%）＋青4ストライカーでエリート群へ正面突撃してなぎ倒す。',
+      'Y8S4のオープンワールド・レジェンダリー（ホワイトタスク）攻略で注目されるエキゾチックSG「シェリフ」軸のPFE突撃ビルド。パリセイド2部位（PFE 24%＋キル時アーマー回復10%）＋PFE MOD×3（39%）の合計PFE 63%＆青4ストライカーでエリート群へ正面突撃してなぎ倒す。',
     descriptionEn:
-      'Y8S4 Legendary Open World solo breacher built around the Sheriff exotic shotgun. Combines 2pc Palisade, 3× PFE mods (39% PFE), and 4-blue Striker to charge straight through White Tusk elites.',
+      'Y8S4 Legendary Open World solo breacher built around the Sheriff exotic shotgun. Combines 2pc Palisade (+24% PFE, +10% AoK), 3× PFE mods (+39% = 63% total PFE), and 4-blue Striker to charge straight through White Tusk elites.',
     playstyle:
-      '1. ストライカーシールドを構えて敵エリートへ接近し、シェリフの散弾でストライカースタックを高速チャージ。\n2. PFE 39%＋青4コアの硬さとパリセイドのキル時アーマー回復10%で、正面から撃ち合いながら連戦を維持。\n3. 中距離の敵やドローンはサブのレキシントン（フラットライン）で確実に処理する。',
+      '1. ストライカーシールドを構えて敵エリートへ接近し、シェリフの散弾でストライカースタックを高速チャージ。\n2. 合計PFE 63%＋青4コアの硬さとパリセイドのキル時アーマー回復10%で、正面から撃ち合いながら連戦を維持。\n3. 中距離の敵やドローンはサブのレキシントン（フラットライン）で確実に処理する。',
     playstyleEn:
-      '1. Push into elites with Striker Shield raised and rapidly build Striker stacks with Sheriff shotgun pellets.\n2. Sustain through consecutive skirmishes with 39% PFE, 4 Blue cores, and Palisade +10% Armor on Kill.\n3. Swap to Lexington (Flatline) to clear mid-range targets and drones.',
+      '1. Push into elites with Striker Shield raised and rapidly build Striker stacks with Sheriff shotgun pellets.\n2. Sustain through consecutive skirmishes with 63% total PFE, 4 Blue cores, and Palisade +10% Armor on Kill.\n3. Swap to Lexington (Flatline) to clear mid-range targets and drones.',
     author: 'Y8S4 Spearfall Meta',
     updatedAt: '2026-12-28',
     specializationId: 'firewall',
@@ -1024,7 +1024,7 @@ export const EXPANDED_PRESET_BUILDS: DivisionBuild[] = [
       mask: gr('mask', 'brand', 'palisade', 'armor', [{ stat: 'chc', value: 6 }, { stat: 'chd', value: 12 }], [{ stat: 'pfe', value: 13 }]),
       backpack: gr('backpack', 'gearset', 'striker', 'armor', [{ stat: 'chc', value: 6 }], [{ stat: 'pfe', value: 13 }]),
       chest: gr('chest', 'brand', 'palisade', 'armor', [{ stat: 'chc', value: 6 }, { stat: 'chd', value: 12 }], [{ stat: 'pfe', value: 13 }], { talentId: 'obliterate' }),
-      gloves: gr('gloves', 'gearset', 'striker', 'armor', [{ stat: 'chd', value: 12 }], []),
+      gloves: gr('gloves', 'gearset', 'striker', 'armor', [{ stat: 'chc', value: 6 }], []),
       holster: gr('holster', 'gearset', 'striker', 'weapon_damage', [{ stat: 'chc', value: 6 }], []),
       kneepads: gr('kneepads', 'gearset', 'striker', 'weapon_damage', [{ stat: 'chd', value: 12 }], []),
     },

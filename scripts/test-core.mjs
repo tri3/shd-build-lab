@@ -88,6 +88,10 @@ for (const preset of PRESET_BUILDS) {
     calc.cores.rawSkillTier <= 6,
     `rawSkillTier > 6 on ${preset.id}: ${calc.cores.rawSkillTier}`
   );
+  assert.ok(
+    calc.stats.chc <= 60,
+    `Wasted CHC over 60% cap on ${preset.id}: ${calc.stats.chc}%`
+  );
 
   for (const g of Object.values(preset.gear)) {
     assert.notEqual(g.talentId, 'headhunter', `Nerfed headhunter used in ${preset.id}`);
