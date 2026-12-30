@@ -2114,6 +2114,30 @@ export const WEAPONS: WeaponDefinition[] = [
     core2Max: 34,
   },
   {
+    id: 'sentinel',
+    nameJa: 'センチネル',
+    nameEn: 'Sentinel',
+    category: 'rifle',
+    rarity: 'exotic',
+    baseDamage: 162000,
+    rpm: 240,
+    magSize: 50,
+    reloadTime: 2.1,
+    core2Stat: 'chd',
+    core2Max: 34,
+    exoticTalentNameJa: 'サブジュゲイト',
+    exoticTalentNameEn: 'Subjugate',
+    exoticTalentDescJa:
+      'ガーディアンスキルを展開すると20秒間、増幅ダメージ+15%のスタックを獲得・更新し、他のガーディアンスキルのクールダウンを12秒短縮する。最大アクティブスタック数は2。（※ゲーム内日本語訳の追加待ち・暫定訳）',
+    exoticTalentDescEn:
+      'Deploying a Guardian Skill grants and refreshes a stack of +15% Amplified Damage for 20s and removes 12s from the cooldown of any other Guardian Skill. Maximum active stacks is 2.',
+    exoticModBonuses: [
+      { stat: 'chc', value: 15 },
+      { stat: 'chd', value: 10 },
+      { stat: 'hsd', value: 20 },
+    ],
+  },
+  {
     id: 'diamondback',
     nameJa: 'ダイアモンドバック',
     nameEn: 'Diamondback',

@@ -242,6 +242,17 @@ export function ExoticWeaponEmblem({
       );
 
     // --- Exotic Rifles ---
+    case 'sentinel':
+      return (
+        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className={className}>
+          {/* Original crossed tactical chain links emblem */}
+          <rect x="4.5" y="10.5" width="7.5" height="4.2" rx="2.1" transform="rotate(-45 8.25 12.6)" />
+          <rect x="10.2" y="11.9" width="7.6" height="4.2" rx="2.1" transform="rotate(-45 14 14)" fill="currentColor" fillOpacity="0.18" />
+          <rect x="16" y="13.3" width="7.5" height="4.2" rx="2.1" transform="rotate(-45 19.75 15.4)" />
+          <rect x="4.5" y="13.3" width="7.5" height="4.2" rx="2.1" transform="rotate(45 8.25 15.4)" />
+          <rect x="16" y="10.5" width="7.5" height="4.2" rx="2.1" transform="rotate(45 19.75 12.6)" />
+        </svg>
+      );
     case 'diamondback':
       return (
         <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" className={className}>

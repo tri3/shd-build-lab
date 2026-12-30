@@ -1776,6 +1776,7 @@ const ALIAS_MAP: {
 } = {
   weapons: {
     august: ['オーガスト', 'august'],
+    sentinel: ['センチネル', 'sentinel', 'サブジュゲイト', 'subjugate'],
     st_elmos_engine: ['セント・エルモズエンジン', 'セントエルモズエンジン', 'セント・エルモ', 'セントエルモ', 'エルモズ', 'エルモ', 'st. elmo', 'st elmo', 'elmo'],
     bighorn: ['ビッグホーン', 'bighorn', 'the bighorn'],
     eagle_bearer: ['イーグルベアラー', 'イーグルベアラ', 'eagle bearer'],

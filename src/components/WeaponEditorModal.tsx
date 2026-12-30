@@ -478,7 +478,7 @@ export default function WeaponEditorModal({
                   </span>
                 </div>
                 <p className="mt-1 leading-relaxed text-slate-300">
-                  {currentDef.exoticTalentDescJa}
+                  {pick(currentDef.exoticTalentDescJa || '', currentDef.exoticTalentDescEn)}
                 </p>
               </div>
             ) : currentDef.fixedTalentId ? (

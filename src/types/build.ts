@@ -157,6 +157,7 @@ export interface WeaponDefinition {
   exoticTalentNameJa?: string;
   exoticTalentNameEn?: string;
   exoticTalentDescJa?: string;
+  exoticTalentDescEn?: string;
   exoticModBonuses?: StatBonus[];
 }
 
