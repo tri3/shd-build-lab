@@ -113,12 +113,12 @@ const antiHunter = PRESET_BUILDS.find((p) => p.id === 'preset-blue-anti-hunter-g
 assert.ok(antiHunter, 'Missing anti-hunter preset');
 assert.ok(calculateBuild(antiHunter).statusResistances.hazardProt >= 100);
 
-const disruptDps = PRESET_BUILDS.find((p) => p.id === 'preset-blue-disrupt-bleed-dps');
-assert.ok(disruptDps, 'Missing disrupt DPS preset');
-const disruptCalc = calculateBuild(disruptDps);
-assert.equal(disruptCalc.statusResistances.hazardProt, 80);
-assert.equal(disruptCalc.statusResistances.disruptRes, 100);
-console.log('[1/5] 36 presets + skill tier + Investor + resistance rules: OK');
+const sentinelPreset = PRESET_BUILDS.find((p) => p.id === 'preset-blue-sentinel-guardian-rifle');
+assert.ok(sentinelPreset, 'Missing Sentinel Guardian Rifle preset');
+assert.equal(sentinelPreset.weapons.primary.weaponId, 'sentinel');
+assert.equal(calculateBuild(sentinelPreset).stats.pfe, 63);
+assert.equal(PRESET_BUILDS.some((p) => p.id === 'preset-blue-disrupt-bleed-dps'), false);
+console.log('[1/5] 36 presets + skill tier + Investor + Sentinel + resistance rules: OK');
 
 // 2. All 17 Gear Mods + Investor exotic mask rules
 assert.equal(GEAR_MOD_STAT_KEYS.length, 17, 'Expected all 17 gear mods');
